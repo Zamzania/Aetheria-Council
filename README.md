@@ -1,10 +1,10 @@
 # Aetheria Council
 
-Tujuh tim agent untuk [Claude Code](https://claude.com/claude-code). Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
+Tujuh tim ahli untuk [Claude Code](https://claude.com/claude-code), 42 peran, dibuat supaya irit limit. Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
 
 *Seven agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, UI, motion, engine-neutral 3D for games), music, events and community, academic research, and market analysis. Everything is written in Indonesian. The teams answer in whatever language you use.*
 
-| Tim | Perintah | Untuk apa | Agent |
+| Tim | Perintah | Untuk apa | Peran |
 | --- | --- | --- | --- |
 | Studio game | `/aetheria-council:studio` | ide, sistem, level, UI, uji, rilis. Roblox, Godot, Unity, Unreal, web | 9 |
 | Efek | `/aetheria-council:efek` | VFX dan SFX sinematik, membedah klip contoh | 4 |
@@ -30,7 +30,7 @@ Atau di dalam Claude Code:
 /plugin install aetheria-council@aetheria
 ```
 
-Buka sesi baru, ketik `/aetheria`. Delapan perintah akan muncul.
+Buka sesi baru, ketik `/aetheria`. Sembilan perintah akan muncul.
 
 ### Kalau dulu memasang versi zip
 
@@ -47,36 +47,73 @@ claude plugin marketplace update aetheria
 claude plugin update aetheria-council@aetheria
 ```
 
-Lalu buka sesi baru atau jalankan `/reload-plugins`. Pembaruan otomatis bisa dinyalakan di `/plugin`, bagian Marketplaces.
+Lalu buka sesi baru. Pembaruan otomatis bisa dinyalakan di `/plugin`, bagian Marketplaces.
 
 ## Pakai
 
 ```text
+/aetheria-council:council buatkan boss kedua untuk game-ku
 /aetheria-council:efek ultimate pedang bulan, contohnya klip.mp4
-/aetheria-council:desain hemat poster diskusi publik ukuran A3
+/aetheria-council:desain langsung poster diskusi publik ukuran A3
 /aetheria-council:desain 3d lentera besi tua, untuk game di Godot
 /aetheria-council:musik vokal cari ciri suaraku dari tiga rekaman ini
 /aetheria-council:riset audit catatan kaki skripsi versi terbaru
 /aetheria-council:studio ide game tentang penjaga mercusuar
 ```
 
-Tidak harus pakai perintah. "Pakai tim musik buat perbaiki lirik ini" juga jalan. Kalau berhenti di tengah, tulis "lanjut council".
+Perintah `council` memilih timnya sendiri. Tidak harus pakai perintah: "pakai tim musik buat perbaiki lirik ini" juga jalan. Kalau berhenti di tengah, buka sesi baru dan tulis "lanjut council".
 
 ### Mode
 
 Semua agent memakai limit paket yang sama dengan sesi utama.
 
-- **hemat**: paling banyak 3 agent. Mulai dari sini.
-- **biasa**: bawaan, hanya peran yang dibutuhkan.
-- **lengkap**: semua peran, untuk misi besar.
+- **langsung**: tanpa agent, untuk kerja kecil.
+- **hemat**: bawaan. Satu pembuat dan satu penilai.
+- **biasa**: paling banyak 4 agent, untuk hasil yang sulit dibatalkan seperti rilis atau naskah yang diserahkan.
+- **lengkap**: semua peran, hanya kalau kamu minta.
 
-Terpasang tetapi tidak dipakai, plugin ini menambah sekitar 1.700 token ke tiap sesi. Kartu referensi baru dibaca saat tugasnya butuh.
+## Hemat
+
+Yang diirit kerja di belakang layar. Jawaban untukmu tetap kalimat utuh.
+
+| | Versi pertama | Versi ini |
+| --- | --- | --- |
+| Beban di sesi yang tidak memakainya | 12.200 token | 1.300 token |
+| Sistem baru di game | 1.171 | 594 (turun 49%) |
+| Skill ultimate, gambar dan suara | 968 | 582 (turun 40%) |
+| Revisi bab skripsi | 1.083 | 687 (turun 37%) |
+| Laporan pasar lengkap | 731 | 492 (turun 33%) |
+| Poster | 487 | 467 (turun 4%) |
+
+Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masing-masing versi, dan bukan hasil menjalankannya. Sebagian besar turunnya datang dari tim yang lebih kecil. Dengan mode yang sama persis, turunnya 3% sampai 29%. Naskah yang akan diserahkan memakai mode `biasa`, jadi turunnya hanya sekitar 8%, karena di sana mutu yang diutamakan. Cara hitungnya ada di [asal-usul/hemat.md](plugins/aetheria-council/asal-usul/hemat.md).
+
+Yang membuatnya irit:
+
+- Agent dipakai hanya kalau perlu mata kedua atau kerjanya panjang. Agent baru selalu mulai dari sekitar 10 ribu token.
+- Berkas panjang dibaca model kecil, dan aturan pentingnya dikutip persis.
+- Aturan proyekmu diringkas sekali, lalu dipakai lagi di misi berikutnya.
+- Revisi dikirim ke agent yang sama, dan penilai hanya memeriksa yang berubah.
+- Riset pengecualian: modelnya mengikuti sesi utama dan berpikirnya selalu maksimal. Yang diirit cuma bacaan berulang.
+
+Yang bisa kamu lakukan sendiri:
+
+- Satu misi satu sesi. Percakapan lama dibaca ulang di setiap langkah.
+- Matikan plugin dan konektor yang jarang dipakai. Lihat isinya lewat `/context`, dan pemakaiannya lewat `/usage`.
+- Kalau memakai [ponytail](https://github.com/DietrichGebert/ponytail), aturannya ikut masuk ke tiap agent. Batasi ke agent yang menulis kode, di `~/.claude/settings.json`:
+
+  ```json
+  {
+    "env": {
+      "PONYTAIL_SUBAGENT_MATCHER": "^(?!aetheria-council:(pembaca|pengumpul|penilai|peneliti|pemeriksa)$)"
+    }
+  }
+  ```
 
 ## Profil
 
 `/aetheria-council:profil` membuat `Documents/Aetheria_Council/profil.md` di komputermu: panggilan, nada bahasa, folder aturan proyek, selera, izin alat. Berkas ini tidak ikut ke repo. Isinya kesukaan, bukan izin. Upload, belanja, mengirim pesan, menghapus, dan memasang program tetap ditanyakan.
 
-Bawaannya, tim tidak merekam layar dan tidak membuat mesh atau gambar dengan AI. Keduanya bisa dinyalakan di profil. Untuk alat Roblox Studio, hapus juga nama alatnya dari baris `disallowedTools` di `agents/`.
+Bawaannya, tim tidak merekam layar dan tidak membuat mesh atau gambar dengan AI. Keduanya bisa dinyalakan di profil. Untuk alat Roblox Studio, hapus juga nama alatnya dari baris `disallowedTools` di `agents/editor.md`.
 
 ## Yang jalan di komputermu
 
@@ -87,7 +124,7 @@ Bawaannya, tim tidak merekam layar dan tidak membuat mesh atau gambar dengan AI.
 
 ### Kunci tambahan
 
-Agent game dan efek tidak diberi alat rekam layar, pembuat mesh, upload, dan simpan proyek dari MCP Roblox Studio (`roblox-studio` atau `Roblox_Studio`). Agent analisis tidak diberi perintah berbayar CoinMarketCap dan konektor CoinDesk. Supaya kuncinya berlaku juga di sesi utama, tambahkan ke `~/.claude/settings.json`:
+Agent `editor` tidak diberi alat rekam layar, pembuat mesh, upload, dan simpan proyek dari MCP Roblox Studio (`roblox-studio` atau `Roblox_Studio`). Agent `pengumpul` tidak diberi perintah berbayar CoinMarketCap dan konektor CoinDesk. Lima kelas lainnya tidak diberi alat MCP sama sekali, dan semua yang menilai tidak bisa menyunting. Supaya kuncinya berlaku juga di sesi utama, tambahkan ke `~/.claude/settings.json`:
 
 ```json
 {
@@ -103,20 +140,21 @@ Agent game dan efek tidak diberi alat rekam layar, pembuat mesh, upload, dan sim
 
 ## Dari mana ilmunya
 
-Sekitar 70 skill dan plugin publik dilihat, yang terbaik dibaca, lalu pengetahuannya digabung dan ditulis ulang. Catatan per tim ada di [asal-usul](plugins/aetheria-council/asal-usul/README.md): apa yang diambil, diubah, ditinggalkan, dan kenapa. Terima kasih untuk semua pembuatnya.
+Sekitar 100 skill dan plugin publik dilihat, yang terbaik dibaca, lalu pengetahuannya digabung dan ditulis ulang. Catatan per tim ada di [asal-usul](plugins/aetheria-council/asal-usul/README.md): apa yang diambil, diubah, ditinggalkan, dan kenapa. Terima kasih untuk semua pembuatnya.
 
 Yang dibuat khusus di sini karena tidak ada kandidatnya: pembedah klip yang mengukur gambar dan suara sekaligus, trek pandu suara dari lembar ketukan, pemeriksa GLB per mesin game, pengukur mix dan vokal, pencocok catatan kaki Chicago dengan daftar pustaka, dan buku prediksi yang dinilai dari data.
 
 ### Tambahan yang bisa dipasang sendiri
 
-Tidak disertakan dan belum dicoba di sini: [la-sfx-skill](https://github.com/latentastronaut/la-sfx-skill) untuk sintesis suara, [skills-for-makers](https://github.com/Babinci/skills-for-makers) untuk cek mix, dan `ui_device_check` dari [roblox-skills](https://github.com/RoDesignerAI/roblox-skills) untuk layar HP di Studio.
+Tidak disertakan dan belum dicoba di sini: [rtk](https://github.com/rtk-ai/rtk) (`winget install rtk-ai.rtk`) untuk memendekkan keluaran terminal, [claude-context-optimizer](https://github.com/egorfedorov/claude-context-optimizer) untuk melihat ke mana token pergi, [la-sfx-skill](https://github.com/latentastronaut/la-sfx-skill) untuk sintesis suara, [skills-for-makers](https://github.com/Babinci/skills-for-makers) untuk cek mix, dan `ui_device_check` dari [roblox-skills](https://github.com/RoDesignerAI/roblox-skills) untuk layar HP di Studio.
 
 ## Belum diuji
 
 Ditulis jujur supaya kamu tahu bagian mana yang masih perlu mata dan telinga:
 
 - Skripnya diuji di Linux, belum di Windows.
-- Belum ada tim yang dijalankan sampai selesai di Claude Code. Yang sudah dicek: plugin terpasang, semua agent dan skill terbaca, dan semua rujukan berkas ada.
+- Belum ada tim yang dijalankan sampai selesai di Claude Code. Yang sudah dicek: plugin terpasang, semua agent dan skill terbaca, dan semua rujukan berkas ada. Karena itu angka hemat per misi di atas masih taksiran.
+- Di mode hemat, sebagian peran dirangkap sesi utama. Mutunya terhadap tim besar belum dibandingkan. Kalau hasilnya kurang, minta mode `biasa`.
 - Kartu Roblox, Godot, Unity, dan Unreal ditulis dari bacaan. `cek_glb.py` diuji dengan ekspor Blender 5.3 dan berkas rusak buatan sendiri, belum dengan impor di mesin game.
 - Kartu suara dan `ukur_audio.py` bersandar pada pengukuran. Tidak ada yang mendengar hasilnya.
 - Audit naskah diuji dengan berkas Word dari Pandoc dan LibreOffice, belum dengan skripsi sungguhan dari Microsoft Word.
@@ -126,14 +164,14 @@ Ketemu yang salah? Buka [issue](https://github.com/Zamzania/Aetheria-Council/iss
 
 ## Mengubah dan menguji
 
-Setiap agent satu berkas teks di `plugins/aetheria-council/agents/`. Sesudah mengubah:
+Tiap peran satu berkas teks di `plugins/aetheria-council/peran/`, dan kelas agentnya di `agents/`. Sesudah mengubah:
 
 ```text
 uv run --no-project --with numpy --with pillow python -m unittest discover tests
 claude plugin validate plugins/aetheria-council
 ```
 
-Uji di `tests/test_susunan.py` menjaga supaya aturan bersama tetap sama di semua agent dan tidak ada rujukan yang putus.
+`tests/test_susunan.py` menjaga aturan bersama, kunci alat, dan rujukan berkas, dan menolak perubahan yang membuat beban diamnya lewat 1.500 token. `tests/ukur_token.py` membandingkan pemakaian dengan versi lain.
 
 ## Lisensi
 

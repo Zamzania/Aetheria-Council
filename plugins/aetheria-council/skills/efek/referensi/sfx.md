@@ -1,6 +1,6 @@
 # Kerajinan SFX
 
-Kartu untuk `efek-sfx`. Agent tidak bisa mendengar. Semua angka di sini untuk menemukan tempat yang harus didengar orang.
+Kartu untuk `efek/sfx`. Agent tidak bisa mendengar. Semua angka di sini untuk menemukan tempat yang harus didengar orang.
 
 ## 1. Tugas dulu
 

@@ -6,16 +6,33 @@ import re
 import unittest
 from pathlib import Path
 
+from ukur_token import diam
+
 AKAR = Path(__file__).resolve().parents[1]
 P = AKAR / "plugins" / "aetheria-council"
 AGEN = {f.stem: f.read_text(encoding="utf-8") for f in sorted((P / "agents").glob("*.md"))}
+PERAN = {"/".join(f.relative_to(P / "peran").with_suffix("").parts): f.read_text(encoding="utf-8") for f in sorted((P / "peran").glob("*/*.md"))}
 SKILL = {f.parent.name: f.read_text(encoding="utf-8") for f in sorted((P / "skills").glob("*/SKILL.md"))}
 MD = {f: f.read_text(encoding="utf-8") for f in sorted(P.rglob("*.md"))}
+TIM = [s for s in SKILL if s not in ("council", "profil")]
 TEKS = [f for f in AKAR.rglob("*") if f.is_file() and ".git" not in f.parts and "__pycache__" not in f.parts]
 
 
 def kepala(teks):
     return dict(b.split(": ", 1) for b in teks.split("---")[1].strip().splitlines())
+
+
+def bisa(k, alat):
+    """Apakah kelas ini mendapat alat itu. Larangan `mcp__server` berlaku untuk semua alat server itu."""
+    if "tools" in k:
+        return alat in k["tools"].split(", ")
+    return not any(alat == x or alat.startswith(x + "__") for x in k["disallowedTools"].split(", "))
+
+
+def kelas(peran):
+    """Kelas utama sebuah peran menurut tabel di SKILL.md timnya."""
+    tim, nama = peran.split("/")
+    return re.search(rf"^\| `{nama}` \| ([a-z]+)", SKILL[tim], re.M).group(1)
 
 
 class Susunan(unittest.TestCase):
@@ -24,35 +41,52 @@ class Susunan(unittest.TestCase):
             k = kepala(teks)
             self.assertEqual(k["name"], nama)
             self.assertIn(k["model"], ("inherit", "sonnet", "opus", "haiku"), nama)
-            self.assertTrue(k["description"].startswith('"') and "Dipanggil skill" in k["description"], nama)
-            self.assertIn("Agent", k["disallowedTools"].split(", "), nama)
+            self.assertIn(k["effort"], ("low", "medium", "high", "xhigh", "max"), nama)
+            self.assertNotEqual("tools" in k, "disallowedTools" in k, nama)     # daftar boleh, atau daftar larangan
+            self.assertFalse(bisa(k, "Agent"), nama)
 
-    def test_aturan_bersama_sama_di_semua_agent(self):
-        blok = {n: t.split("## Cara kerja di council")[1].split("Tulis hasil lengkap ke")[0] for n, t in AGEN.items()}
-        self.assertEqual(len(set(blok.values())), 1)
-        for n, t in AGEN.items():
-            self.assertIn(f"<folder kerja>/{n}.md", t)
+    def test_aturan_bersama_sama_di_semua_kelas(self):
+        badan = {n: t.split("---", 2)[2] for n, t in AGEN.items() if n != "pembaca"}
+        self.assertEqual(len(set(badan.values())), 1)
 
-    def test_penilai_tidak_bisa_mengubah(self):
-        penilai = [n for n in AGEN if n.endswith(("-lead", "-penilai", "-kritikus", "-produser", "-penguji",
-                                                  "-verifikator", "-qa", "-playtester", "-risiko"))
-                   and n != "analisis-lead"]          # ia yang menulis laporan akhirnya
-        self.assertGreater(len(penilai), 8)
-        for n in penilai:
-            self.assertIn("Edit", kepala(AGEN[n])["disallowedTools"].split(", "), n)
+    def test_yang_menilai_tidak_bisa_menyunting(self):
+        for n in ("penilai", "pemeriksa", "pembaca", "pengumpul"):
+            self.assertFalse(bisa(kepala(AGEN[n]), "Edit"), n)
+        for peran in ("studio/lead", "efek/penilai", "desain/kritikus", "musik/produser", "komunitas/lead",
+                      "riset/lead", "riset/verifikator", "riset/penguji", "analisis/risiko", "analisis/lead"):
+            self.assertIn(kelas(peran), ("penilai", "pemeriksa"), peran)
 
-    def test_kunci_studio(self):
-        for n in AGEN:
-            if n.startswith(("game-", "efek-")) or n in ("desain-3d", "desain-karakter"):
-                kunci = kepala(AGEN[n])["disallowedTools"]
-                for alat in ("screen_capture", "video_capture", "generate_mesh", "save_place", "upload_image"):
-                    for server in ("roblox-studio", "Roblox_Studio"):
-                        self.assertIn(f"mcp__{server}__{alat}", kunci, n)
+    def test_riset_tidak_pernah_diturunkan(self):
+        for n in ("peneliti", "pemeriksa"):
+            self.assertEqual((kepala(AGEN[n])["model"], kepala(AGEN[n])["effort"]), ("inherit", "max"))
+        self.assertNotRegex(SKILL["riset"], "model: (sonnet|haiku)")
 
-    def test_semua_agent_dipakai_dan_ada(self):
-        disebut = set(re.findall(r"aetheria-council:([a-z0-9-]+)", "\n".join(MD.values())))
-        self.assertEqual(disebut - set(AGEN) - set(SKILL), set())
-        self.assertEqual(set(AGEN) - disebut, set())
+    def test_kunci_alat(self):
+        for alat in ("screen_capture", "video_capture", "generate_mesh", "save_place", "upload_image"):
+            for server in ("roblox-studio", "Roblox_Studio"):
+                self.assertFalse(bisa(kepala(AGEN["editor"]), f"mcp__{server}__{alat}"))
+        for n in AGEN:                                  # MCP hanya untuk dua kelas ini
+            if n not in ("editor", "pengumpul"):
+                self.assertFalse(bisa(kepala(AGEN[n]), "mcp__apa__saja"), n)
+        self.assertFalse(bisa(kepala(AGEN["pengumpul"]), "mcp__CoinMarketCap__execute_skill"))
+        self.assertFalse(bisa(kepala(AGEN["pengumpul"]), "mcp__CoinDesk__apa_saja"))
+
+    def test_peran_dan_kelas_saling_cocok(self):
+        self.assertEqual(len(PERAN), 42 + len(TIM))
+        for peran in PERAN:
+            if not peran.endswith("/aturan"):
+                self.assertIn(kelas(peran), AGEN, peran)
+        for tim in TIM:
+            self.assertIn(f"{tim}/aturan", PERAN)
+            for r in re.findall(r"\b((?:%s)/[\w-]+)`" % "|".join(TIM), SKILL[tim]):
+                self.assertIn(r, PERAN, tim)
+        disebut = set(re.findall(r"`([a-z-]+)`", MD[P / "bersama/cara-kerja.md"].split("| Kelas")[1].split("Peran dan")[0]))
+        self.assertEqual(disebut & set(AGEN), set(AGEN))
+
+    def test_biaya_diam(self):
+        self.assertEqual([n for n, t in SKILL.items() if kepala(t).get("disable-model-invocation") != "true"], ["council"])
+        skill, agen, *_ = diam(P)
+        self.assertLess(skill + agen, 1_500)            # versi pertama sekitar 12.000
 
     def test_rujukan_berkas_ada(self):
         for f, teks in MD.items():
@@ -60,6 +94,8 @@ class Susunan(unittest.TestCase):
                 self.assertTrue((P / r).exists(), f"{f.name}: {r}")
             for r in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.\w+)", teks):
                 self.assertTrue((f.parent / r).exists(), f"{f.name}: {r}")
+            for r in re.findall(r"\{akar\}/([\w./-]+\.\w+)", teks):
+                self.assertTrue((P / r).exists(), f"{f.name}: {r}")
             if "skills" in f.parts:
                 dasar = P / "skills" / f.relative_to(P / "skills").parts[0]
                 for r in re.findall(r"`((?:referensi|alat)/[\w./-]+\.(?:md|py))", teks):
@@ -73,7 +109,7 @@ class Susunan(unittest.TestCase):
     def test_nama_kartu_yang_disebut_ada(self):
         punya = {f.name for f in P.rglob("*.md")} | {f.name for f in P.rglob("*.py")}
         kerja = {"brief.md", "status.md", "laporan.md", "report.md", "feedback.md", "profil.md", "peta.md", "berkas.py",
-                 "arah-terpilih.md"}
+                 "arah-terpilih.md", "sumber.md"}
         for f, teks in MD.items():
             if "asal-usul" in f.parts or f.name == "LISENSI-PIHAK-KETIGA.md":
                 continue

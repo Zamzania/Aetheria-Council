@@ -7,7 +7,7 @@ Jangan menulis kata sandi, kunci API, nomor kartu, nomor identitas, atau jumlah 
 ## Umum
 - Panggilan:
 - Bahasa dan nada:
-- Mode bawaan: biasa
+- Mode bawaan: hemat
 
 ## Izin alat
 - Rekam layar: tidak

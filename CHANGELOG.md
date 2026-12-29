@@ -1,6 +1,17 @@
 # Perubahan
 
-## 29 Desember 2026
+## 29 Desember 2026, versi hemat
+
+- 42 agent jadi tujuh kelas agent. Ke-42 keahliannya tetap ada sebagai berkas peran di `peran/`, dan dimuat hanya saat dipakai. Beban plugin di sesi yang tidak memakainya turun dari sekitar 12.200 jadi 1.300 token.
+- Skill baru `council` memilih tim. Ketujuh tim tetap bisa dipanggil langsung lewat perintahnya.
+- Mode `langsung` ditambahkan. `hemat` jadi bawaan: satu pembuat dan satu penilai. `biasa` paling banyak empat agent.
+- Agent `pembaca` memakai model kecil untuk membaca berkas panjang dan menjalankan tes.
+- Riset tetap memakai model sesi utama dan usaha berpikir tertinggi. Hematnya dari `sumber.md` dan `verifikasi.csv`, supaya sumber yang sama tidak dibuka berulang kali.
+- Aturan bicara ke pengguna: kalimat utuh, istilah dalam diterjemahkan, dan angka serta peringatan tidak dipotong.
+- `tests/ukur_token.py` membandingkan pemakaian dua versi.
+- Nama agent berubah, misalnya `game-engineer` jadi peran `studio/engineer`. Kalau kamu menyebut nama lama di profil atau CLAUDE.md, sesuaikan.
+
+## 29 Desember 2026, versi pertama
 
 Versi publik pertama.
 

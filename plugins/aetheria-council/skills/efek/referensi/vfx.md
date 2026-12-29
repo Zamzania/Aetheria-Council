@@ -1,6 +1,6 @@
 # Kerajinan VFX
 
-Kartu untuk `efek-vfx`. Berlaku di mesin apa pun. Angka di sini titik awal, bukan hukum.
+Kartu untuk `efek/vfx`. Berlaku di mesin apa pun. Angka di sini titik awal, bukan hukum.
 
 ## 1. Bentuk sebelum partikel
 

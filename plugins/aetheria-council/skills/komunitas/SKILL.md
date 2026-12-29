@@ -1,55 +1,51 @@
 ---
 name: komunitas
-description: "Tim acara, organisasi, dan komunitas: konsep acara, proposal kegiatan, TOR, rundown, anggaran, paket sponsor, penggalangan dana, konten media sosial, undangan pembicara, dan server Discord. Pakai saat pengguna menyiapkan acara kampus atau komunitas, mencari sponsor, membuat kalender konten, atau menata server. Bukan untuk artikel ilmiah (riset) atau satu poster saja (desain)."
-argument-hint: "[hemat|biasa|lengkap] [acara|dana|konten|server] misi"
+description: "Tim acara, organisasi, dan komunitas: proposal, sponsor, dana, konten, dan server Discord."
+argument-hint: "[langsung|hemat|biasa|lengkap] [acara|dana|konten|server] misi"
+disable-model-invocation: true
 ---
 
 # Tim acara dan komunitas
 
-Misi: $ARGUMENTS
+Kalau skill ini dipanggil langsung: `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`. Baca `{akar}/bersama/cara-kerja.md` dan profil dalam satu langkah, lalu lanjut ke bawah. File ini hanya menambah yang khusus acara dan komunitas.
 
-Baca `${CLAUDE_PLUGIN_ROOT}/bersama/cara-kerja.md` dulu, lalu ikuti. File ini hanya menambah yang khusus acara dan komunitas.
+Dibuat untuk organisasi mahasiswa dan komunitas kecil: tenaga terbatas, dana terbatas, dan panitianya punya kuliah atau kerja.
 
-Dibuat untuk organisasi mahasiswa dan komunitas kecil: tenaga terbatas, dana terbatas, dan orang yang mengerjakannya punya kuliah atau kerja.
+## Peran
 
-## Tim
+Berkas perannya di `{akar}/peran/komunitas/`.
 
-| Agent | Kerjaannya |
-| --- | --- |
-| `aetheria-council:komunitas-acara` | konsep, proposal, TOR, rundown, risiko, pembagian tugas |
-| `aetheria-council:komunitas-dana` | anggaran, paket sponsor, penggalangan dana, laporan |
-| `aetheria-council:komunitas-konten` | publikasi, kalender konten, caption, server komunitas |
-| `aetheria-council:komunitas-lead` | penilai akhir, dari mata pihak yang diminta setuju |
-| pinjaman | `desain-grafis` (poster, dek), `riset-pustaka` (bahan diskusi) |
+| Peran | Kelas | Kerjaannya |
+| --- | --- | --- |
+| `acara` | pembuat | konsep, proposal, TOR, rundown, risiko, tugas |
+| `dana` | pembuat | anggaran, paket sponsor, penggalangan dana, laporan |
+| `konten` | pembuat, `model: sonnet` | kalender konten, caption, server komunitas |
+| `lead` | penilai | menilai dari mata pihak yang diminta setuju |
 
-| Misi | Tim biasa |
-| --- | --- |
-| proposal acara | acara, dana, lead |
-| cari sponsor | dana, konten, lead |
-| kampanye konten | konten, lead |
-| menata server | konten, lead |
+Pinjaman: `desain/grafis` (poster, dek), `riset/pustaka` (bahan diskusi).
 
-## Kartu referensi
+| Misi | hemat | biasa |
+| --- | --- | --- |
+| proposal acara | acara, lead. Anggaran ikut ditulis acara | acara, dana, lead |
+| cari sponsor | dana, lead | dana, konten, lead |
+| konten atau server | konten | konten, lead |
 
-| Kartu | Untuk |
-| --- | --- |
-| `referensi/acara.md` | konsep, isi proposal, hitung mundur, rundown, risiko |
-| `referensi/dana.md` | anggaran, sponsor, penggalangan dana, laporan |
-| `referensi/konten.md` | pilar konten, naskah, kalender, siaran pers, izin foto |
-| `referensi/discord.md` | struktur server, peran, izin, bot |
+## Kartu di `{akar}/skills/komunitas/referensi/`
 
-Pakai yang terpasang kalau ada: `marketing-skills:events`, `marketing-skills:social`, `marketing-skills:community-marketing`, `small-business:canva-creator`.
+`acara.md` isi proposal, hitung mundur, rundown, risiko. `dana.md` anggaran, sponsor, laporan. `konten.md` pilar, naskah, kalender, izin foto. `discord.md` struktur server, peran, izin, bot.
+
+Skill lain dipakai kalau terpasang: `marketing-skills:events`, `marketing-skills:social`, `marketing-skills:community-marketing`, `small-business:canva-creator`.
 
 ## Urutan kerja
 
-1. **Fakta dulu**: tanggal, tempat, jumlah peserta, dana yang sudah pasti, siapa yang menyetujui, format wajib dari lembaga. Yang belum ada ditandai `[ISI: ...]`, tidak dikarang.
+1. **Fakta dulu**: tanggal, tempat, peserta, dana yang pasti, siapa yang menyetujui, format wajib. Yang belum ada ditandai `[ISI: ...]`.
 2. **Konsep satu halaman**, lalu tunggu setuju pengguna sebelum proposal panjang ditulis.
-3. **Tulis** bagian masing-masing dari angka yang sama. Angka hidup di satu tempat, yaitu `anggaran.csv` di folder kerja.
-4. **Nilai**: lead membaca sebagai pembina, sponsor, atau peserta baru.
+3. **Tulis**. Angka dana hidup di satu tempat, yaitu `anggaran.csv` di folder kerja.
+4. **Nilai** sebagai pembina, sponsor, atau peserta baru.
 
 ## Batas
 
 - Email, pesan, posting, dan formulir pendaftaran dikirim setelah "ya", satu per satu.
-- Nama sponsor, pembicara, dan mitra yang belum setuju ditulis "calon".
+- Sponsor, pembicara, dan mitra yang belum setuju ditulis "calon".
 - Data peserta tidak dijual atau dijadikan keuntungan sponsor. Tawarkan pertemuan yang diikuti sukarela.
 - Tanda tangan, cap, dan pernyataan resmi milik orangnya.

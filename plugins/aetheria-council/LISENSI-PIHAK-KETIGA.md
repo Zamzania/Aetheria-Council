@@ -43,6 +43,14 @@ Tidak satu pun pembuat di bawah ini mendukung atau terlibat dalam proyek ini.
 | [benjaminjackson/nonprofit-fundraising-skills](https://github.com/benjaminjackson/nonprofit-fundraising-skills) | Copyright (c) 2026 Benjamin Jackson |
 | [Nyxiflare/discord-server-builder](https://github.com/Nyxiflare/discord-server-builder) | Copyright (c) 2026 Nyxiflare |
 | [Viprasol-Tech/claude-discord-bot-skills](https://github.com/Viprasol-Tech/claude-discord-bot-skills) | Copyright (c) 2026 Viprasol Tech Private Limited |
+| [kele-dev/Claude-Orchestrator-Skill](https://github.com/kele-dev/Claude-Orchestrator-Skill) | Copyright (c) 2026 Bagus Hari Wijaya |
+| [egorfedorov/claude-context-optimizer](https://github.com/egorfedorov/claude-context-optimizer) | Copyright (c) 2026 Egor Fedorov |
+| [taejunk79/unwritten-token-saver](https://github.com/taejunk79/unwritten-token-saver) | Copyright (c) 2026 Bryan Vine |
+| [russelleNVy/three-man-team](https://github.com/russelleNVy/three-man-team) | Copyright (c) 2026 Russell Aaron |
+| [jueyi6/empstack](https://github.com/jueyi6/empstack) | Copyright (c) 2026 jueyi6 |
+| [drona23/claude-token-efficient](https://github.com/drona23/claude-token-efficient) | Copyright (c) 2026 drona23 |
+| [Kir93/scrooge-mode](https://github.com/Kir93/scrooge-mode) | Copyright (c) 2026 Kir93 |
+| [dlepold/caveman-distillate](https://github.com/dlepold/caveman-distillate) | Copyright (c) 2026 dlepold |
 
 Untuk semua proyek di tabel itu berlaku teks berikut:
 
@@ -74,6 +82,7 @@ Teks lengkapnya di `lisensi/Apache-2.0.txt`. Isinya ditulis ulang dan diubah, ti
 | --- | --- |
 | [simonkoehler/event-skills](https://github.com/simonkoehler/event-skills) | Copyright 2026 Simon Koehler |
 | [Folio](https://github.com/stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine) | Copyright 2026 stanesjenson11-lgtm |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | JuliusBrussee |
 
 ## Creative Commons Attribution 4.0
 

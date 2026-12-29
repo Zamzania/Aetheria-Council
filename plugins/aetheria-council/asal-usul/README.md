@@ -19,6 +19,7 @@ Cara kerjanya: cari dulu skill dan plugin terbaik untuk tiap tim, baca isinya, a
 | acara dan komunitas | [komunitas.md](komunitas.md) |
 | lab riset | [riset.md](riset.md) |
 | meja analisis | [analisis.md](analisis.md) |
+| hemat token, semua tim | [hemat.md](hemat.md) |
 
 ## Kerangka bersama
 

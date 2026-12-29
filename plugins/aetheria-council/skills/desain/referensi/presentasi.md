@@ -25,7 +25,7 @@
 Urutan yang lazim: judul, latar dan masalah, pertanyaan penelitian (slide sendiri), kerangka teori dan konsep, metode, temuan satu per slide, pembahasan, keterbatasan, simpulan, daftar pustaka. Pedoman kampus menang kalau beda.
 
 - Slide terakhir yang tinggal di layar saat tanya jawab adalah simpulan, bukan "Terima kasih".
-- Siapkan slide lampiran untuk tiga sampai lima pertanyaan yang paling mungkin dari `riset-penguji`.
+- Siapkan slide lampiran untuk tiga sampai lima pertanyaan yang paling mungkin dari `riset/penguji`.
 - Kalimat di slide memakai kata yang sama dengan naskahnya.
 
 ## 5. Dek untuk sponsor atau mitra
