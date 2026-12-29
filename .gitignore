@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.tmp
+.refcache.json
+# hasil kerja dan profil pribadi tidak masuk repo
+profil.md
+*.mp4
+*.wav

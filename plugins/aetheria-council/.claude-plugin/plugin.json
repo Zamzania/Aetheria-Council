@@ -1,0 +1,10 @@
+{
+  "name": "aetheria-council",
+  "description": "Tujuh tim agent untuk Claude Code: studio game, efek VFX dan SFX, desain (grafis, UI, gerak, 3D game), musik, acara dan komunitas, lab riset, dan meja analisis pasar.",
+  "author": { "name": "Zamzania", "url": "https://github.com/Zamzania" },
+  "homepage": "https://github.com/Zamzania/Aetheria-Council",
+  "repository": "https://github.com/Zamzania/Aetheria-Council",
+  "license": "MIT",
+  "keywords": ["agents", "game", "roblox", "vfx", "sfx", "design", "blender", "music", "research", "skripsi", "indonesia"],
+  "network": { "hosts": ["api.crossref.org", "api.openalex.org"] }
+}

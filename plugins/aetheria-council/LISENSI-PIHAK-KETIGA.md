@@ -1,0 +1,87 @@
+# Lisensi pihak ketiga
+
+Plugin ini berlisensi MIT (lihat `LICENSE`). Sebagian kodenya diadaptasi, dan kartu referensinya disusun dari pengetahuan di proyek berikut. Apa yang diambil dan diubah dari masing-masing ada di `asal-usul/`.
+
+Tidak satu pun pembuat di bawah ini mendukung atau terlibat dalam proyek ini.
+
+## MIT
+
+| Proyek | Pemegang hak cipta |
+| --- | --- |
+| [frcron/roblox-crew](https://github.com/frcron/roblox-crew) | Copyright (c) 2026 roblox-crew contributors |
+| [RoDesignerAI/roblox-skills](https://github.com/RoDesignerAI/roblox-skills) | Copyright (c) 2026 JoCoding-Inc |
+| [agustinohalim/academic-writing-skills (skrip)](https://github.com/agustinohalim/academic-writing-skills) | Copyright (c) 2026 Agustino Halim |
+| [hugoguerrap/crypto-claude-desk](https://github.com/hugoguerrap/crypto-claude-desk) | Copyright (c) 2025 Crypto Trading Desk Contributors |
+| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Copyright (c) 2026 Donchitos |
+| [ThiagoFdaSLopes/game-dev-skills](https://github.com/ThiagoFdaSLopes/game-dev-skills) | Copyright (c) 2026 Thiago Lopes |
+| [TwitchFizzyyyz/roblox-vfx-skill](https://github.com/TwitchFizzyyyz/roblox-vfx-skill) | Copyright (c) 2026 Roblox VFX Skill contributors |
+| [lazyboy1234/roblox-vfx](https://github.com/lazyboy1234/roblox-vfx) | Copyright (c) 2026 lazyboy1234 |
+| [kanaworksai-hue/effekseer-vfx-skill](https://github.com/kanaworksai-hue/effekseer-vfx-skill) | Copyright (c) 2026 東京AI映像合同会社 |
+| [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | Copyright (c) 2026 Patch |
+| [adnvli/vfxskill](https://github.com/adnvli/vfxskill) | Copyright (c) 2026 the roblox-vfx-animation contributors |
+| [zriptic/roclicks-skills](https://github.com/zriptic/roclicks-skills) | Copyright (c) 2026 RoClicks (roclicks.gg) |
+| [latentastronaut/la-sfx-skill](https://github.com/latentastronaut/la-sfx-skill) | Copyright (c) 2026 Latent Astronaut |
+| [owoevan-dev/sfx-skill](https://github.com/owoevan-dev/sfx-skill) | Copyright (c) 2026 sfx-skill contributors |
+| [cjdum/claude-gamedev-skills](https://github.com/cjdum/claude-gamedev-skills) | Copyright (c) 2026 cjdum |
+| [Serion89/gamedev](https://github.com/Serion89/gamedev) | Copyright (c) 2026 Sahil Bhatt (Serion89) |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | Copyright (c) 2026 alchaincyf (花叔 · 花生) |
+| [fatihaydost/brand-identity-skill](https://github.com/fatihaydost/brand-identity-skill) | Copyright (c) 2026 Fatih Aydost |
+| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | Copyright (c) 2026 kaankiziltug |
+| [trhlow/design-poster](https://github.com/trhlow/design-poster) | Copyright (c) 2026 trhlow |
+| [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) | Copyright (c) 2026 echris6 |
+| [majidmanzarpour/blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) | Copyright (c) 2026 Majid Manzarpour |
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | Copyright (c) 2026 EL4CTEO |
+| [droppedoutofcontext/claude-3d-character-skill](https://github.com/droppedoutofcontext/claude-3d-character-skill) | Copyright (c) 2026 Ivan Vasilev |
+| [Vocaler-AI/music-skills](https://github.com/Vocaler-AI/music-skills) | Copyright (c) 2026 Vocaler |
+| [jtydhr88/lyric-writing-skills](https://github.com/jtydhr88/lyric-writing-skills) | Copyright (c) 2026 Terry Jia |
+| [aboydnw/singing-coach](https://github.com/aboydnw/singing-coach) | Copyright (c) 2026 Anthony Boyd |
+| [yangtan501-collab/vocal-coach](https://github.com/yangtan501-collab/vocal-coach) | Copyright (c) 2026 |
+| [Babinci/skills-for-makers](https://github.com/Babinci/skills-for-makers) | Copyright (c) 2026 Babinci |
+| [Underspace1/osu-mapping-skill](https://github.com/Underspace1/osu-mapping-skill) | Copyright (c) 2026 Underspace1 |
+| [msg2ai/conference-team-skills](https://github.com/msg2ai/conference-team-skills) | Copyright (c) 2026 MSG2AI |
+| [rdoyle99/event-sponsorship-skills](https://github.com/rdoyle99/event-sponsorship-skills) | Copyright (c) 2026 ConferenceDB |
+| [benjaminjackson/nonprofit-fundraising-skills](https://github.com/benjaminjackson/nonprofit-fundraising-skills) | Copyright (c) 2026 Benjamin Jackson |
+| [Nyxiflare/discord-server-builder](https://github.com/Nyxiflare/discord-server-builder) | Copyright (c) 2026 Nyxiflare |
+| [Viprasol-Tech/claude-discord-bot-skills](https://github.com/Viprasol-Tech/claude-discord-bot-skills) | Copyright (c) 2026 Viprasol Tech Private Limited |
+
+Untuk semua proyek di tabel itu berlaku teks berikut:
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Apache License 2.0
+
+Teks lengkapnya di `lisensi/Apache-2.0.txt`. Isinya ditulis ulang dan diubah, tidak ada berkas yang disalin.
+
+| Proyek | Pemegang hak cipta |
+| --- | --- |
+| [simonkoehler/event-skills](https://github.com/simonkoehler/event-skills) | Copyright 2026 Simon Koehler |
+| [Folio](https://github.com/stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine) | Copyright 2026 stanesjenson11-lgtm |
+
+## Creative Commons Attribution 4.0
+
+Lisensinya: https://creativecommons.org/licenses/by/4.0/
+
+- Agustino Halim, *academic-writing-skills* (teks panduan), https://github.com/agustinohalim/academic-writing-skills. **Diubah:** diterjemahkan sebagian, diringkas, dan ditulis ulang jadi kartu di `skills/riset/referensi/`.
+- meodai, *skill.color-expert*, https://github.com/meodai/skill.color-expert. **Diubah:** diringkas dan ditulis ulang di `skills/desain/referensi/warna-tipe.md`.
+
+## CC0
+
+[bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills) dilepas ke domain publik. Disebut di sini sebagai terima kasih.
