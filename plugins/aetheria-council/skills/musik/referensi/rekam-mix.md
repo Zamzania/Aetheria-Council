@@ -26,6 +26,23 @@
 | redup | 10 sampai 16 kHz | rak tinggi 1,5 sampai 3 dB, sesudah desis beres |
 | vokal tenggelam | 2 sampai 4 kHz di instrumen | beri tempat di instrumen sebelum menaikkan vokal |
 
+### EQ vokal per wilayah nada
+
+Satu grafik EQ untuk seluruh lagu sering memperbaiki nada tengah dan merusak nada tinggi.
+
+1. **Ukur dari rekaman mentah.** Aplikasi rekam dan preset sering sudah mengubah warna suara beberapa desibel, jadi EQ yang disusun dari hasil jadi akan meleset. Rekam 30 sampai 60 detik tanpa efek, musiknya hanya di headphone: bagian rendah, tengah, dan tinggi, ditambah beberapa detik bicara.
+2. **Pisahkan tiga wilayah nada**, lalu cari pita yang membengkak hanya di salah satunya. Yang naik di nada rendah (sekitar 100 sampai 200 Hz) terdengar ngebass. Yang naik di nada tinggi (sekitar 2 sampai 5 kHz) terdengar cempreng.
+3. **Potong pita yang hanya milik wilayah itu**, 2 sampai 4 dB. Kalau pitanya dipakai semua wilayah, pakai EQ dinamis, karena EQ biasa selalu menyala.
+4. **Suara acuan didekati, bukan disalin.** Bandingkan hanya di nada yang sama, dan ambil sekitar 60% selisihnya. Warna suara sendiri yang membuat orang mengenali penyanyinya. Selisih yang datang dari cara bernyanyi, seperti napas dan tenaga, tidak bisa dikejar dengan EQ.
+5. **Cek batasnya**: sesudah EQ, nada rendah tidak lebih ngebass, nada tinggi tidak lebih cempreng, dan desisnya tidak naik dibanding aslinya. Kemiripan yang melanggar ini ditolak.
+6. **Bandingkan** sebelum dan sesudah di volume yang disamakan, di tiga wilayah itu.
+
+Jarak mic dinamis: sekitar 6 sampai 8 cm untuk nada rendah, mundur ke 15 sampai 20 cm untuk nada tinggi. Lebih dekat menambah bass.
+
+### "Suaramu kekecilan"
+
+Cek dari hulu, satu per satu, sebelum menyentuh EQ: volume masukan mic di sistem, volume rekam alat virtualnya di sistem (sering tertinggal jauh di bawah 100), gerbang yang menelan awal kata, volume di pencampur, lalu pengaturan suara di aplikasi yang mendengar.
+
 ## 4. Urutan
 
 1. Seimbangkan volume saja. Sebagian besar mix selesai di sini.

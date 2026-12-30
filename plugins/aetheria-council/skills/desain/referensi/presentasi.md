@@ -27,6 +27,10 @@ Urutan yang lazim: judul, latar dan masalah, pertanyaan penelitian (slide sendir
 - Slide terakhir yang tinggal di layar saat tanya jawab adalah simpulan, bukan "Terima kasih".
 - Siapkan slide lampiran untuk tiga sampai lima pertanyaan yang paling mungkin dari `riset/penguji`.
 - Kalimat di slide memakai kata yang sama dengan naskahnya.
+- **Untuk pendengar di luar topik**: tiap istilah dijelaskan di slide tempat ia muncul, dalam setengah kalimat. Analoginya sedikit. Kalau slidenya kepanjangan, sederhanakan bahasanya dulu dan jangan langsung membuang isinya.
+- **Cek kelengkapan**: buat tabel subbab naskah di satu kolom dan nomor slidenya di kolom lain. Yang kosong berarti belum masuk, atau sengaja ditinggal dengan alasan.
+- **Hitung waktunya**: baca catatan pembicaranya, sekitar 120 sampai 130 kata per menit, lalu tambah jeda pindah slide.
+- Pilihan gaya kedua: judul berupa pertanyaan, dan satu kalimat penghubung di akhir slide yang mengantar ke slide berikutnya. Cocok kalau ceritanya memang rantai tanya jawab. Pakai satu gaya saja di satu dek.
 
 ## 5. Dek untuk sponsor atau mitra
 

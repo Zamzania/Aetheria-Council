@@ -33,6 +33,7 @@ Berkas perannya di `{akar}/peran/riset/`.
 | cari literatur | pustaka, verifikator | sama |
 | latihan sidang | penguji | sama |
 | kirim ke jurnal | editor, lead | pustaka, editor, verifikator, lead |
+| kegiatan lapangan jadi laporan atau artikel | penulis, verifikator | pustaka, penulis, verifikator, lead |
 
 Naskah yang akan diserahkan ke dosen, sidang, atau jurnal memakai mode biasa, kecuali pengguna meminta lain. Yang menulis tidak pernah memeriksa sumbernya sendiri, di mode apa pun, termasuk kalau yang menulis kamu.
 
@@ -45,7 +46,7 @@ Naskah yang akan diserahkan ke dosen, sidang, atau jurnal memakai mode biasa, ke
 
 ## Kartu di `{akar}/skills/riset/referensi/`
 
-`integritas.md` larangan dan pernyataan penggunaan AI. `pustaka.md` mencari dan menemukan celah. `bab.md` rantai rumusan sampai simpulan. `audit.md` empat belas modul pemeriksaan. `bahasa.md` EYD dan ciri tulisan mesin. `sidang.md` latihan jawab. `jurnal.md` memilih jurnal dan cek status.
+`integritas.md` larangan dan pernyataan penggunaan AI. `pustaka.md` mencari dan menemukan celah. `bab.md` rantai rumusan sampai simpulan. `audit.md` empat belas modul pemeriksaan. `bahasa.md` EYD dan ciri tulisan mesin. `sidang.md` latihan jawab. `jurnal.md` memilih jurnal dan cek status. `laporan-kegiatan.md` dari rekaman dan catatan lapangan ke laporan, berita, atau artikel. Untuk modul atau dokumen berseri, `{akar}/skills/desain/referensi/dokumen-berseri.md`.
 
 ## Alat di `{akar}/skills/riset/alat/`
 
@@ -68,6 +69,8 @@ Hasil alat adalah petunjuk, bukan putusan. "Tidak ditemukan" di Crossref tidak b
 ## Urutan kerja
 
 Bahan, tulis, periksa klaim baru dan yang berubah, bahasa, uji penguji kalau menuju sidang, lalu putusan. Kalimat bersitasi yang diubah editor kembali ke verifikator. Sebuah temuan beres hanya kalau teksnya berubah atau alasannya terbukti.
+
+Pinjaman: `ekonomi/makro`, `ekonomi/mikro`, dan `ekonomi/dunia` untuk mekanisme ekonomi di naskah. Sumbernya tetap dicek verifikator.
 
 Plugin `academic-research-skills` dan `co-researcher` punya tim agent sendiri. Pakai metodenya, dan jangan menjalankan timnya bertumpuk.
 

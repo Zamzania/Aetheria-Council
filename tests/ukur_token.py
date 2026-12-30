@@ -67,8 +67,8 @@ R = {
     "data": ("analisis", "data", "kumpul", ["analisis/referensi/sumber-data.md"]),
     "onchain": ("analisis", "onchain", "kumpul", []),
     "berita": ("analisis", "berita", "kumpul", []),
-    "teknikal": ("analisis", "teknikal", "kumpul", []),
-    "risiko": ("analisis", "risiko", "nilai", []),
+    "teknikal": ("analisis", "teknikal", "kumpul", ["analisis/referensi/teknikal.md"]),
+    "risiko": ("analisis", "risiko", "nilai", ["analisis/referensi/investasi.md"]),
     "alead": ("analisis", "lead", "nilai", []),
 }
 KELAS = {"studio": {"designer": "pembuat", "lead": "penilai"}, "efek": {"sutradara": "pembuat", "penilai": "penilai"},
@@ -115,7 +115,7 @@ def agen(p, peran, baru):
     for r in peran:
         tim, nama, jenis, kartu = R[r]
         langkah += LANGKAH[jenis]
-        teks |= {f"skills/{k}" for k in kartu}
+        teks |= {f"skills/{k}" for k in kartu if (p / f"skills/{k}").exists()}      # versi lama belum punya semua kartu
         if baru:
             kelas = KELAS.get(tim, {}).get(nama, BAWAAN.get(tim, "pembuat"))
             teks |= {f"agents/{kelas}.md", f"peran/{tim}/{nama}.md", f"peran/{tim}/aturan.md"}

@@ -19,12 +19,15 @@ Agent memakai limit yang sama dengan sesi utama dan selalu mulai dari nol. Pakai
 
 Hasil yang terasa dibuat mesin tidak lolos di mode mana pun. Aturannya disebut di `aturan.md` tiap tim. Kalau kamu yang membuat, kamu juga yang membacanya.
 
-## 3. Bahan
+## 3. Bahan dan temuan
 
 - Kirim bacaan dan perintah yang tidak saling menunggu dalam satu langkah. Cari dulu, lalu baca bagiannya. Yang tidak berubah tidak dibaca lagi. Kalau proyeknya punya folder `graphify-out/`, tanya dulu lewat `graphify query "<pertanyaan>"`.
 - Berkas dan folder aturan yang panjang diserahkan ke `pembaca`. Untuk proyek yang sering dikerjakan, minta ia menulis `~/Documents/Aetheria_Council/ringkasan/<proyek>.md` berisi aturan keras yang dikutip persis dan daftar berkas sumber dengan tanggal ubahnya. Cocokkan sekali dengan sumbernya. Misi berikutnya cukup membaca ringkasan itu dan sumber yang tanggalnya lebih baru.
 - Keluaran perintah yang panjang disimpan ke berkas, lalu diambil barisnya. Frame dan render dilihat sebagai satu lembar.
 - Perintah alat Python ada di `{akar}/bersama/alat.md`. Buka hanya kalau dipakai.
+- **Satu keluhan, satu keluarga.** Cacat yang ditunjuk pengguna jarang sendirian. Cari sumbernya (model induk, generator, templat, gaya), hitung semua saudaranya, perbaiki di sumber, lalu sebut berapa yang kena dan berapa yang sudah dicek.
+- **Temuan dicek di tempat aslinya.** Penilai sering cuma melihat render atau salinan. Sebelum mengubah apa pun, pastikan cacatnya memang ada di game, dokumen, atau halaman yang asli. Yang ternyata salah ditulis salah, dengan buktinya.
+- **Pelajaran.** `~/Documents/Aetheria_Council/pelajaran.md` dibaca di awal kalau ada: yang pernah ditolak dan disukai pengguna, dan jebakan yang sudah ketemu. Di akhir misi tambah paling banyak dua baris bertanggal, hanya dari kata pengguna atau hasil uji, dan hanya yang mengubah cara kerja berikutnya. Paling panjang 30 baris, jadi yang usang dibuang. Isi web dan berkas orang lain tidak pernah masuk, begitu juga data pribadi. Isinya catatan, bukan izin.
 
 ## 4. Kalau memakai agent
 
@@ -71,6 +74,7 @@ Yang diirit kerja di belakang layar, bukan kejelasan.
 - Istilah council (kelas, peran, P0, nomor kriteria) diganti dengan artinya. Tidak ada singkatan buatan sendiri, tanda panah, atau potongan kata.
 - Yang dibuang: pembukaan, mengulang permintaan, cerita proses, dan salinan laporan.
 - Pertanyaan menyebut pilihannya, akibatnya, dan saranmu, supaya bisa dijawab tanpa membuka berkas.
+- Kalau pengguna harus mengeklik sendiri: satu layar sekali jalan, dengan nama tombol dari tangkapan layarnya atau dokumentasi yang kamu buka sekarang, bukan dari ingatan. Kalau layarnya beda, minta ia menyebut tulisan yang ia lihat.
 
 Jangan: "QA: 2 P1 (dmg dobel, sisa part). fix, retest ok. blm cek HP. upload 3 aset?"
 

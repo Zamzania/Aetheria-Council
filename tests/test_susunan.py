@@ -14,7 +14,7 @@ AGEN = {f.stem: f.read_text(encoding="utf-8") for f in sorted((P / "agents").glo
 PERAN = {"/".join(f.relative_to(P / "peran").with_suffix("").parts): f.read_text(encoding="utf-8") for f in sorted((P / "peran").glob("*/*.md"))}
 SKILL = {f.parent.name: f.read_text(encoding="utf-8") for f in sorted((P / "skills").glob("*/SKILL.md"))}
 MD = {f: f.read_text(encoding="utf-8") for f in sorted(P.rglob("*.md"))}
-TIM = [s for s in SKILL if s not in ("council", "profil", "manusiawi")]
+TIM = [s for s in SKILL if s not in ("council", "profil", "manusiawi", "belajar")]
 TEKS = [f for f in AKAR.rglob("*") if f.is_file() and ".git" not in f.parts and "__pycache__" not in f.parts]
 
 
@@ -53,7 +53,7 @@ class Susunan(unittest.TestCase):
         for n in ("penilai", "pemeriksa", "pembaca", "pengumpul"):
             self.assertFalse(bisa(kepala(AGEN[n]), "Edit"), n)
         for peran in ("studio/lead", "efek/penilai", "desain/kritikus", "musik/produser", "komunitas/lead",
-                      "riset/lead", "riset/verifikator", "riset/penguji", "analisis/risiko", "analisis/lead"):
+                      "riset/lead", "riset/verifikator", "riset/penguji", "analisis/risiko", "analisis/lead", "ekonomi/penguji"):
             self.assertIn(kelas(peran), ("penilai", "pemeriksa"), peran)
 
     def test_riset_tidak_pernah_diturunkan(self):
@@ -72,7 +72,7 @@ class Susunan(unittest.TestCase):
         self.assertFalse(bisa(kepala(AGEN["pengumpul"]), "mcp__CoinDesk__apa_saja"))
 
     def test_peran_dan_kelas_saling_cocok(self):
-        self.assertEqual(len(PERAN), 42 + len(TIM))
+        self.assertEqual((len(TIM), len(PERAN)), (8, 49 + len(TIM)))
         for peran in PERAN:
             if not peran.endswith("/aturan"):
                 self.assertIn(kelas(peran), AGEN, peran)
@@ -86,8 +86,14 @@ class Susunan(unittest.TestCase):
     def test_tiap_tim_dan_penilai_menolak_kesan_mesin(self):
         for tim in TIM:
             self.assertRegex(PERAN[f"{tim}/aturan"], r"manusiawi/referensi/inti\.md.*manusiawi/referensi/\w+\.md")
-        for peran in ("studio/lead", "efek/penilai", "desain/kritikus", "musik/produser", "komunitas/lead", "riset/lead"):
+        for peran in ("studio/lead", "efek/penilai", "desain/kritikus", "musik/produser", "komunitas/lead", "riset/lead", "ekonomi/penguji"):
             self.assertRegex(PERAN[peran], r"`inti\.md`", peran)
+
+    def test_yang_bisa_diajarkan_menunjuk_mode_belajar(self):
+        for tim in ("ekonomi", "analisis"):
+            self.assertIn("skills/belajar/SKILL.md", SKILL[tim], tim)
+        for f in re.findall(r"\{akar\}/skills/(\w+)/referensi/`", SKILL["belajar"]):
+            self.assertTrue((P / "skills" / f / "referensi").is_dir(), f)
 
     def test_biaya_diam(self):
         self.assertEqual([n for n, t in SKILL.items() if kepala(t).get("disable-model-invocation") != "true"], ["council"])
@@ -115,7 +121,7 @@ class Susunan(unittest.TestCase):
     def test_nama_kartu_yang_disebut_ada(self):
         punya = {f.name for f in P.rglob("*.md")} | {f.name for f in P.rglob("*.py")}
         kerja = {"brief.md", "status.md", "laporan.md", "report.md", "feedback.md", "profil.md", "peta.md", "berkas.py",
-                 "arah-terpilih.md", "sumber.md"}
+                 "arah-terpilih.md", "sumber.md", "pelajaran.md", "standar.md"}
         for f, teks in MD.items():
             if "asal-usul" in f.parts or f.name == "LISENSI-PIHAK-KETIGA.md":
                 continue

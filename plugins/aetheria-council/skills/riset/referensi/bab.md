@@ -56,3 +56,18 @@ Untuk penelitian yang bahannya peraturan dan pernyataan resmi:
 - Bangun garis waktu dulu. Banyak kesimpulan salah karena urutan peristiwanya terbalik.
 - Baca naskah asli, bukan ringkasan berita. Bandingkan antara yang tertulis, yang diucapkan pejabat, dan yang dijalankan.
 - Pengodean: kutipan, sumber dan halaman, kode, alasan. Dua puluh baris pertama dikode ulang seminggu kemudian untuk menguji konsistensi.
+
+## 7. Menguji aturan pengodean dan simpulannya
+
+Penguji menyerang di sini, jadi serang duluan.
+
+- **Bisakah aturannya kalah?** Untuk tiap kode, tulis bukti seperti apa yang akan menghasilkan kode sebaliknya. Kalau semua dokumen yang mungkin ada pasti masuk ke kode yang sama, aturannya sudah berisi jawabannya. Ubah.
+- **Ganti aturannya sekali.** Kode ulang dengan definisi lain yang juga masuk akal, lalu lihat apakah simpulannya bertahan. Laporkan dua-duanya.
+- **Rentang yang seimbang.** Membandingkan dua periode yang panjangnya berbeda membuat jumlah kejadiannya tidak setara. Pakai jumlah per tahun, atau potong jadi sama panjang.
+- **Penjelasan tandingan** ditulis sebagai tabel, dan bukti yang tidak cocok tetap masuk:
+
+  | Penjelasan | Kalau benar, seharusnya terlihat | Yang terlihat | Putusan |
+  | --- | --- | --- | --- |
+
+- **Simpulan menyebut syaratnya**: berlaku untuk kasus, rentang, dan jenis dokumen apa.
+- **Pengodenya satu orang?** Tulis apa adanya di keterbatasan, sertakan buku kode dan contoh barisnya di lampiran. Jangan menyebut angka kesepakatan antarpengode kalau tidak ada pengode kedua.

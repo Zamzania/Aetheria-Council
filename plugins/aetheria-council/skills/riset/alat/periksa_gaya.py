@@ -200,6 +200,31 @@ def _kata(teks):
     return re.findall(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*", teks)
 
 
+# Frasa tanpa salah satu kata ini biasanya istilah ("nilai tukar rupiah") dan memang harus sama terus.
+SAMBUNG = {"ini", "itu", "tersebut", "bahwa", "hal", "karena", "sehingga", "adalah", "merupakan", "dapat", "menjadi"}
+
+
+def frasa_berulang(prosa, jumlah_kata, ambang):
+    """Frasa dua sampai empat kata yang terlalu sering, dengan nomor barisnya. Paling banyak delapan."""
+    tempat = {}
+    for nomor, teks in prosa:
+        for potong in re.split(r"[.,;:!?()\[\]\"“”]", teks.lower()):
+            kata = _kata(potong)
+            for n in (2, 3, 4):
+                for i in range(len(kata) - n + 1):
+                    tempat.setdefault(tuple(kata[i:i + n]), []).append(nomor)
+    batas = max(ambang.get("frasa_minimum", 8), ambang.get("frasa_per_1000_kata", 1.0) * jumlah_kata / 1000.0)
+    lolos = ambang.get("frasa_dikecualikan", [])
+    kena = {f: t for f, t in tempat.items() if len(t) >= batas and SAMBUNG & set(f)
+            and not any(x in " ".join(f) for x in lolos)}
+    hasil = []      # frasa yang memuat atau termuat di frasa yang sudah dicatat tidak diulang
+    for f, t in sorted(kena.items(), key=lambda x: (-len(x[1]), -len(x[0]))):
+        teks = " ".join(f)
+        if not any(teks in h or h in teks for h, _ in hasil):
+            hasil.append((teks, t))
+    return hasil[:8]
+
+
 # Rentang emoji sesungguhnya. Sengaja tidak memakai "semua di atas U+2500":
 # penanda tingkat kesulitan ◆ (U+25C6), panah, centang, dan huruf Yunani pada
 # notasi Big-O semuanya jatuh di sana dan bukan hiasan.
@@ -258,6 +283,17 @@ def periksa_struktur(berkas, baris, pola):
                       "Buang sebagian. Kata ini menandai tulisan mesin lewat "
                       "kekerapannya, bukan lewat keberadaannya.",
                       "%d kemunculan" % jumlah)
+
+    # 1b2. Frasa sambung yang terlalu sering ("penelitian ini", "menunjukkan bahwa").
+    if jumlah_kata >= ambang.get("frasa_kata_minimum", 800):
+        for frasa, tempat in frasa_berulang(prosa, jumlah_kata, ambang):
+            catat(tempat[0], "frasa-berulang", "ringan",
+                  "\"%s\" muncul %d kali, %.1f per 1.000 kata."
+                  % (frasa, len(tempat), len(tempat) * 1000.0 / jumlah_kata),
+                  "Sebagian ganti dengan nama bendanya, atau gabungkan "
+                  "kalimatnya. Istilah teknis tetap sama.",
+                  "baris " + ", ".join(str(n) for n in tempat[:10]) +
+                  (" ..." if len(tempat) > 10 else ""))
 
     # 1c. Rujukan sub-bab lintas bab yang tidak menyebut babnya. "§1.5" dibaca
     # dari dalam Bab 2 tidak memberi tahu pembaca bahwa ia harus membuka bab

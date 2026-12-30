@@ -50,6 +50,15 @@ class PolaGaya(unittest.TestCase):
         self.assertEqual(kode("Kebijakan ini merupakan langkah krusial dan komprehensif. Selain itu, aturannya diterbitkan tahun 2023. "
                               "Kamu bisa membacanya di situs resmi. Orangnya jujur, makanya dipercaya."), set())
 
+    def test_frasa_yang_keseringan(self):
+        isi = " ".join(f"Data ke-{i} dari penelitian ini menunjukkan bahwa nilai tukar rupiah berubah pada bab ini." for i in range(70))
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.md"
+            f.write_text(isi, encoding="utf-8")
+            kena = [t for t in periksa_gaya.periksa(f, periksa_gaya.muat_pola(periksa_gaya.POLA_BAKU)) if t.kode == "frasa-berulang"]
+        self.assertTrue(any("penelitian ini" in t.pesan and "70 kali" in t.pesan for t in kena))
+        self.assertFalse(any('"nilai tukar rupiah"' in t.pesan or "bab ini" in t.pesan for t in kena))    # istilah, dan frasa wajib
+
     def test_aturan_ajar_hanya_kalau_diminta(self):
         self.assertIn("register-anda", kode("Coba kamu hitung.", ajar=True))
 

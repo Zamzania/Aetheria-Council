@@ -24,13 +24,19 @@ hangat atau dingin, klasik atau masa kini, main-main atau serius, mewah atau ter
 
 Rekomendasikan satu. Pilihan lebih dari tiga membuat orang ragu, bukan yakin.
 
+**Kasar dulu kalau urusannya selera.** Bentuknya dua atau tiga papan kecil: satu potong bagian depan dengan huruf, warna, dan satu gambar aslinya. Belum ada halaman utuh yang dibangun.
+
+- Ditolak sekali: tanya bagian mana yang ganjal (susunan, warna, huruf, gambar, atau gerak) dan apa satu contoh yang ia suka. Catat jawabannya di `pelajaran.md`.
+- Tidak ada rombakan penuh kedua sebelum satu arah dipilih. Mengulang seluruhnya dengan tebakan baru membuang tenaga dan membuat pengguna makin sulit menjelaskan maunya.
+- "Bagus, tapi..." berarti arahnya benar. Ubah bagian itu saja.
+
 ## 5. Uji refleks
 
 Tanya: **"Akankah aku mengusulkan huruf, warna, atau bentuk ini untuk merek lain di bidang yang sama?"** Kalau ya, itu kebiasaan, bukan keputusan. Ganti, atau beri alasan nyata dari brief: diminta pengguna, pesaing tidak ada yang memakainya, aset lama, atau batas produksi. "Terasa premium" bukan alasan.
 
 ## 6. Kebiasaan mesin
 
-Daftarnya di `{akar}/skills/manusiawi/referensi/visual.md`, termasuk refleks kedua yang terasa berselera. Selera pengguna, misalnya gaya klasik bangsawan, tetap menang: kerjakan dengan rujukan yang tepat zaman, bahan nyata, dan satu hal yang hanya miliknya.
+Daftarnya di `{akar}/skills/manusiawi/referensi/visual.md`, termasuk refleks kedua yang terasa berselera. Selera pengguna tetap menang, juga kalau gayanya ada di daftar itu: kerjakan dengan rujukan yang tepat zaman, bahan nyata, dan satu hal yang hanya miliknya.
 
 ## 7. Meminjam rujukan
 

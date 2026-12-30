@@ -18,12 +18,15 @@ Cara kerjanya: cari dulu skill dan plugin terbaik untuk tiap tim, baca isinya, a
 | musik | [musik.md](musik.md) |
 | acara dan komunitas | [komunitas.md](komunitas.md) |
 | lab riset | [riset.md](riset.md) |
+| ekonomi | [ekonomi.md](ekonomi.md) |
 | meja analisis | [analisis.md](analisis.md) |
 | hemat token, semua tim | [hemat.md](hemat.md) |
 | anti kesan mesin, semua tim | [manusiawi.md](manusiawi.md) |
+| mode belajar, semua tim | [belajar.md](belajar.md) |
+| pelajaran dari pemakaian nyata | [pemakaian.md](pemakaian.md) |
 
 ## Kerangka bersama
 
 `bersama/cara-kerja.md` memakai gagasan dari roblox-crew (tim sekecil mungkin, satu pemilik per berkas, label bukti), crypto-claude-desk (cek berkas laporan benar ada sebelum lanjut), dan academic-writing-skills (alasan sebelum putusan, masalah beres hanya kalau hasilnya berubah).
 
-Yang diubah: ketiganya punya aturan sendiri yang saling bertabrakan kalau dipasang bersama. Di sini hanya ada satu berkas aturan untuk tujuh tim, satu tim pemimpin per misi, dan satu daftar hal yang selalu menunggu "ya".
+Yang diubah: ketiganya punya aturan sendiri yang saling bertabrakan kalau dipasang bersama. Di sini hanya ada satu berkas aturan untuk semua tim, satu tim pemimpin per misi, dan satu daftar hal yang selalu menunggu "ya".

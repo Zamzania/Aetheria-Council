@@ -1,5 +1,18 @@
 # Perubahan
 
+## 30 Desember 2026, ekonomi dan belajar
+
+- Tim baru `/aetheria-council:ekonomi`: makro, mikro, dagang dan kurs, membaca data, membedah kebijakan. Lima peran, enam kartu, dan `kurva.py` yang menghitung sekaligus menggambar permintaan, penawaran, pajak, batas harga, dan monopoli.
+- Tim analisis diperdalam: peran `fundamental` dan `token`, serta kartu laporan keuangan, valuasi, investasi, kripto, grafik (termasuk Smart Money Concept dengan hasil ujinya), dan uji strategi. Alat baru `nilai_saham.py` dan `uji_strategi.py`.
+- Mode baru `/aetheria-council:belajar`: menjelaskan, membimbing, melatih, dan melanjutkan, untuk topik semua tim. Bilang "ajarin aku ..." juga jalan.
+- Dari pemakaian nyata: satu keluhan diperiksa sampai ke sumber dan saudaranya, temuan penilai dicek di tempat aslinya, `pelajaran.md` di komputermu supaya kesalahan tidak terulang, dan panduan klik satu layar sekali jalan.
+- Game dan 3D: hemat bacaan di Roblox Studio, cek aset di posisi pakainya, pohon di lereng, cara merombak peta lama, tutorial pemain baru, sistem jual, dan tabel pembeda untuk satu keluarga aset.
+- Musik: map osu! mengikuti drum dengan angka yang diukur, dan EQ vokal per wilayah nada.
+- Riset: catatan kaki Chicago edisi 18, uji aturan pengodean dan penjelasan tandingan, memeriksa audit dari AI lain, alur revisi naskah, dan kartu baru dari kegiatan ke artikel. `periksa_gaya.py` menghitung frasa sambung yang keseringan.
+- Desain dan komunitas: papan arah kasar sebelum membangun penuh, kartu dokumen berseri, slide untuk pendengar awam, dan bot Discord yang menyambung ke yang sudah ada.
+- README: cara menyalakan pembaruan otomatis.
+- Beban diam naik 36 token, dan misi contoh naik 0,3 sampai 1,5 persen.
+
 ## 30 Desember 2026, manusiawi
 
 - Hasil yang terasa dibuat AI sekarang ditolak di semua tim. Aturannya satu berkas inti dan enam kartu bidang: tulisan, visual, 3D, efek, musik, dan game. Tiap agent hanya membaca inti dan kartu bidangnya.

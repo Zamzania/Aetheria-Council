@@ -32,7 +32,7 @@ Pinjaman: `desain/grafis` (poster, dek), `riset/pustaka` (bahan diskusi).
 
 ## Kartu di `{akar}/skills/komunitas/referensi/`
 
-`acara.md` isi proposal, hitung mundur, rundown, risiko. `dana.md` anggaran, sponsor, laporan. `konten.md` pilar, naskah, kalender, izin foto. `discord.md` struktur server, peran, izin, bot.
+`acara.md` isi proposal, hitung mundur, rundown, risiko. `dana.md` anggaran, sponsor, laporan. `konten.md` pilar, naskah, kalender, izin foto. `discord.md` struktur server, peran, izin, bot. Untuk laporan atau berita sesudah acara, `{akar}/skills/riset/referensi/laporan-kegiatan.md`.
 
 Skill lain dipakai kalau terpasang: `marketing-skills:events`, `marketing-skills:social`, `marketing-skills:community-marketing`, `small-business:canva-creator`.
 

@@ -39,6 +39,16 @@ Satu pertanyaan sekali jalan. Tunggu jawaban pengguna. Lalu tunjukkan satu hal y
 
 Catatan penguji ditulis apa adanya hari itu juga: siapa, isinya, halaman, dan tanda wajib atau saran. Kelompokkan, tentukan urutan pengerjaan dari hulu, dan buat tabel jawaban: catatan, yang diubah, halaman baru. Sebuah catatan selesai kalau teksnya berubah atau penguji menerima alasannya.
 
-## 6. Bimbingan
+## 6. Alur revisi naskah
+
+1. **Periksa dulu**, jangan langsung mengubah. Hasilnya tabel: catatan penguji, artinya, usul perubahan, bagian yang ikut terdampak.
+2. **Tunggu disetujui**, butir per butir. Catatan yang meminta memilih dijawab dengan satu rekomendasi dan alasannya.
+3. **Revisi di salinan berkas Word pengguna**, dengan gaya dan susunan yang sudah ada. Teks yang berubah disorot kuning. Tiap putaran jadi berkas versi baru, dan versi lama tetap ada.
+4. **Cek yang ikut bergeser**: rumusan, istilah, nomor tabel, daftar isi, abstrak, dan daftar pustaka.
+5. **Tutup dengan daftar untuk pengguna**: yang harus diisi atau dicek sendiri, urut dari yang paling berpengaruh.
+
+Jebakan Word: halaman kosong biasanya datang dari pemisah halaman ganda (pemisah manual ditambah "Page break before" di gaya judul). Daftar isi dan nomor halaman tidak berubah sampai diperbarui (Ctrl+A lalu F9). Sesudah selesai, ubah ke PDF dan lihat halamannya, karena nomor dan tabel sering bergeser.
+
+## 7. Bimbingan
 
 Satu putaran paling banyak lima arahan. Putusannya lanjut, perbaiki, atau berhenti. Dua catatan yang bertentangan dibawa ke pembimbing dengan satu usulan, bukan dipilih diam-diam.

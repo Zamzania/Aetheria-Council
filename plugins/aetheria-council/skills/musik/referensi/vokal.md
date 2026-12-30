@@ -35,6 +35,10 @@ Orang mengenali penyanyi dari kebiasaan kecil yang berulang, bukan dari teknik t
 
 Peta satu lagu: tulis di tiap baris apakah suaranya bicara, bisik, penuh, atau melayang. Yang datar dari awal sampai akhir biasanya karena petanya tidak pernah dibuat.
 
+Kalau pengguna bilang nadanya "teriak" atau ragu itu falsetto: lihat angkanya. Suara dada yang didorong naik volumenya bertambah dan nada keduanya lebih kuat daripada nada dasarnya. Falsetto kebalikannya: nada dasarnya dominan, lebih pelan, dan berangin. Latihannya sirene pelan di "u" atau "ng", tanpa menambah tenaga.
+
+EQ dan jarak mic per wilayah nada ada di `rekam-mix.md`.
+
 ## 4. Persiapan rekam
 
 Pemanasan 5 sampai 8 menit (sedotan, getar bibir, sirene, frasa pelan). Air biasa sepanjang hari, bukan sesaat sebelum rekam. Rekam bagian yang berat di tengah sesi, bukan di awal atau akhir. Tiga ambilan utuh lebih dulu, baru potongan.

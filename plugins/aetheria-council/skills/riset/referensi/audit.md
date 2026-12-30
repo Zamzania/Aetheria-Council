@@ -56,7 +56,18 @@ Untuk S1 ukurannya pekerjaan yang benar dan utuh pada masalah nyata. Kebaruan ti
 
 Sebelum menulis `critical` atau `major`, cari penjelasan yang tidak bersalah lebih dulu: mungkin dijelaskan di catatan kaki atau lampiran. Selera bukan temuan. Jangan menuduh plagiat atau tulisan AI dari gaya bahasa. Kalau penting, sebut bukti apa yang bisa memastikannya dan beri status `not_assessable`.
 
-## 5. Menulis hasilnya
+## 5. Hasil audit dari AI lain
+
+Yang dibawa pengguna dari mesin pencari ber-AI, chatbot lain, atau pemeriksa otomatis adalah kumpulan klaim, bukan temuan. Pecah jadi tabel, lalu buka sumbernya satu per satu:
+
+| No | Klaimnya | Letak di naskah | Putusan: benar, salah, tidak bisa dipastikan | Sumber yang dibuka | Yang diubah |
+| --- | --- | --- | --- | --- | --- |
+
+Naskah hanya berubah untuk yang benar. Yang salah dijawab dengan buktinya, supaya pengguna bisa menjelaskan kalau ditanya. Yang tidak bisa dipastikan ditulis begitu, tidak diam-diam diikuti.
+
+**Bukti sudah membaca.** Untuk dokumen panjang, laporan menyebut jumlah halamannya dan rentang halaman yang benar-benar dibaca. Alat pembaca sering berhenti di tengah tanpa memberi tahu. "Tidak disebut di undang-undang ini" hanya boleh ditulis kalau seluruhnya terbaca atau teksnya sudah dicari utuh.
+
+## 6. Menulis hasilnya
 
 Simpan `audit.json` di folder audit, lalu jalankan `python alat/report_audit.py <folder audit>`. Skrip menolak audit yang tidak konsisten, dan membetulkan nomor baris dari kutipannya.
 

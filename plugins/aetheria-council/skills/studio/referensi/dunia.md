@@ -31,10 +31,24 @@ Dinding polos yang panjang memberi kesan belum selesai. Pecah dengan perubahan k
 
 Rencana berisi aset, posisi, putaran, ukuran, dan benih acak. Bangun lewat generator yang bisa diulang, dan simpan rencananya. Perubahan dilakukan di rencana, bukan digeser tangan.
 
-## 6. Audit
+## 6. Merombak yang sudah ada
+
+Membongkar peta lama lebih berisiko daripada membangun baru, karena ada bagian yang tidak pernah tercatat.
+
+1. **Data semua lapisan**: folder, jumlah bagian, dan script yang membuatnya. Lapisan yang muncul saat game jalan juga dihitung.
+2. **Cari yang bertumpuk**: dua lapisan yang mengisi tempat yang sama, sisa versi lama, dan benda tanpa pemilik. Sering di sini sebab "berantakan"-nya.
+3. **Simpan cadangan** medan dan lapisan yang akan diubah. Catat cara mengembalikannya sebelum mulai.
+4. **Kunci titik tetap**: tempat muncul, toko, pintu, penanda misi, dan koordinat yang dipakai script.
+5. **Bangun satu wilayah sampai selesai**, tunjukkan, baru lanjut.
+6. **Jalani**: tiap jalur ditempuh dua arah oleh satu boneka uji sampai tiba, bukan dipindahkan. Catat titik tersangkut dan jatuh.
+7. **Rapikan pandangan**: jarangkan pohon yang menutupi bangunan dan landmark, dan cek pijakan tiap NPC terhadap lantai barunya.
+
+Serahkan daftar: yang dihapus, yang dipindah, yang sengaja dibiarkan.
+
+## 7. Audit
 
 Sesudah dibangun, hitung: pasangan kotak yang bertumpuk, benda yang tidak menyentuh apa pun, benda yang tenggelam lebih dari sepertiga, bidang kembar yang berkedip, celah selebar pemain, jumlah aset unik, jumlah salinan yang terlihat dari satu titik. Jalur utama ditelusuri dengan berjalan, tidak dengan pindah tempat.
 
-## 7. Bercerita lewat tempat
+## 8. Bercerita lewat tempat
 
 Pilih satu kejadian yang pernah terjadi di sini, lalu tinggalkan tiga bekasnya. Pemain yang merangkainya sendiri lebih ingat daripada yang membaca papan.

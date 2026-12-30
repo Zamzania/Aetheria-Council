@@ -32,6 +32,16 @@ Dipakai pembuat sebagai target dan lead sebagai alat ukur. Aturan proyek menang 
 - Tidak menutupi lawan atau tanda bahaya terlalu lama, dan tidak meninggalkan sisa objek.
 - Kilat layar penuh paling banyak tiga per detik, dan ada versi "kurangi gerak".
 
+## Satu keluarga, tiap anggota berbeda
+Sebelum membuat satu keluarga (ras, senjata, elemen, monster, ikan), tulis tabel pembedanya, satu baris per anggota:
+
+| Anggota | Siluet | Gerak | Bahan | Bunyi | Tanda yang hanya miliknya |
+| --- | --- | --- | --- | --- | --- |
+
+- Dua anggota yang bedanya cuma warna berarti belum selesai. Bedakan paling sedikit di dua kolom, salah satunya siluet atau gerak.
+- Makin langka, makin kaya: bentuk lebih rumit, bahan lebih mewah, efek berlapis, dan bunyi sendiri. Yang biasa tetap rapi dan sederhana, supaya yang langka terasa.
+- Yang sudah ada didata dulu, supaya yang baru tidak kembar dengan yang lama.
+
 ## Kode
 - Di game daring, server memeriksa setiap permintaan klien.
 - Data pemain lama tetap terbaca, dan gagal memuat tidak pernah menimpa data.

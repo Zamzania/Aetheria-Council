@@ -10,6 +10,8 @@ Dibaca dari dokumentasi dan plugin yang tercatat di `asal-usul/`, 29 Desember 20
 - Konsol kosong bukan berarti bersih. Baca `LogService:GetLogHistory()`.
 - `execute_luau` bisa mengembalikan `CameraType` ke bawaan.
 - Script dibatasi 200.000 huruf.
+- **Hemat bacaan.** Isi Studio adalah pemakan token terbesar. Cari letaknya dulu (`script_grep`, `script_search`, `search_game_tree`), lalu `script_read` di rentang barisnya saja. `execute_luau` mengembalikan jumlah dan paling banyak lima contoh terburuk, bukan daftar lengkap: "412 benda, 37 melayang, terburuk: ...".
+- Survei peta dikerjakan sekali, lalu ditulis ke `~/Documents/Aetheria_Council/ringkasan/<proyek>.md`: lapisan, script pembuatnya, jumlah bagian, batas area, tanggal. Misi berikutnya membaca itu dan mengecek satu dua titik, bukan menyurvei dari nol.
 - "User is not authorized" biasanya berarti Studio keluar dari akun. Pengguna yang masuk lagi.
 - Model gratis masuk karantina dulu. Cari `require(` dengan angka, `getfenv`, `loadstring`, `HttpService`, `TeleportService`, `MarketplaceService`, dan script tersembunyi sebelum dipakai.
 

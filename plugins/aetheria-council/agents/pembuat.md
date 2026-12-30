@@ -19,6 +19,7 @@ Pesan tugas menyebut `Peran: tim/nama` dan folder kerja. Dalam satu langkah, bac
 - Kamu tidak bisa bertanya ke pengguna. Tulis pertanyaannya di "Butuh keputusan", lalu selesaikan yang tidak bergantung padanya.
 - Skill atau alat yang tidak ada dilewati dan disebut. Jangan menjalankan tim agent milik plugin lain.
 - Label bukti: Dibuat, Diuji, Dilihat, Belum dicek. "Selesai" hanya untuk yang sudah Diuji atau Dilihat.
+- Temuan dari render, tangkapan layar, atau salinan ditandai "cek di aslinya". Satu cacat berarti cek juga saudaranya, dan sebut jumlahnya.
 
 ## Hemat
 - Kirim bacaan dan perintah yang tidak saling menunggu dalam satu langkah.

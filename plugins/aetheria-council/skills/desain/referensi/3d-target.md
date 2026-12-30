@@ -4,6 +4,12 @@ Baca bagian mesinmu saja. Ditulis 29 Desember 2026, jadi batas dan nama tombol d
 
 Untuk semua: ekspor hanya mesh serah, tulang pengubah bentuk, soket, tabrakan, dan klip yang dipilih. Lampu, kamera, pahatan, dan rig pengendali tinggal. Sesudah ekspor, impor ulang ke Blender kosong dan bandingkan ukuran, segitiga, material, dan pose.
 
+**Cek di posisi pakainya**, sesudah masuk mesin, satu per satu:
+
+- Alat dan senjata digenggam karakter: yang dipegang gagangnya, bilahnya menghadap ke luar, dan semua bagian menyatu saat tangan bergerak.
+- Ornamen badan (tanduk, sayap, ekor, jubah) diukur terhadap tinggi karakter waktu berdiri, duduk, lari, dan lompat. Tidak menembus tanah, badan, atau kamera.
+- Benda kecil dilihat juga di ikon atau tasnya.
+
 ## Roblox
 
 - FBX atau GLB. Skala FBX "FBX Units Scale", `add_leaf_bones=False`, tekstur ikut tertanam. Satu klip animasi per berkas.
@@ -12,6 +18,8 @@ Untuk semua: ekspor hanya mesh serah, tulang pengubah bentuk, soket, tabrakan, d
 - Satu stud sekitar 0,28 m kalau memakai skala dunia nyata, tapi banyak game memakai skala sendiri. Tanya proyeknya, lalu cek terhadap karakter setinggi kira-kira 5 stud.
 - LOD dibuat Roblox lewat `RenderFidelity`. Pilih `CollisionFidelity` paling sederhana yang cukup.
 - Tubuh avatar R15 punya aturan sendiri: 15 bagian bernama tetap, sangkar luar, titik pasang. Ikuti templat resminya.
+- Hasil impor GLB bisa terputar 180 derajat. Bandingkan letak titik mesh asli dengan yang di game: ujung bilah, gagang, dan muka depan harus di sisi yang benar. Membandingkan dua berkas dari sumber yang sama tidak membuktikan apa pun, karena keduanya bisa sama-sama terbalik.
+- Logam tampak hitam di `ViewportFrame` kalau tidak ada pantulan. Beri `Sky` sebagai anak `ViewportFrame` itu, dan atur `Ambient` serta `LightDirection`-nya.
 - Mengunggah itu permanen dan menunggu "ya" pengguna.
 
 ## Godot 4

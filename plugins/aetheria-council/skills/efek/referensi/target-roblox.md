@@ -41,6 +41,12 @@ Satu pemilik `FieldOfView` dan `CFrame` dalam satu waktu. Sinematik: simpan `Cam
 - Kumpulan dua sampai tiga pemutar untuk suara yang sering, dengan jeda 40 sampai 80 ms.
 - Ukur letak puncak berkas, lalu isi `TimePosition` supaya puncaknya pas.
 
+## Efek yang sudah ada
+
+- Sebelum menambah, data dulu semua efek: nama, pemicu, siapa pemakainya, dan siluetnya. Cari dengan `script_grep`, lalu baca rentang barisnya saja. Aturan hemat bacaan Studio ada di kartu `target-roblox.md` milik tim studio, bagian 1.
+- Uji tiap efek lewat pemicu aslinya di game, bukan dengan memanggil fungsinya langsung. Efek yang namanya salah ketik di pemicunya tetap terlihat bagus kalau dipanggil langsung.
+- Satu keluarga efek (elemen, ras, senjata) mengikuti tabel pembeda di `{akar}/skills/studio/mutu.md`.
+
 ## Urutan membangun
 
 1. Tempat uji kosong, bukan game yang jalan.

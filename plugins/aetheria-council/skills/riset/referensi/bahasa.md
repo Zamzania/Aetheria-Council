@@ -5,7 +5,7 @@ Rujukan: EYD Edisi V (ejaan.kemendikdasmen.go.id) dan KBBI (kbbi.kemendikdasmen.
 ## 1. Kalimat yang jernih
 
 - Satu gagasan satu kalimat. Subjek dan predikat berdekatan.
-- Sebut pelakunya: "Bappebti menerbitkan aturan", bukan "diterbitkannya aturan".
+- Sebut pelakunya: "kementerian menerbitkan aturan itu", bukan "diterbitkannya aturan itu".
 - Istilah dijelaskan saat pertama muncul, lalu dipakai sama terus. Mengganti istilah demi variasi membuat pembaca mengira ada hal baru.
 - Kata sambung menunjukkan hubungan yang benar: karena, sehingga, namun, meskipun. Kalau hubungannya tidak ada, kata sambungnya dibuang.
 - Akademis tidak berarti rumit. Baca keras. Kalau kehabisan napas, pecah.
@@ -38,4 +38,7 @@ analisis, praktik, risiko, objek, subjek, aktivitas, efektivitas, standardisasi,
 - Berikutnya pendek: Nama Belakang, *Judul Pendek*, halaman.
 - Artikel: Nama, "Judul Artikel," *Nama Jurnal* volume, no. nomor (tahun): halaman, DOI.
 - Daftar pustaka diawali nama belakang, dan rentang halamannya untuk seluruh artikel.
+- **Edisi 18 atau 17?** Tanya, lalu pakai satu. Di edisi 18 kota terbit buku tidak lagi diwajibkan (bagian 14.30): Nama Penulis, *Judul Buku* (Penerbit, Tahun), halaman. Edisi 17 memakai kota.
+- **Secukupnya.** DOI dan tautan cukup di daftar pustaka, kecuali kampus meminta juga di catatan. Sumber daring tanpa halaman menyebut judul bagian atau paragrafnya.
+- **Tidak menumpuk.** Satu catatan memuat sumber untuk klaim di kalimat itu saja. Lebih dari tiga sumber dalam satu catatan berarti klaimnya perlu dipecah. Satu paragraf yang seluruhnya dari satu sumber cukup satu catatan di akhir, asalkan jelas.
 - Ikuti edisi dan kebiasaan yang diminta kampus, termasuk soal "Ibid.", "hlm.", dan nama yang dibalik. Yang terpenting seragam.

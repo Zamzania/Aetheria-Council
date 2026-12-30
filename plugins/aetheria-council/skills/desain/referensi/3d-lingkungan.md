@@ -45,6 +45,8 @@ Badan dibangun dari penampang di 6 sampai 12 titik. Roda terpisah dengan pivot d
 - Batu punya arah lapisan dan sisi yang patah. Dorong acak yang merata membuatnya seperti kentang.
 - Pohon: batang dari kurva, tajuk dari kartu daun. Coba potongan tegas dulu sebelum tembus pandang.
 - Sebaran: kanopi, semak, lalu tanah. Pakai jarak minimum, kemiringan, dan tinggi. Kumpulkan, jangan ratakan.
+- **Pohon di lereng.** Memiringkan batang membuatnya tampak roboh, dan menurunkannya membuatnya pendek. Teruskan batangnya ke dalam tanah sejauh sisi bawah lereng ditambah cadangan (sekitar 4 sampai 10 stud di Roblox), lebarkan pangkalnya dengan halus tanpa akar yang menjalar datar, dan jaga tinggi tajuknya. Benda di bibir tebing digeser ke tanah yang kokoh. Pot dan pulau tipis memakai versi berpangkal pendek supaya tidak tembus ke bawah.
+- Yang dicek ujung pangkalnya di beberapa titik sekelilingnya, bukan titik tengah modelnya.
 - Tiga sampai lima varian cukup kalau putaran dan ukurannya divariasikan.
 
 ## 7. Komposisi tempat

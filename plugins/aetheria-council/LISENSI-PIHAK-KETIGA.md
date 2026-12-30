@@ -66,6 +66,23 @@ Tidak satu pun pembuat di bawah ini mendukung atau terlibat dalam proyek ini.
 | [Master0fFate/Lyricomatics](https://github.com/Master0fFate/Lyricomatics) | Copyright (c) 2026 Lyricomatics contributors |
 | [dethrandir/game-ui-discipline](https://github.com/dethrandir/game-ui-discipline) | Copyright (c) 2026 Bekir Efe Öztürk |
 | [LeonardNJU/code-humanizer](https://github.com/LeonardNJU/code-humanizer) | Copyright (c) 2026 Leonard (Shangao Li) |
+| [13rianK/on-call-economist](https://github.com/13rianK/on-call-economist) | Copyright (c) 2026 Brian Krentz |
+| [ttttccxxui/AnythingButLaw](https://github.com/ttttccxxui/AnythingButLaw) | Copyright (c) 2026 Tracy Wang |
+| [garroshub/ai-economist-skill](https://github.com/garroshub/ai-economist-skill) | Copyright (c) 2026 garroshub |
+| [LLMQuant/skills](https://github.com/LLMQuant/skills) | Copyright (c) 2026 LLMQuant and contributors |
+| [yennanliu/InvestSkill](https://github.com/yennanliu/InvestSkill) | Copyright (c) 2026 yennanliu |
+| [niexia/investment-skills](https://github.com/niexia/investment-skills) | Copyright (c) 2026 Yang Jin |
+| [elfenomenokim/investor-lenses](https://github.com/elfenomenokim/investor-lenses) | Copyright (c) 2026 El Fenomeno |
+| [aperiodic-io/quant-skills](https://github.com/aperiodic-io/quant-skills) | Copyright (c) 2026 Aperiodic |
+| [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | Copyright (c) 2026 TraderMonty |
+| [Balance0014/crypto-research-skills](https://github.com/Balance0014/crypto-research-skills) | Copyright (c) 2026 Balance Zhao |
+| [zubair-trabzada/ai-crypto-claude](https://github.com/zubair-trabzada/ai-crypto-claude) | Copyright (c) 2026 Zubair Trabzada |
+| [brainbytes-dev/everything-claude-trading](https://github.com/brainbytes-dev/everything-claude-trading) | Copyright (c) 2026 Everything Claude Trading Contributors |
+| [cdmorozov/claude-tutors](https://github.com/cdmorozov/claude-tutors) | Copyright (c) 2026 Artem |
+| [apolitano20/socratic-tutor-plus](https://github.com/apolitano20/socratic-tutor-plus) | Copyright (c) 2026 Jane Street Group, LLC |
+| [Li-Evan/BloomTutor](https://github.com/Li-Evan/BloomTutor) | Copyright (c) 2026 Li Zhengping |
+| [bhala-srinivash/agent-tutor-skill](https://github.com/bhala-srinivash/agent-tutor-skill) | Copyright (c) 2026 Bhala-Srinivash |
+| [ZeKaiNie/universal-examprep-skill](https://github.com/ZeKaiNie/universal-examprep-skill) | Copyright (c) 2026 ZeKaiNie |
 
 Untuk semua proyek di tabel itu berlaku teks berikut:
 

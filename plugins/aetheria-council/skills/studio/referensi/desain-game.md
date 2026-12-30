@@ -34,6 +34,22 @@ Ajarkan di tempat aman, uji sekali, lalu gabungkan dengan yang sudah dikuasai. T
 Boleh: kemajuan yang terlihat, tempat yang berubah, teman, hal baru yang bisa dikuasai.
 Tidak dipakai: hitung mundur palsu, hampir menang yang direkayasa pada undian berbayar, hukuman karena sehari tidak masuk, peluang yang disembunyikan. Banyak pemain masih anak-anak.
 
-## 7. Dokumen yang cukup
+## 7. Tutorial pemain baru
+
+- Tiap langkah menjawab tiga hal: apa yang dilakukan, dengan alat apa, dan dari mana alat itu didapat. Langkah "pancing satu ikan" tidak jalan kalau tidak ada langkah mendapatkan joran.
+- Tujuannya ditandai di dunia, bukan hanya di teks. Teks paling banyak dua baris, dan terbaca di layar HP terkecil.
+- Kalau pemain macet, sesudah sekitar 20 sampai 30 detik muncul bantuan yang lebih jelas. Sesudah itu langkahnya bisa dilewati.
+- Hadiah diberikan sekali per akun dan dicatat di server. Keluar masuk game atau mengulang tutorial tidak menggandakannya.
+- Kemajuannya tersimpan, jadi pemain yang terputus melanjutkan dari langkah yang sama.
+- Diuji dengan akun yang benar-benar baru. Akun pemilik sudah punya barangnya, jadi langkah yang hilang tidak kelihatan.
+
+## 8. Menjual barang
+
+- Barang sejenis digabung satu baris dengan jumlah dan total harganya. "Jual semua" menyebut jumlah dan total sebelum ditekan.
+- Barang langka, terpakai, atau berharga tinggi minta ditekan dua kali. Barang yang diberi bintang tidak pernah ikut terjual.
+- Penjualan bisa dibatalkan selama pemain masih di konter.
+- Harga dan kepemilikan dihitung server. Tekan sepuluh kali cepat hanya menjual sekali.
+
+## 9. Dokumen yang cukup
 
 Satu halaman: kalimat rasa, loop, sepuluh detik pertama, tabel angka, irisan pertama, daftar "sengaja tidak dibuat". Lebih panjang dari itu jarang dibaca siapa pun, termasuk agent.

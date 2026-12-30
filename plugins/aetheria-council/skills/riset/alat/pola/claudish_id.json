@@ -295,6 +295,10 @@
     "kepadatan_kata_minimum": 800,
     "butir_tebal_minimum": 3,
     "irama_kalimat_minimum": 12,
-    "irama_cv_minimum": 0.33
+    "irama_cv_minimum": 0.33,
+    "frasa_kata_minimum": 800,
+    "frasa_minimum": 8,
+    "frasa_per_1000_kata": 1.0,
+    "frasa_dikecualikan": ["bab ini", "tabel ini", "gambar ini", "pasal ini", "undang-undang ini"]
   }
 }

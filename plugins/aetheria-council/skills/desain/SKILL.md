@@ -38,7 +38,7 @@ Berkas perannya di `{akar}/peran/desain/`.
 ## Kartu di `{akar}/skills/desain/referensi/`
 
 - `arah.md` brief, tiga arah, uji refleks. `rubrik.md` kartu nilai.
-- `logo-brand.md`, `cetak-sosmed.md`, `warna-tipe.md`, `presentasi.md`, `ui-web.md`, `gerak.md`.
+- `logo-brand.md`, `cetak-sosmed.md`, `warna-tipe.md`, `presentasi.md`, `ui-web.md`, `gerak.md`. `dokumen-berseri.md` untuk modul atau dokumen panjang lebih dari satu.
 - 3D: `3d-alur.md` tahap dan buktinya, `3d-anggaran.md` segitiga dan tekstur, `3d-karakter.md`, `3d-lingkungan.md`, dan bagian mesinnya saja di `3d-target.md`.
 
 Alat, Python saja: `alat/cek_warna.py` untuk kontras dan tangga warna, `alat/cek_glb.py` untuk GLB terhadap anggaran mesin.

@@ -32,6 +32,9 @@ Pemeriksaan tidak pernah dilonggarkan supaya lolos.
 - tas penuh, uang pas, uang kurang satu
 - layar terkecil, huruf terbesar, "kurangi gerak"
 - meninggalkan game terbuka dua puluh menit
+- tutorial dari akun baru yang kosong, bukan akun pemilik: tiap langkah bisa diselesaikan tanpa barang lama, hadiahnya tidak bisa diambil dua kali
+- jual lalu batalkan, jual barang berbintang, tekan jual sepuluh kali
+- alat dan ornamen di posisi pakainya: digenggam, duduk, lari, dan lompat
 
 ## 5. Uji curang untuk game daring
 

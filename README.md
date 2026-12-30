@@ -1,8 +1,8 @@
 # Aetheria Council
 
-Tujuh tim ahli untuk [Claude Code](https://claude.com/claude-code), 42 peran, dibuat supaya irit limit. Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
+Delapan tim ahli untuk [Claude Code](https://claude.com/claude-code), 49 peran, dibuat supaya irit limit, ditambah mode belajar. Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
 
-*Seven agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, UI, motion, engine-neutral 3D for games), music, events and community, academic research, and market analysis. Everything is written in Indonesian. The teams answer in whatever language you use.*
+*Eight agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, UI, motion, engine-neutral 3D for games), music, events and community, academic research, economics, and market analysis, plus a tutor mode for all of them. Everything is written in Indonesian. The teams answer in whatever language you use.*
 
 | Tim | Perintah | Untuk apa | Peran |
 | --- | --- | --- | --- |
@@ -12,9 +12,10 @@ Tujuh tim ahli untuk [Claude Code](https://claude.com/claude-code), 42 peran, di
 | Musik | `/aetheria-council:musik` | lirik, melodi, ciri vokal, mix, map osu! | 5 |
 | Komunitas | `/aetheria-council:komunitas` | proposal acara, sponsor, konten, server Discord | 4 |
 | Riset | `/aetheria-council:riset` | skripsi, artikel, audit sumber dan catatan kaki, latihan sidang | 7 |
-| Analisis | `/aetheria-council:analisis` | kripto dan saham dari beberapa sudut, buku prediksi | 6 |
+| Ekonomi | `/aetheria-council:ekonomi` | makro, mikro, dagang dan kurs, membaca data dan berita, membedah kebijakan | 5 |
+| Analisis | `/aetheria-council:analisis` | kripto, saham, valuasi, investasi, grafik, uji strategi, buku prediksi | 8 |
 
-Semua tim memakai aturan [anti kesan AI](#tidak-boleh-terasa-buatan-ai) yang sama.
+Mau diajari sampai bisa sendiri? Pakai [`/aetheria-council:belajar`](#belajar). Semua tim memakai aturan [anti kesan AI](#tidak-boleh-terasa-buatan-ai) yang sama.
 
 ## Pasang
 
@@ -32,7 +33,7 @@ Atau di dalam Claude Code:
 /plugin install aetheria-council@aetheria
 ```
 
-Buka sesi baru, ketik `/aetheria`. Sepuluh perintah akan muncul.
+Buka sesi baru, ketik `/aetheria`. Dua belas perintah akan muncul.
 
 ### Kalau dulu memasang versi zip
 
@@ -49,7 +50,9 @@ claude plugin marketplace update aetheria
 claude plugin update aetheria-council@aetheria
 ```
 
-Lalu buka sesi baru. Pembaruan otomatis bisa dinyalakan di `/plugin`, bagian Marketplaces.
+Lalu buka sesi baru.
+
+**Supaya memperbarui sendiri:** buka Claude Code di terminal, ketik `/plugin`, pindah ke tab **Marketplaces** dengan tombol Tab, pilih `aetheria`, lalu nyalakan auto-update. Marketplace buatan sendiri memang mati dari bawaannya. Sesudah itu versi baru diambil setiap sesi dimulai, dan dipakai paling lambat di sesi berikutnya. Terminal, aplikasi desktop, dan VS Code di komputer yang sama membaca pengaturan yang sama. Langkah ini dibaca dari [dokumentasi Claude Code](https://code.claude.com/docs/en/discover-plugins), 30 Desember 2026.
 
 ## Pakai
 
@@ -62,6 +65,10 @@ Lalu buka sesi baru. Pembaruan otomatis bisa dinyalakan di `/plugin`, bagian Mar
 /aetheria-council:riset audit catatan kaki skripsi versi terbaru
 /aetheria-council:studio ide game tentang penjaga mercusuar
 /aetheria-council:manusiawi rapikan proposal.md, jangan ubah angkanya
+/aetheria-council:ekonomi kebijakan kenapa harga beras naik padahal panen bagus?
+/aetheria-council:analisis perusahaan bedah laporan keuangan ini, labanya sungguhan atau tidak
+/aetheria-council:analisis strategi uji aturan ini, hasilnya ada di hasil.csv
+/aetheria-council:belajar ajarin aku ekonomi mikro dari nol
 ```
 
 Perintah `council` memilih timnya sendiri. Tidak harus pakai perintah: "pakai tim musik buat perbaiki lirik ini" juga jalan. Kalau berhenti di tengah, buka sesi baru dan tulis "lanjut council".
@@ -74,6 +81,26 @@ Semua agent memakai limit paket yang sama dengan sesi utama.
 - **hemat**: bawaan. Satu pembuat dan satu penilai.
 - **biasa**: paling banyak 4 agent, untuk hasil yang sulit dibatalkan seperti rilis atau naskah yang diserahkan.
 - **lengkap**: semua peran, hanya kalau kamu minta.
+
+## Belajar
+
+`/aetheria-council:belajar`, atau cukup bilang "ajarin aku ..." lewat `council`. Bisa untuk topik tim mana pun, dan untuk topik lain dengan sumber yang dicari saat itu.
+
+| Kamu bilang | Yang terjadi |
+| --- | --- |
+| "apa itu inflasi inti?" | dijelaskan langsung sampai jelas, tanpa diuji dulu |
+| "ajarin aku baca laporan keuangan dari nol" | satu soal kecil untuk tahu mulai dari mana, lalu selangkah demi selangkah, dengan bantuan yang makin sedikit |
+| "kasih soal kurs, ujianku Jumat" | soal, dinilai, dan yang salah gambaran dibereskan dulu |
+| "lanjut belajar" | mengulang yang jatuh tempo, lalu materi berikutnya |
+
+Caranya mengikuti penelitian: mengingat dan mengulang berjeda, petunjuk bertahap dan bukan jawaban jadi, dan tidak ada "gaya belajar". Kalau kamu mau jawabannya langsung, bilang saja. Kemajuannya disimpan di `Documents/Aetheria_Council/belajar/`, di komputermu.
+
+## Ekonomi dan pasar
+
+- Kartunya menyimpan cara berpikir, rumus, dan tempat mengambil data. Angka yang berubah, seperti suku bunga, tarif pajak, dan aturan bursa, dibuka saat dipakai.
+- Hal yang diperdebatkan ditulis sebagai perdebatan. Smart Money Concept, misalnya, dijelaskan beserta hasil uji yang sejauh ini lemah.
+- Tiga alat hitung baru: `kurva.py` (permintaan, penawaran, pajak, batas harga, monopoli, beserta grafiknya), `nilai_saham.py` (DCF, DCF terbalik, mutu laba), dan `uji_strategi.py` (harapan sesudah biaya, Sharpe yang dikoreksi menurut banyaknya percobaan, banding dengan masuk acak).
+- Tidak ada ajakan beli atau jual, tidak ada order, dan tidak ada pertanyaan soal jumlah asetmu.
 
 ## Tidak boleh terasa buatan AI
 
@@ -104,13 +131,13 @@ Yang diirit kerja di belakang layar. Jawaban untukmu tetap kalimat utuh.
 | | Versi pertama | Sekarang |
 | --- | --- | --- |
 | Beban di sesi yang tidak memakainya | 12.200 token | 1.300 token |
-| Sistem baru di game | 1.171 | 608 (turun 48%) |
-| Skill ultimate, gambar dan suara | 968 | 599 (turun 38%) |
-| Revisi bab skripsi | 1.083 | 702 (turun 35%) |
-| Laporan pasar lengkap | 731 | 501 (turun 31%) |
-| Poster | 487 | 478 (turun 2%) |
+| Sistem baru di game | 1.171 | 611 (turun 48%) |
+| Skill ultimate, gambar dan suara | 968 | 601 (turun 38%) |
+| Revisi bab skripsi | 1.083 | 706 (turun 35%) |
+| Laporan pasar lengkap | 731 | 508 (turun 31%) |
+| Poster | 487 | 480 (turun 1%) |
 
-Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masing-masing versi, dan bukan hasil menjalankannya. Sebagian besar turunnya datang dari tim yang lebih kecil. Dengan mode yang sama persis, turunnya 0% sampai 27%. Naskah yang akan diserahkan memakai mode `biasa`, jadi turunnya hanya sekitar 7%, karena di sana mutu yang diutamakan. Cara hitungnya ada di [asal-usul/hemat.md](plugins/aetheria-council/asal-usul/hemat.md).
+Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masing-masing versi, dan bukan hasil menjalankannya. Sebagian besar turunnya datang dari tim yang lebih kecil. Dengan mode yang sama persis, turunnya 0% sampai 27%. Naskah yang akan diserahkan memakai mode `biasa`, jadi turunnya hanya sekitar 6%, karena di sana mutu yang diutamakan. Cara hitungnya ada di [asal-usul/hemat.md](plugins/aetheria-council/asal-usul/hemat.md).
 
 Yang membuatnya irit:
 
@@ -136,7 +163,7 @@ Yang bisa kamu lakukan sendiri:
 
 ## Profil
 
-`/aetheria-council:profil` membuat `Documents/Aetheria_Council/profil.md` di komputermu: panggilan, nada bahasa, folder aturan proyek, selera, izin alat. Berkas ini tidak ikut ke repo. Isinya kesukaan, bukan izin. Upload, belanja, mengirim pesan, menghapus, dan memasang program tetap ditanyakan.
+`/aetheria-council:profil` membuat `Documents/Aetheria_Council/profil.md` di komputermu: panggilan, nada bahasa, folder aturan proyek, selera, izin alat. Di sebelahnya, tim menulis `pelajaran.md`, paling panjang 30 baris, berisi yang pernah kamu tolak dan jebakan yang sudah ketemu, supaya tidak terulang. Boleh kamu ubah atau hapus. Keduanya tidak ikut ke repo. Isinya kesukaan, bukan izin. Upload, belanja, mengirim pesan, menghapus, dan memasang program tetap ditanyakan.
 
 Bawaannya, tim tidak merekam layar dan tidak membuat mesh atau gambar dengan AI. Keduanya bisa dinyalakan di profil. Untuk alat Roblox Studio, hapus juga nama alatnya dari baris `disallowedTools` di `agents/editor.md`.
 
@@ -165,9 +192,9 @@ Agent `editor` tidak diberi alat rekam layar, pembuat mesh, upload, dan simpan p
 
 ## Dari mana ilmunya
 
-Sekitar 150 skill dan plugin publik dilihat, yang terbaik dibaca, lalu pengetahuannya digabung dan ditulis ulang. Catatan per tim ada di [asal-usul](plugins/aetheria-council/asal-usul/README.md): apa yang diambil, diubah, ditinggalkan, dan kenapa. Terima kasih untuk semua pembuatnya.
+Hampir 200 skill dan plugin publik dilihat, yang terbaik dibaca, lalu pengetahuannya digabung dan ditulis ulang. Catatan per tim ada di [asal-usul](plugins/aetheria-council/asal-usul/README.md): apa yang diambil, diubah, ditinggalkan, dan kenapa. Terima kasih untuk semua pembuatnya.
 
-Yang dibuat khusus di sini karena tidak ada kandidatnya: pembedah klip yang mengukur gambar dan suara sekaligus, trek pandu suara dari lembar ketukan, pemeriksa GLB per mesin game, pengukur mix dan vokal, pencocok catatan kaki Chicago dengan daftar pustaka, penjaga isi saat teks dirapikan, dan buku prediksi yang dinilai dari data.
+Yang dibuat khusus di sini karena tidak ada kandidatnya: pembedah klip yang mengukur gambar dan suara sekaligus, trek pandu suara dari lembar ketukan, pemeriksa GLB per mesin game, pengukur mix dan vokal, pencocok catatan kaki Chicago dengan daftar pustaka, penjaga isi saat teks dirapikan, buku prediksi yang dinilai dari data, dan pembanding aturan trading dengan masuk acak.
 
 ### Tambahan yang bisa dipasang sendiri
 
@@ -186,6 +213,8 @@ Ditulis jujur supaya kamu tahu bagian mana yang masih perlu mata dan telinga:
 - Pencarian ke Crossref dan OpenAlex diuji dengan jawaban tiruan.
 - Pola bahasa diukur pada teks dua model Claude dan tulisan orang yang bukan akademik. Salah tuduh di naskah skripsi belum terukur.
 - Kartu 3D, efek, musik, dan game untuk kesan mesin ditulis dari bacaan dan belum dinilai mata atau telinga orang.
+- Kartu ekonomi dan pasar ditulis dari bacaan, dan contoh hitungnya dijalankan. Belum diperiksa ekonom, akuntan, atau analis berizin. Halaman Bank Indonesia, BEI, dan Direktorat Jenderal Pajak menolak dibuka dari sini, jadi kartunya menunjuk ke sana tanpa menyalin angkanya.
+- Mode belajar belum dicoba oleh pelajar sungguhan.
 
 Ketemu yang salah? Buka [issue](https://github.com/Zamzania/Aetheria-Council/issues).
 
@@ -204,4 +233,4 @@ claude plugin validate plugins/aetheria-council
 
 [MIT](LICENSE). Bagian yang diadaptasi dari proyek lain tetap memakai lisensinya masing-masing: [LISENSI-PIHAK-KETIGA.md](plugins/aetheria-council/LISENSI-PIHAK-KETIGA.md).
 
-Analisis pasar di sini informasi, bukan nasihat keuangan. Untuk karya akademik, aturan kampusmu soal bantuan AI yang berlaku.
+Analisis ekonomi dan pasar di sini informasi, bukan nasihat keuangan. Untuk karya akademik, aturan kampusmu soal bantuan AI yang berlaku.
