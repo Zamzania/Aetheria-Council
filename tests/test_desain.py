@@ -79,6 +79,16 @@ class Glb(unittest.TestCase):
         h = self.cek(b, target="pc")
         self.assertTrue(h["lolos"] and "terbuka" in h["waspada"][0])
 
+    def test_mesh_rata_seperti_hasil_generator(self):
+        n = 36
+        def kisi(lebar):
+            titik = [(lebar(x), 0.0, lebar(z)) for x in range(n + 1) for z in range(n + 1)]
+            sisi = [t for x in range(n) for z in range(n) for a in [x * (n + 1) + z]
+                    for t in (a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1)]
+            return " ".join(self.cek({"titik": titik, "sisi": sisi})["waspada"])
+        self.assertIn("hampir sama besar", kisi(lambda x: x / n))
+        self.assertNotIn("hampir sama besar", kisi(lambda x: (x / n) ** 3))
+
     def test_skala(self):
         h = self.cek({"simpul": {"scale": [2, 1, 1]}}, ukuran=[1, 1, 1])
         self.assertEqual(h["ukuran_m"], [2, 1, 1])

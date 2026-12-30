@@ -37,7 +37,7 @@ Berkas perannya di `{akar}/peran/desain/`.
 
 ## Kartu di `{akar}/skills/desain/referensi/`
 
-- `arah.md` brief, tiga arah, uji refleks, ciri desain buatan mesin. `rubrik.md` kartu nilai.
+- `arah.md` brief, tiga arah, uji refleks. `rubrik.md` kartu nilai.
 - `logo-brand.md`, `cetak-sosmed.md`, `warna-tipe.md`, `presentasi.md`, `ui-web.md`, `gerak.md`.
 - 3D: `3d-alur.md` tahap dan buktinya, `3d-anggaran.md` segitiga dan tekstur, `3d-karakter.md`, `3d-lingkungan.md`, dan bagian mesinnya saja di `3d-target.md`.
 

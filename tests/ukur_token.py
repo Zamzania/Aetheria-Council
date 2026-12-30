@@ -75,6 +75,10 @@ KELAS = {"studio": {"designer": "pembuat", "lead": "penilai"}, "efek": {"sutrada
          "desain": {"grafis": "pembuat", "kritikus": "penilai"},
          "riset": {"verifikator": "pemeriksa", "lead": "pemeriksa"}, "analisis": {"risiko": "penilai", "lead": "penilai"}}
 BAWAAN = {"studio": "editor", "efek": "editor", "riset": "peneliti", "analisis": "pengumpul"}
+# kartu anti kesan mesin yang dibaca pembuat dan penilai, sejak 30 Desember 2026
+MANUSIAWI = {"studio": ("game", {"designer", "engineer", "ui-designer", "lead"}), "efek": ("efek", {"sutradara", "vfx", "sfx", "penilai"}),
+             "desain": ("visual", {"grafis", "kritikus"}), "riset": ("tulisan", {"penulis", "editor", "lead"}),
+             "analisis": ("tulisan", {"lead"})}
 SONNET = {"qa", "performance"}         # peran yang SKILL.md-nya menyuruh memanggil dengan model: sonnet
 # misi: tim, lalu per mode daftar agent (kurung = satu agent memegang beberapa peran) dan jumlah peran yang dirangkap utama
 MISI = {
@@ -100,6 +104,11 @@ def isi(p, nama):
     return (p / nama).read_text(encoding="utf-8")
 
 
+def kartu_manusiawi(p, tim):
+    dasar = "skills/manusiawi/referensi/"
+    return {dasar + "inti.md", dasar + MANUSIAWI[tim][0] + ".md"} if (p / dasar).exists() else set()
+
+
 def agen(p, peran, baru):
     peran = peran if isinstance(peran, tuple) else (peran,)
     teks, langkah = set(), 0
@@ -110,6 +119,8 @@ def agen(p, peran, baru):
         if baru:
             kelas = KELAS.get(tim, {}).get(nama, BAWAAN.get(tim, "pembuat"))
             teks |= {f"agents/{kelas}.md", f"peran/{tim}/{nama}.md", f"peran/{tim}/aturan.md"}
+            if nama in MANUSIAWI[tim][1]:
+                teks |= kartu_manusiawi(p, tim)
         else:
             kelas = ("game" if tim == "studio" else tim) + "-" + nama
             teks |= {f"agents/{kelas}.md"}
@@ -125,6 +136,7 @@ def misi(p, nama, mode):
     petunjuk = tok(isi(p, "bersama/cara-kerja.md")) + tok(isi(p, f"skills/{tim}/SKILL.md"))
     if baru:
         petunjuk += tok(isi(p, "skills/council/SKILL.md"))
+        petunjuk += sum(tok(isi(p, k)) for k in kartu_manusiawi(p, tim)) if rangkap else 0
     utama = jalan(SESI + s + a + petunjuk, 8 + 3 * len(daftar) + rangkap * LANGKAH["rangkap"])
     return utama + sum(agen(p, d, baru) for d in daftar)
 
@@ -139,9 +151,9 @@ def main():
     for nama in MISI:
         print(f"\n{nama} (taksiran, ribu token setara)")
         for mode in MISI[nama][1]:
-            q = p if mode.startswith("baru") else lama
-            if q:
-                print(f"  {mode:11} {misi(q, nama, mode) / 1000:6.0f}")
+            for judul, q in (("pembanding", lama), ("versi ini", p)):
+                if q and mode.startswith("baru") == (q / "peran").exists():      # 'lama' = susunan versi pertama, 42 agent
+                    print(f"  {mode:11} {judul:10} {misi(q, nama, mode) / 1000:6.0f}")
 
 
 if __name__ == "__main__":

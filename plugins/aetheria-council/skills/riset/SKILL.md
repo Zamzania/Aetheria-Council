@@ -54,7 +54,7 @@ Hanya dua yang pertama yang memakai internet.
 - `verify_references.py` mencocokkan daftar pustaka ke Crossref dan OpenAlex. `check_retractions.py` mencari tanda penarikan.
 - `prepare_audit.py` mengubah naskah jadi teks bernomor plus temuan mekanis. `catatan_kaki.py` memetakan catatan kaki ke daftar pustaka.
 - `check_claims.py` mencocokkan klaim dengan sumber yang sudah diunduh. `verify_quotes.py` memastikan kutipan di laporan ada di naskah.
-- `report_audit.py` menyusun laporan dari `audit.json`. `periksa_gaya.py` menandai kalimat yang terasa mesin.
+- `report_audit.py` menyusun laporan dari `audit.json`. `periksa_gaya.py` menandai kalimat yang terasa mesin, dan `jaga_isi.py` memastikan suntingan tidak menggeser angka, kutipan, dan sitasi.
 
 Hasil alat adalah petunjuk, bukan putusan. "Tidak ditemukan" di Crossref tidak berarti palsu: buku, peraturan, dan jurnal kecil sering tidak ada di sana.
 

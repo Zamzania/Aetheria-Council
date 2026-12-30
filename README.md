@@ -14,6 +14,8 @@ Tujuh tim ahli untuk [Claude Code](https://claude.com/claude-code), 42 peran, di
 | Riset | `/aetheria-council:riset` | skripsi, artikel, audit sumber dan catatan kaki, latihan sidang | 7 |
 | Analisis | `/aetheria-council:analisis` | kripto dan saham dari beberapa sudut, buku prediksi | 6 |
 
+Semua tim memakai aturan [anti kesan AI](#tidak-boleh-terasa-buatan-ai) yang sama.
+
 ## Pasang
 
 Di terminal (Windows: PowerShell):
@@ -30,7 +32,7 @@ Atau di dalam Claude Code:
 /plugin install aetheria-council@aetheria
 ```
 
-Buka sesi baru, ketik `/aetheria`. Sembilan perintah akan muncul.
+Buka sesi baru, ketik `/aetheria`. Sepuluh perintah akan muncul.
 
 ### Kalau dulu memasang versi zip
 
@@ -59,6 +61,7 @@ Lalu buka sesi baru. Pembaruan otomatis bisa dinyalakan di `/plugin`, bagian Mar
 /aetheria-council:musik vokal cari ciri suaraku dari tiga rekaman ini
 /aetheria-council:riset audit catatan kaki skripsi versi terbaru
 /aetheria-council:studio ide game tentang penjaga mercusuar
+/aetheria-council:manusiawi rapikan proposal.md, jangan ubah angkanya
 ```
 
 Perintah `council` memilih timnya sendiri. Tidak harus pakai perintah: "pakai tim musik buat perbaiki lirik ini" juga jalan. Kalau berhenti di tengah, buka sesi baru dan tulis "lanjut council".
@@ -72,20 +75,42 @@ Semua agent memakai limit paket yang sama dengan sesi utama.
 - **biasa**: paling banyak 4 agent, untuk hasil yang sulit dibatalkan seperti rilis atau naskah yang diserahkan.
 - **lengkap**: semua peran, hanya kalau kamu minta.
 
+## Tidak boleh terasa buatan AI
+
+Hasil terasa "AI generated" kalau ia bisa dibuat untuk siapa saja. Jadi yang dituntut keputusan yang hanya cocok untuk proyekmu, bukan bumbu supaya terlihat manusia.
+
+| Bidang | Contoh yang ditolak |
+| --- | --- |
+| Tulisan dan riset | "bukan sekadar X, melainkan Y", sumber tanpa nama, klaim penting tanpa fakta, irama kalimat yang rata |
+| Desain | gradien ungu dengan tiga kartu sama besar, dan pelariannya: krem dengan serif dan terakota |
+| 3D | segitiga rapat merata, cahaya tergambar di tekstur, jari menyatu, sisi belakang kosong |
+| VFX dan SFX | bola membesar lalu memudar, semuanya menyala, "whoosh" dan "boom" di setiap gerak |
+| Musik dan lirik | tumpukan kata abstrak, bait yang sembuh dengan rapi, reff yang bisa pindah ke lagu lain |
+| Game | daftar fitur genre, tokoh yang semuanya fasih, UI seperti dasbor kantor |
+
+- **Larangan** tidak bisa ditawar: fakta atau kutipan karangan, sisa obrolan, bagian yang rusak, dan kemanusiaan palsu seperti salah ketik yang disengaja.
+- **Kebiasaan** boleh kalau alasannya datang dari brief atau seleramu. Tiga tanpa alasan berarti dikerjakan ulang.
+- Penilai tim bisa mengembalikan hasil hanya karena ini.
+- Saat merapikan teks, angka, kutipan, sitasi, dan tingkat kepastian dijaga, dan `jaga_isi.py` mengeceknya.
+
+Untuk hasil yang sudah ada: `/aetheria-council:manusiawi cek poster.png` atau `rapikan caption.md`. Supaya nadanya nadamu, sebut folder contoh karyamu di profil.
+
+Aturan ini tidak menjanjikan lolos alat pendeteksi AI, dan tidak dipakai untuk menyembunyikan pemakaian AI di tempat yang mewajibkan pengakuan. Sumber dan pengukurannya ada di [asal-usul/manusiawi.md](plugins/aetheria-council/asal-usul/manusiawi.md).
+
 ## Hemat
 
 Yang diirit kerja di belakang layar. Jawaban untukmu tetap kalimat utuh.
 
-| | Versi pertama | Versi ini |
+| | Versi pertama | Sekarang |
 | --- | --- | --- |
 | Beban di sesi yang tidak memakainya | 12.200 token | 1.300 token |
-| Sistem baru di game | 1.171 | 594 (turun 49%) |
-| Skill ultimate, gambar dan suara | 968 | 582 (turun 40%) |
-| Revisi bab skripsi | 1.083 | 687 (turun 37%) |
-| Laporan pasar lengkap | 731 | 492 (turun 33%) |
-| Poster | 487 | 467 (turun 4%) |
+| Sistem baru di game | 1.171 | 608 (turun 48%) |
+| Skill ultimate, gambar dan suara | 968 | 599 (turun 38%) |
+| Revisi bab skripsi | 1.083 | 702 (turun 35%) |
+| Laporan pasar lengkap | 731 | 501 (turun 31%) |
+| Poster | 487 | 478 (turun 2%) |
 
-Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masing-masing versi, dan bukan hasil menjalankannya. Sebagian besar turunnya datang dari tim yang lebih kecil. Dengan mode yang sama persis, turunnya 3% sampai 29%. Naskah yang akan diserahkan memakai mode `biasa`, jadi turunnya hanya sekitar 8%, karena di sana mutu yang diutamakan. Cara hitungnya ada di [asal-usul/hemat.md](plugins/aetheria-council/asal-usul/hemat.md).
+Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masing-masing versi, dan bukan hasil menjalankannya. Sebagian besar turunnya datang dari tim yang lebih kecil. Dengan mode yang sama persis, turunnya 0% sampai 27%. Naskah yang akan diserahkan memakai mode `biasa`, jadi turunnya hanya sekitar 7%, karena di sana mutu yang diutamakan. Cara hitungnya ada di [asal-usul/hemat.md](plugins/aetheria-council/asal-usul/hemat.md).
 
 Yang membuatnya irit:
 
@@ -140,9 +165,9 @@ Agent `editor` tidak diberi alat rekam layar, pembuat mesh, upload, dan simpan p
 
 ## Dari mana ilmunya
 
-Sekitar 100 skill dan plugin publik dilihat, yang terbaik dibaca, lalu pengetahuannya digabung dan ditulis ulang. Catatan per tim ada di [asal-usul](plugins/aetheria-council/asal-usul/README.md): apa yang diambil, diubah, ditinggalkan, dan kenapa. Terima kasih untuk semua pembuatnya.
+Sekitar 150 skill dan plugin publik dilihat, yang terbaik dibaca, lalu pengetahuannya digabung dan ditulis ulang. Catatan per tim ada di [asal-usul](plugins/aetheria-council/asal-usul/README.md): apa yang diambil, diubah, ditinggalkan, dan kenapa. Terima kasih untuk semua pembuatnya.
 
-Yang dibuat khusus di sini karena tidak ada kandidatnya: pembedah klip yang mengukur gambar dan suara sekaligus, trek pandu suara dari lembar ketukan, pemeriksa GLB per mesin game, pengukur mix dan vokal, pencocok catatan kaki Chicago dengan daftar pustaka, dan buku prediksi yang dinilai dari data.
+Yang dibuat khusus di sini karena tidak ada kandidatnya: pembedah klip yang mengukur gambar dan suara sekaligus, trek pandu suara dari lembar ketukan, pemeriksa GLB per mesin game, pengukur mix dan vokal, pencocok catatan kaki Chicago dengan daftar pustaka, penjaga isi saat teks dirapikan, dan buku prediksi yang dinilai dari data.
 
 ### Tambahan yang bisa dipasang sendiri
 
@@ -159,6 +184,8 @@ Ditulis jujur supaya kamu tahu bagian mana yang masih perlu mata dan telinga:
 - Kartu suara dan `ukur_audio.py` bersandar pada pengukuran. Tidak ada yang mendengar hasilnya.
 - Audit naskah diuji dengan berkas Word dari Pandoc dan LibreOffice, belum dengan skripsi sungguhan dari Microsoft Word.
 - Pencarian ke Crossref dan OpenAlex diuji dengan jawaban tiruan.
+- Pola bahasa diukur pada teks dua model Claude dan tulisan orang yang bukan akademik. Salah tuduh di naskah skripsi belum terukur.
+- Kartu 3D, efek, musik, dan game untuk kesan mesin ditulis dari bacaan dan belum dinilai mata atau telinga orang.
 
 Ketemu yang salah? Buka [issue](https://github.com/Zamzania/Aetheria-Council/issues).
 

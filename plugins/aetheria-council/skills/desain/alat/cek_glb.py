@@ -20,6 +20,7 @@ import struct
 import sys
 import urllib.parse
 from pathlib import Path
+from statistics import mean, pstdev
 
 TARGET = {  # prop, karakter, material per aset, tepi tekstur, pengaruh tulang
     "hp": (3_000, 15_000, 2, 1024, 4), "web": (10_000, 30_000, 2, 2048, 4), "vr": (10_000, 40_000, 3, 2048, 4),
@@ -250,6 +251,11 @@ def periksa(jalur: Path, target="pc", jenis="prop", batas=None, ukuran=None, piv
                             continue
                         for u, v in ((a, b), (b, c), (c, a)):
                             tepi[(u, v)] = tepi.get((u, v), 0) + 1
+                    letak = list(las)
+                    panjang = [math.dist(letak[u], letak[v]) for u, v in tepi]
+                    if len(panjang) > 6_000 and pstdev(panjang) < 0.35 * mean(panjang):
+                        W.append(f"{nama}: segitiganya hampir sama besar di mana-mana, khas hasil remesh atau generator. "
+                                 "Rapatkan di siluet dan sendi, kosongkan bidang datar")
                     if kosong:
                         W.append(f"{nama}: {kosong} segitiga runtuh (tepinya di bawah 0,01 mm)")
                     buka = sum(1 for (u, v), k in tepi.items() if tepi.get((v, u), 0) != k)

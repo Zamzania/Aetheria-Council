@@ -46,13 +46,13 @@ Yang diketahui pendengar di satu bagian tidak dibocorkan di bagian sebelumnya.
 3. Bait 2 membawa hal baru.
 4. Ada satu baris yang hanya kamu yang bisa menulisnya.
 5. Tidak ada baris yang hanya mengisi rima.
-6. Tidak ada tiga kata sifat berderet.
+6. Bisa diucapkan ke orangnya tanpa malu.
 7. Kiasannya satu keluarga, tidak campur laut, api, dan bintang.
-8. Kata klise bidang ini dihitung: hujan, senja, bayang, luka, bintang. Yang tersisa punya alasan.
+8. Kata klise yang tersisa punya alasan.
 9. Sudut pandang dan waktunya konsisten.
 10. Suku kata dan tekanannya cocok dengan nadanya.
 11. Ada tempat napas.
-12. Akhirnya tidak merangkum semua perasaan dengan rapi. Lengkung emosi yang selesai sempurna adalah tanda tulisan mesin.
+12. Tidak kena tiga kebiasaan atau lebih di `{akar}/skills/manusiawi/referensi/musik.md`.
 13. Tidak ada lima kata berurutan yang sama dengan lagu lain.
 
 ## 6. Merevisi

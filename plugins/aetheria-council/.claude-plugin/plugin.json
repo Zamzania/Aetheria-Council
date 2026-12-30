@@ -1,6 +1,6 @@
 {
   "name": "aetheria-council",
-  "description": "Tujuh tim agent untuk Claude Code yang irit limit: studio game, efek VFX dan SFX, desain (grafis, UI, gerak, 3D game), musik, acara dan komunitas, lab riset, dan meja analisis pasar.",
+  "description": "Tujuh tim agent untuk Claude Code yang irit limit: studio game, efek VFX dan SFX, desain (grafis, UI, gerak, 3D game), musik, acara dan komunitas, lab riset, dan meja analisis pasar. Hasil yang terasa buatan AI ditolak di semua tim.",
   "author": { "name": "Zamzania", "url": "https://github.com/Zamzania" },
   "homepage": "https://github.com/Zamzania/Aetheria-Council",
   "repository": "https://github.com/Zamzania/Aetheria-Council",

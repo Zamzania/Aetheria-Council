@@ -1,7 +1,7 @@
 {
-  "versi": "1.0",
+  "versi": "2.0",
   "bahasa": "id",
-  "catatan": "Pola bahasa Indonesia yang menandai prosa tulisan mesin. Disusun khusus untuk bahasa Indonesia, karena daftar yang beredar semuanya berbahasa Inggris. Aturan berbobot 'berat' membuat pemeriksa keluar dengan status 1; 'ringan' hanya dilaporkan. Pola ditulis sebagai regex Python, dicocokkan tanpa membedakan huruf besar-kecil, hanya pada baris prosa (blok kode, kode sebaris, tautan, dan komentar HTML sudah dibuang lebih dahulu).",
+  "catatan": "Pola bahasa Indonesia yang membuat prosa terasa dibuat mesin. Versi 2 disusun ulang dari pengukuran pada 1.954 teks berlisensi terbuka milik proyek not-just-x (MIT), lihat asal-usul/manusiawi.md: pola yang sama seringnya di tulisan orang dibuang, yang jauh lebih sering di tulisan mesin ditambah. 'berat' membuat pemeriksa keluar dengan status 1, 'ringan' hanya dilaporkan. 'hanya': 'ajar' berarti aturan bahan ajar, dipakai kalau ada --ajar. Pola ditulis sebagai regex Python tanpa membedakan huruf besar-kecil, dicocokkan per baris sesudah kode, tautan, dan komentar dibuang.",
   "leksikal": [
     {
       "id": "pengantar-kosong",
@@ -63,20 +63,18 @@
       "pesan": "Kata besar yang tidak menambah keterangan.",
       "saran": "Ganti dengan kata biasa, atau sebutkan angka dan akibat yang sebenarnya.",
       "pola": [
-        "\\bkrusial\\b",
-        "\\besensial\\b",
-        "\\bvital\\b",
         "\\brevolusioner\\b",
         "\\bmumpuni\\b",
         "\\bholistik\\b",
-        "\\bkomprehensif\\b",
         "\\b(sangat )?canggih\\b",
         "\\bmutakhir\\b",
         "\\bterobosan\\b",
-        "\\blanskap (digital|teknologi|industri)\\b",
         "\\b(menyelami|mendalami) lebih (dalam|jauh)\\b",
         "\\bdunia yang penuh\\b",
-        "\\bsolusi (jitu|ampuh|terbaik)\\b"
+        "\\bsolusi (jitu|ampuh|terbaik)\\b",
+        "\\b(transformatif|memukau|tak terlupakan|tiada duanya|bersinergi|sinergitas)\\b",
+        "\\blanskap (digital|teknologi|industri|bisnis|pendidikan)\\b",
+        "\\b(berkomitmen untuk|senantiasa)\\b"
       ]
     },
     {
@@ -85,12 +83,13 @@
       "pesan": "Klaim kepentingan tanpa isi. Pembaca yang memutuskan sesuatu penting atau tidak.",
       "saran": "Nyatakan faktanya saja.",
       "pola": [
-        "(memegang|memainkan) peran(an)? (penting|kunci|vital|sentral)",
-        "\\bberperan penting\\b",
-        "menjadi (bukti nyata|tonggak|penanda penting)",
+        "(memegang|memainkan|memiliki) peran(an)?( yang)?( sangat)? (penting|kunci|vital|sentral|krusial|strategis)",
+        "\\bberperan (penting|besar)\\b",
+        "menjadi (bukti|cerminan|simbol|pengingat|tonggak|penanda|fondasi|pondasi|jembatan)( nyata| penting)? (bahwa|bagi|dari|antara|untuk|akan)",
+        "menandai (babak|era) baru",
         "menegaskan komitmen",
         "mengukuhkan posisi",
-        "menggarisbawahi pentingnya",
+        "(menggarisbawahi|menyoroti|menegaskan|menekankan) (akan )?(pentingnya|perlunya|betapa)",
         "membuka jalan bagi",
         "tidak (dapat|bisa) dipisahkan dari kehidupan",
         "sangat penting untuk (dipahami|diketahui|dikuasai)"
@@ -98,11 +97,12 @@
     },
     {
       "id": "kontras-biner",
-      "bobot": "ringan",
-      "pesan": "Pola 'bukan X, melainkan Y' yang dipakai untuk efek, bukan untuk membedakan.",
-      "saran": "Sebutkan Y langsung.",
+      "bobot": "berat",
+      "pesan": "'Bukan sekadar X, melainkan Y': merobohkan pendapat yang tidak dipegang siapa pun.",
+      "saran": "Sebutkan Y langsung. Biarkan kalau memang ada yang memegang pendapat X.",
       "pola": [
-        "bukan (sekadar|sekedar|hanya|melulu) [^.,;]{2,40}[,.]? (tetapi|melainkan|tapi|namun)",
+        "\\bbukan(lah)? (lagi )?(hanya )?(sekadar|sekedar|cuma|semata|melulu)\\b",
+        "\\blebih dari sekadar\\b",
         "pertanyaannya bukan(lah)? ",
         "ini bukan tentang [^.]{2,40}\\. ini tentang",
         "bukan soal [^.]{2,40}, (tapi|tetapi) soal"
@@ -119,19 +119,19 @@
         "(coba )?bayangkan (jika|seandainya|saja) ",
         "apa (yang terjadi )?jika kita (tidak )?",
         "menarik, bukan\\?",
-        "\\bbukan begitu\\?"
+        "\\bbukan begitu\\?",
+        "(^|[.!?] )(lalu,? |dan )?(hasilnya|kuncinya|intinya|solusinya|masalahnya|alasannya|jawabannya|rahasianya|faktanya|kabar baiknya)\\?"
       ]
     },
     {
       "id": "weasel",
-      "bobot": "ringan",
-      "pesan": "Atribusi kabur.",
-      "saran": "Sebutkan sumbernya secara Harvard, atau hapus klaimnya.",
+      "bobot": "berat",
+      "pesan": "Sumbernya tidak bernama, jadi pembaca tidak bisa memeriksa.",
+      "saran": "Sebut nama dan sumbernya, atau hapus klaimnya. Jangan mengarang nama.",
       "pola": [
-        "(banyak|para) (ahli|pakar|peneliti) (berpendapat|sepakat|percaya|menyatakan)",
-        "(studi|penelitian|riset) (menunjukkan|membuktikan|mengungkapkan)",
+        "((para|banyak) (ahli|pakar|peneliti|pengamat|orang)|(berbagai|sejumlah|banyak|beberapa) (studi|penelitian|riset|pakar|ahli|pengamat|kalangan|pihak)) (telah |juga )?(mengatakan|menyatakan|menyebut(kan)?|berpendapat|sepakat|percaya|meyakini|menilai|menunjukkan|membuktikan|mengungkapkan)\\b",
+        "[\"”],? (ujar|kata|ungkap|tutur|jelas|tegas|ucap) (seorang|salah satu|salah seorang|sejumlah|beberapa)\\b",
         "(umumnya|secara luas) di(anggap|yakini|percaya)",
-        "konon",
         "dipercaya (oleh )?banyak"
       ]
     },
@@ -185,7 +185,8 @@
         "\\bkamu\\b",
         "\\bdirimu\\b",
         "\\bkalian\\b"
-      ]
+      ],
+      "hanya": "ajar"
     },
     {
       "id": "nudge-pembaca",
@@ -212,7 +213,8 @@
         "(dibahas|dijelaskan) (nanti )?di bab (berikutnya|selanjutnya|lain)",
         "pada bab (berikutnya|selanjutnya) akan (dibahas|dijelaskan)",
         "sebagaimana (sudah )?(disebut|dijelaskan) (di|pada) (atas|bawah)\\b"
-      ]
+      ],
+      "hanya": "ajar"
     },
     {
       "id": "daftar-tiga",
@@ -222,6 +224,45 @@
       "pola": [
         "lebih \\w+, lebih \\w+, dan lebih \\w+",
         "\\w+, \\w+, dan \\w+ sekaligus"
+      ]
+    },
+    {
+      "id": "sisa-chat",
+      "bobot": "berat",
+      "pesan": "Ucapan asisten kepada penggunanya ikut tertinggal di teks.",
+      "saran": "Hapus. Kalau isinya mengaku ada detail karangan, ganti dulu detailnya.",
+      "pola": [
+        "^[*#\\s]*(tentu|baik|siap)( saja)?[!,] (berikut|ini|mari)\\b",
+        "^[*#\\s]*(ini|nih|berikut)( ada)?,? (beberapa |adalah )?(draf|draft|opsi|pilihan|versi|contoh)\\b[^:]{0,80}:",
+        "semoga (ini|jawaban ini|penjelasan ini|draf ini) (dapat |bisa )?membantu",
+        "sebagai (model bahasa|asisten ai)\\b",
+        "\\bmau (saya|aku|gue) (sesuaikan|sesuaiin|bikinin|buatkan|buatin)",
+        "\\b(silakan |tinggal )?(sesuaikan|sesuaiin) (detail|dengan)",
+        "(beri tahu|kabari) (saya|aku) (jika|kalau) (ada|ingin|mau)",
+        "(artikel|teks|tulisan) ini disusun dari pengetahuan",
+        "\\bpengetahuan saya\\b",
+        "^[*_\\s]*catatan[*_\\s]*:.{0,120}\\b(dipublikasikan|diterbitkan|verifikasi|karangan|fiktif|contoh)"
+      ]
+    },
+    {
+      "id": "dampak-kosong",
+      "bobot": "ringan",
+      "pesan": "Dampak disebut tanpa isinya.",
+      "saran": "Tulis apa yang berubah, untuk siapa, dan seberapa besar.",
+      "pola": [
+        "(memiliki|memberikan|membawa) (dampak|pengaruh|kontribusi|manfaat|nilai) (yang )?(signifikan|besar|positif|negatif|mendalam|nyata|berarti|penting)\\b"
+      ]
+    },
+    {
+      "id": "santai-buatan",
+      "bobot": "berat",
+      "pesan": "Santai yang dibuat-buat: aba-aba jujur, pelajaran berlabel, atau ajakan komentar yang cocok di mana saja.",
+      "saran": "Mulai dari kejadiannya, berhenti di hal nyata terakhir.",
+      "pola": [
+        "(^|[.!?] )jujur(ly)?( (aja|ya|sih|nih|deh))*,",
+        "(^|[.!?] )[*#\\s]*(pelajaran(nya| (yang (gue|gw|aku|saya) (dapet|dapat|ambil|petik)|hari ini))|moral cerita(nya)?)[*\\s]*:",
+        "(share|spill|cerita(in)?|komen|tulis)( [\\w ]{0,25})? di (kolom )?komen(tar)?",
+        "ada yang (pernah )?(senasib|ngalamin|relate)"
       ]
     }
   ],
@@ -246,8 +287,14 @@
       "patut": 2,
       "memang": 3,
       "sebenarnya": 3,
-      "sesungguhnya": 2
+      "sesungguhnya": 2,
+      "di sisi lain": 2,
+      "meski demikian": 2,
+      "yang lebih": 3
     },
-    "kepadatan_kata_minimum": 800
+    "kepadatan_kata_minimum": 800,
+    "butir_tebal_minimum": 3,
+    "irama_kalimat_minimum": 12,
+    "irama_cv_minimum": 0.33
   }
 }

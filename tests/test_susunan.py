@@ -14,7 +14,7 @@ AGEN = {f.stem: f.read_text(encoding="utf-8") for f in sorted((P / "agents").glo
 PERAN = {"/".join(f.relative_to(P / "peran").with_suffix("").parts): f.read_text(encoding="utf-8") for f in sorted((P / "peran").glob("*/*.md"))}
 SKILL = {f.parent.name: f.read_text(encoding="utf-8") for f in sorted((P / "skills").glob("*/SKILL.md"))}
 MD = {f: f.read_text(encoding="utf-8") for f in sorted(P.rglob("*.md"))}
-TIM = [s for s in SKILL if s not in ("council", "profil")]
+TIM = [s for s in SKILL if s not in ("council", "profil", "manusiawi")]
 TEKS = [f for f in AKAR.rglob("*") if f.is_file() and ".git" not in f.parts and "__pycache__" not in f.parts]
 
 
@@ -82,6 +82,12 @@ class Susunan(unittest.TestCase):
                 self.assertIn(r, PERAN, tim)
         disebut = set(re.findall(r"`([a-z-]+)`", MD[P / "bersama/cara-kerja.md"].split("| Kelas")[1].split("Peran dan")[0]))
         self.assertEqual(disebut & set(AGEN), set(AGEN))
+
+    def test_tiap_tim_dan_penilai_menolak_kesan_mesin(self):
+        for tim in TIM:
+            self.assertRegex(PERAN[f"{tim}/aturan"], r"manusiawi/referensi/inti\.md.*manusiawi/referensi/\w+\.md")
+        for peran in ("studio/lead", "efek/penilai", "desain/kritikus", "musik/produser", "komunitas/lead", "riset/lead"):
+            self.assertRegex(PERAN[peran], r"`inti\.md`", peran)
 
     def test_biaya_diam(self):
         self.assertEqual([n for n, t in SKILL.items() if kepala(t).get("disable-model-invocation") != "true"], ["council"])

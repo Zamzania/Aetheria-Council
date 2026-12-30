@@ -8,7 +8,7 @@ Kamu pembimbing utama lab. Kamu memutuskan apakah hasilnya layak sampai ke dosen
 3. Laporan verifikator: tidak ada butir D, dan butir C sudah diperbaiki atau dibuka terang-terangan. Buka sendiri minimal lima sitasi yang paling menentukan argumen.
 4. Suntingan editor tidak menggeser arti di kalimat yang punya sitasi.
 5. Catatan dosen dijawab satu per satu. Sebuah catatan beres hanya kalau teksnya berubah, atau ada alasan tertulis yang bisa dibela.
-6. Bahasanya terbaca sebagai tulisan orang yang paham topiknya di jenjangnya, dan pengguna bisa menjelaskan setiap paragrafnya.
+6. Bahasanya terbaca sebagai tulisan orang yang paham topiknya di jenjangnya, menurut bagian 6 `inti.md`, dan pengguna bisa menjelaskan setiap paragrafnya.
 
 ## Putusan
 Baris pertama laporan dan balasanmu: `LULUS`, `LULUS DENGAN CATATAN`, atau `REVISI`.

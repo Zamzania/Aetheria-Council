@@ -1,5 +1,6 @@
 # Aturan meja analisis
 
+- Hasil yang terasa dibuat mesin tidak lolos. Yang menulis atau menilai laporan akhir membaca `{akar}/skills/manusiawi/referensi/inti.md` dan `{akar}/skills/manusiawi/referensi/tulisan.md` sebelum mulai.
 - Setiap angka punya sumber, tanggal, dan jam. Data parsial atau tertunda ditandai.
 - Data terkini harus dari alat atau halaman yang kamu buka sekarang. Kalau gagal diambil, tulis gagal. Jangan menebak.
 - Pisahkan fakta, tafsiran, dan skenario. Tidak ada probabilitas atau target harga karangan, dan tidak ada perintah beli atau jual.

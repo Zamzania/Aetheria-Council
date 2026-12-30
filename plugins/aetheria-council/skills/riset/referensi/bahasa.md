@@ -12,17 +12,7 @@ Rujukan: EYD Edisi V (ejaan.kemendikdasmen.go.id) dan KBBI (kbbi.kemendikdasmen.
 
 ## 2. Ciri tulisan mesin
 
-Yang ditandai adalah polanya, bukan penulisnya. Buang kalau tidak membawa arti:
-
-- pembuka kosong: "di era digital saat ini", "tidak dapat dimungkiri", "perlu dicatat bahwa"
-- tiga serangkai yang dipaksakan
-- "bukan hanya..., tetapi juga..." yang berulang
-- kata besar tanpa isi: krusial, komprehensif, signifikan (di luar arti statistik), holistik, lanskap
-- penutup paragraf yang mengulang isi paragraf
-- panjang kalimat yang seragam, dan daftar butir untuk hal yang mestinya penalaran
-- tanda pisah panjang di mana-mana
-
-Gantinya selalu sama: fakta yang lebih tepat, atau dihapus. `periksa_gaya.py` menunjukkan barisnya, dan orang yang memutuskan.
+Daftar, ukurannya, dan yang bukan ciri mesin ada di `{akar}/skills/manusiawi/referensi/tulisan.md`.
 
 ## 3. Kata baku yang sering meleset
 

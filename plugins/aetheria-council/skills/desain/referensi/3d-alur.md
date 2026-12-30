@@ -45,10 +45,6 @@ Balok kasar ditunjukkan ke pengguna untuk karya besar. Itu saat paling murah unt
 - Simpan induknya tanpa menerapkan modifier. Modifier diterapkan pada salinan serah.
 - Bekerja di berkas sendiri. Jangan menghapus isi berkas pengguna.
 
-## Yang membuat aset terasa buatan tangan
+## Buatan tangan atau mesin
 
-Ada satu ketidaksempurnaan yang punya sebab: sudut yang gompal di jalur orang lewat, gagang yang mengilap di tempat dipegang, papan yang diganti dengan kayu yang lebih muda. Aus yang merata di mana-mana terasa seperti saringan. Detail berkumpul di titik pandang, dan sebagian bidang dibiarkan tenang.
-
-## Yang membuatnya terasa buatan mesin
-
-Semua tepi sama tajam. Kekasaran seragam. Hiasan ditempel tanpa sambungan. Tebal nol. Simetri sempurna di benda yang dipakai orang. Bagian melayang beberapa milimeter dari tempatnya. Cahaya sudah tergambar di warna dasarnya.
+Tandanya di mesh, UV, bahan, karakter, dan lingkungan ada di `{akar}/skills/manusiawi/referensi/3d.md`.

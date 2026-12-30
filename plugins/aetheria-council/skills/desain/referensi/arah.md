@@ -28,18 +28,9 @@ Rekomendasikan satu. Pilihan lebih dari tiga membuat orang ragu, bukan yakin.
 
 Tanya: **"Akankah aku mengusulkan huruf, warna, atau bentuk ini untuk merek lain di bidang yang sama?"** Kalau ya, itu kebiasaan, bukan keputusan. Ganti, atau beri alasan nyata dari brief: diminta pengguna, pesaing tidak ada yang memakainya, aset lama, atau batas produksi. "Terasa premium" bukan alasan.
 
-## 6. Kebiasaan mesin yang sering muncul
+## 6. Kebiasaan mesin
 
-Bukan larangan. Kena satu berarti tulis alasannya.
-
-- huruf: serif lembut yang sedang ramai untuk judul, Inter untuk semua teks, serif tipis untuk apa saja yang mewah
-- warna: krem dengan terakota dan emas, biru tua dengan emas untuk hukum dan keuangan, ungu ke biru untuk teknologi
-- bentuk: kartu membulat berbayang yang seragam, ikon di dalam lingkaran di atas setiap judul, garis tebal di sisi kotak, kaca buram, gumpalan gradien
-- tata letak: semua di tengah, tiga kolom sama persis, deret angka raksasa sebagai pengganti hasil, label kecil kapital di atas setiap bagian, 01 02 03 pada hal yang bukan urutan
-- logo: huruf awal di kotak membulat, inisial tersembunyi ditambah lingkaran ditambah ruang negatif, perisai, bola dunia, petir, percikan empat ujung
-- teks: "Tingkatkan", "Solusi terbaik", tiga kata sifat berderet, janji tanpa bukti
-
-Kalau pengguna memang menyukai salah satunya, misalnya gaya klasik bangsawan, kerjakan dengan sungguh-sungguh: rujukan yang tepat zaman, bahan nyata, dan satu hal yang hanya miliknya.
+Daftarnya di `{akar}/skills/manusiawi/referensi/visual.md`, termasuk refleks kedua yang terasa berselera. Selera pengguna, misalnya gaya klasik bangsawan, tetap menang: kerjakan dengan rujukan yang tepat zaman, bahan nyata, dan satu hal yang hanya miliknya.
 
 ## 7. Meminjam rujukan
 

@@ -1,6 +1,7 @@
 # Dari academic-writing-skills (c) 2026 Agustino Halim, MIT. Lihat LISENSI-PIHAK-KETIGA.md.
-# Diubah untuk Aetheria Council: daftar pustaka dan catatan kaki dilewati.
-"""Pemeriksa gaya bahasa untuk modul, naskah buku ajar, dan dokumen ajar lain.
+# Diubah untuk Aetheria Council: daftar pustaka dan catatan kaki dilewati, pola disusun ulang dari pengukuran,
+# ditambah butir berjudul tebal, irama kalimat, dan --ajar.
+"""Pemeriksa gaya bahasa Indonesia untuk naskah, caption, proposal, dan bahan ajar.
 
 Menandai pola yang membuat prosa terbaca sebagai tulisan mesin: pengantar yang
 tidak membawa isi, kata besar tanpa keterangan, penutup yang mengulang isi,
@@ -29,6 +30,7 @@ Pilihan:
     --semua     periksa seluruh berkas .md di bawah folder kerja
     --berat     hanya tampilkan temuan berbobot berat
     --ringkas   satu baris per temuan, tanpa saran perbaikan
+    --ajar      tambah aturan khusus bahan ajar (sapaan Anda, rujukan bab)
     --pola X    pakai berkas aturan lain
 
 Keluar dengan status 1 bila ada temuan berbobot berat.
@@ -38,6 +40,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from statistics import mean, pstdev
 
 AKAR = Path(__file__).resolve().parent
 AKAR_REPO = Path.cwd()   # --semua memeriksa folder kerja saat ini
@@ -69,9 +72,10 @@ class Temuan:
         self.kutipan = kutipan
 
 
-def muat_pola(berkas):
+def muat_pola(berkas, ajar=False):
     with open(berkas, encoding="utf-8") as f:
         pola = json.load(f)
+    pola["leksikal"] = [a for a in pola["leksikal"] if ajar or a.get("hanya") != "ajar"]
     for aturan in pola["leksikal"]:
         aturan["terkompilasi"] = [
             re.compile(p, re.IGNORECASE) for p in aturan["pola"]]
@@ -281,6 +285,29 @@ def periksa_struktur(berkas, baris, pola):
                       m.group(0))
             ekor = teks.rstrip()[-14:]
 
+    # 1d. Butir yang semuanya diawali judul tebal.
+    tebal = [n for n, t, j in baris
+             if j == "butir" and re.match(r"\s*(?:[-*+]|\d+\.)\s+\*\*[^*]+\*\*", t)]
+    if len(tebal) >= ambang.get("butir_tebal_minimum", 3):
+        catat(tebal[0], "butir-tebal", "ringan",
+              "%d butir diawali judul tebal." % len(tebal),
+              "Sah untuk daftar rujukan. Di cerita, caption, atau esai, tulis "
+              "sebagai kalimat.", "%d butir" % len(tebal))
+
+    # 1e. Irama rata: panjang kalimat hampir sama dari awal sampai akhir.
+    panjang = [len(_kata(k)) for n, t, j in baris if j == "prosa"
+               for k in re.split(r"(?<=[.!?])\s+", t)]
+    panjang = [k for k in panjang if k > 2]
+    if len(panjang) >= ambang.get("irama_kalimat_minimum", 12):
+        ragam = pstdev(panjang) / mean(panjang)
+        if ragam < ambang.get("irama_cv_minimum", 0.33):
+            catat(1, "irama-rata", "ringan",
+                  "Panjang kalimat hampir seragam (rata-rata %.0f kata, ragam "
+                  "%.2f)." % (mean(panjang), ragam),
+                  "Biarkan isi yang menentukan: fakta singkat jadi kalimat "
+                  "singkat, sebab-akibat boleh panjang.",
+                  "%d kalimat" % len(panjang))
+
     # 2. Bagian yang seluruhnya butir.
     judul_kini = (1, "(awal berkas)")
     n_butir = n_prosa = 0
@@ -431,15 +458,15 @@ def main(argv):
         print("tidak ada berkas untuk diperiksa", file=sys.stderr)
         return 1
 
-    pola = muat_pola(berkas_pola)
+    pola = muat_pola(berkas_pola, "--ajar" in argv)
     semua = []
     for b in sasaran:
         semua.extend(periksa(b, pola))
 
     n_berat = laporkan(semua, ringkas, berat_saja)
     n_ringan = len([t for t in semua if t.bobot == "ringan"])
-    print("\n%d berkas diperiksa, %d temuan berat, %d temuan ringan"
-          % (len(sasaran), n_berat, n_ringan))
+    print("\n%d berkas diperiksa, %d temuan berat, %d temuan ringan, %d jenis pola"
+          % (len(sasaran), n_berat, n_ringan, len({t.kode for t in semua})))
     return 1 if n_berat else 0
 
 

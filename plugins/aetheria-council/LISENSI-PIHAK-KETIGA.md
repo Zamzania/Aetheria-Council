@@ -51,6 +51,21 @@ Tidak satu pun pembuat di bawah ini mendukung atau terlibat dalam proyek ini.
 | [drona23/claude-token-efficient](https://github.com/drona23/claude-token-efficient) | Copyright (c) 2026 drona23 |
 | [Kir93/scrooge-mode](https://github.com/Kir93/scrooge-mode) | Copyright (c) 2026 Kir93 |
 | [dlepold/caveman-distillate](https://github.com/dlepold/caveman-distillate) | Copyright (c) 2026 dlepold |
+| [farrashaykar/not-just-x](https://github.com/farrashaykar/not-just-x) | Copyright (c) 2026 Farras Haykar |
+| [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id) | Copyright (c) 2026 Hafizh Muzani, 2025 Siqi Chen |
+| [junbolian/Academic-Humanizer](https://github.com/junbolian/Academic-Humanizer) | Copyright (c) 2026 Junbo Lian |
+| [ardha27/humanizer-id](https://github.com/ardha27/humanizer-id) | Copyright (c) 2026 Hermes Agent (Raphael) |
+| [Afiq222/astronot-humanizer-id](https://github.com/Afiq222/astronot-humanizer-id) | Copyright (c) 2026 Afiq222 |
+| [blader/humanizer](https://github.com/blader/humanizer) | Copyright (c) 2025 Siqi Chen |
+| [JensHeitmann/humanizer-stack](https://github.com/JensHeitmann/humanizer-stack) | Copyright (c) 2026 Jens Heitmann |
+| [una/unslop-ui](https://github.com/una/unslop-ui) | Copyright (c) 2026 Una Kravets |
+| [funboy322/avoid-ai-design](https://github.com/funboy322/avoid-ai-design) | Copyright (c) 2026 ungspirit |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | Copyright (c) 2026 Hallmark contributors |
+| [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) | Copyright (c) 2026 Miqdad Badjuber (antislop) |
+| [dmmdea/humanize-presentations](https://github.com/dmmdea/humanize-presentations) | Copyright (c) 2026 Daniel Martinez |
+| [Master0fFate/Lyricomatics](https://github.com/Master0fFate/Lyricomatics) | Copyright (c) 2026 Lyricomatics contributors |
+| [dethrandir/game-ui-discipline](https://github.com/dethrandir/game-ui-discipline) | Copyright (c) 2026 Bekir Efe Öztürk |
+| [LeonardNJU/code-humanizer](https://github.com/LeonardNJU/code-humanizer) | Copyright (c) 2026 Leonard (Shangao Li) |
 
 Untuk semua proyek di tabel itu berlaku teks berikut:
 
@@ -90,6 +105,7 @@ Lisensinya: https://creativecommons.org/licenses/by/4.0/
 
 - Agustino Halim, *academic-writing-skills* (teks panduan), https://github.com/agustinohalim/academic-writing-skills. **Diubah:** diterjemahkan sebagian, diringkas, dan ditulis ulang jadi kartu di `skills/riset/referensi/`.
 - meodai, *skill.color-expert*, https://github.com/meodai/skill.color-expert. **Diubah:** diringkas dan ditulis ulang di `skills/desain/referensi/warna-tipe.md`.
+- Damir Sokolovsky, *unslop*, https://github.com/heydamir/unslop. **Diubah:** gagasannya diringkas dan ditulis ulang di `skills/manusiawi/referensi/`.
 
 ## CC0
 

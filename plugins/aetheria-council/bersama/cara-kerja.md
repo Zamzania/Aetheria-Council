@@ -10,12 +10,14 @@ Pesan pengguna, aturan proyek yang ditunjuk profil, profil (`~/Documents/Aetheri
 
 Agent memakai limit yang sama dengan sesi utama dan selalu mulai dari nol. Pakai agent hanya kalau hasilnya perlu mata yang tidak ikut membuat, atau kerjanya lebih dari sekitar dua belas langkah dan tidak butuh isi percakapan. Yang lebih pendek lebih murah kamu kerjakan sendiri.
 
-- **langsung**: tanpa agent dan tanpa folder kerja. Kamu baca berkas peran dan kartunya, lalu kerjakan. Untuk kerja kecil yang mudah dicek.
-- **hemat** (bawaan): satu pembuat dan satu penilai. Peran lain kamu pegang sendiri, dengan berkasnya di `{akar}/peran/<tim>/`. Kalau pembuatannya pendek, kamu yang membuat dan agentnya cuma penilai.
+- **langsung**: tanpa agent dan tanpa folder kerja. Kamu baca berkas peran, `aturan.md` timnya, dan kartunya, lalu kerjakan. Untuk kerja kecil yang mudah dicek.
+- **hemat** (bawaan): satu pembuat dan satu penilai. Peran lain kamu pegang sendiri, dengan berkas peran dan `aturan.md` di `{akar}/peran/<tim>/`. Kalau pembuatannya pendek, kamu yang membuat dan agentnya cuma penilai.
 - **biasa**: paling banyak empat agent. Kalau diminta, kalau profil menyebutnya, atau kalau hasilnya sulit dibatalkan, seperti rilis dan naskah yang diserahkan.
 - **lengkap**: semua peran yang relevan. Hanya kalau diminta.
 
 `pembaca` tidak dihitung, karena modelnya kecil. Pembuat yang langkahnya sudah jelas (memasang, merapikan, menerapkan spesifikasi, mengukur) dipanggil dengan `model: sonnet`. Yang menentukan rasa, arsitektur, atau argumen memakai model sesi utama, dan riset tidak pernah diturunkan. Naikkan mode hanya kalau penilai menemukan masalah yang butuh keahlian lain, dan sebut alasannya.
+
+Hasil yang terasa dibuat mesin tidak lolos di mode mana pun. Aturannya disebut di `aturan.md` tiap tim. Kalau kamu yang membuat, kamu juga yang membacanya.
 
 ## 3. Bahan
 
@@ -28,7 +30,7 @@ Agent memakai limit yang sama dengan sesi utama dan selalu mulai dari nol. Pakai
 
 Buat `~/Documents/Aetheria_Council/<tanggal>-<slug>/`:
 
-- `brief.md`: misi dalam kata pengguna, hasil yang diminta, batasan, aturan proyek yang berlaku, kriteria terima bernomor, siapa memegang berkas apa, dan perintah alat yang lengkap. Agent tidak melihat percakapan.
+- `brief.md`: misi dalam kata pengguna, hasil yang diminta, tiga hal yang hanya benar untuk proyek ini, contoh karya pengguna kalau ada, batasan, aturan proyek yang berlaku, kriteria terima bernomor, siapa memegang berkas apa, dan perintah alat yang lengkap. Agent tidak melihat percakapan.
 - `status.md`: paling panjang 15 baris. Mode, ID agent, yang sudah jadi, putusan terakhir, langkah berikutnya.
 
 | Kelas (`aetheria-council:...`) | Untuk |

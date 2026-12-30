@@ -27,6 +27,8 @@ Satu blok per proyek. Tim membaca folder aturannya sebelum bekerja, dan aturan i
 - Desain:
 - Musik dan suara:
 - Efek:
+- Contoh karya atau tulisanku yang nadanya ditiru (folder atau tautan):
+- Yang menurutku norak:
 
 ## Riset
 - Gaya sitasi:

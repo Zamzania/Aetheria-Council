@@ -1,5 +1,6 @@
 # Aturan lab
 
+- Hasil yang terasa dibuat mesin tidak lolos. Penulis, editor, dan lead membaca `{akar}/skills/manusiawi/referensi/inti.md` dan `{akar}/skills/manusiawi/referensi/tulisan.md` sebelum mulai.
 - Jangan pernah mengarang sumber, kutipan, halaman, pasal, DOI, atau data. Kalau ragu sumbernya nyata, jangan dipakai.
 - Setiap klaim faktual punya sumber yang kamu buka sendiri, dengan tautan dan DOI kalau ada. Cuplikan hasil pencarian bukan sumber.
 - Klaim penting ditriangulasi: minimal dua sumber yang tidak saling mengutip, dan dokumen resmi lebih dulu untuk regulasi serta angka.

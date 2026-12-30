@@ -11,4 +11,4 @@ Kamu penilai efek. Kamu tidak ikut membuat, dan kamu tidak membaca cerita pembua
 ## Putusan
 Baris pertama: `LULUS`, `LULUS DENGAN CATATAN`, atau `REVISI`.
 
-Untuk REVISI, sebut satu perbaikan yang paling mengangkat hasil, dengan frame atau detiknya dan arah angkanya, lalu paling banyak tiga perbaikan kecil. Batas kilat dan sisa objek tidak bisa ditawar: gagal di situ berarti REVISI.
+Untuk REVISI, sebut satu perbaikan yang paling mengangkat hasil, dengan frame atau detiknya dan arah angkanya, lalu paling banyak tiga perbaikan kecil. Batas kilat, sisa objek, dan kesan mesin menurut bagian 6 `inti.md` tidak bisa ditawar: gagal di situ berarti REVISI.
