@@ -33,6 +33,8 @@ Sejak 31 Desember 2026 ada 66 skill yang mengerjakan satu hal tanpa agent. Deskr
 
 Dicek juga di Claude Code 2.1.358, 31 Desember 2026: `/context` di sesi kosong menunjukkan total yang sama, 37,2 ribu token, untuk versi 12 skill dan versi 78 skill. Yang tercatat dari plugin ini hanya `council` (sekitar 210 token) dan tujuh agent (268 token). Hitungan 1.310 di sini lebih besar karena ikut menghitung daftar alat tiap agent. `claude plugin details` menulis sekitar 3.088 token, karena menjumlah semua deskripsi. Dua plugin kecil yang sama persis, dengan dan tanpa `disable-model-invocation`, mendapat angka yang sama di sana.
 
+Hari yang sama ditambah tujuh skill efek, jadi 85. Beban diamnya tetap 1.310 token, dan `/context` di sesi kosong tetap 37,2 ribu. `claude plugin details` naik jadi sekitar 3.351 karena menjumlah tujuh deskripsi lagi. Tim efek sekarang membaca lebih banyak kartu untuk ultimate, jadi misi contohnya naik dari 603 jadi 625 (hemat) dan dari 971 jadi 1.012 ribu token setara (biasa). Itu disengaja. Skill terpanjang, `efek-ultimate`, sekitar 2.800 token.
+
 ## Ditinggalkan
 
 - **Perantara dan server** (token-optimizer-mcp, context-mode, proxy caveman): semua percakapan lewat program tambahan. Pengujian context-mode sendiri belum menunjukkan penghematan di sesi nyata.

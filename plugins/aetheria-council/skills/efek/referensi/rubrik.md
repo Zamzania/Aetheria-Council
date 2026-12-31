@@ -15,7 +15,8 @@ Penilai memberi 0 sampai 3 untuk tiap ukuran, dengan bukti berupa frame, detik, 
 | Suara dan gambar | tidak terhubung | kira-kira pas | selisih di bawah 1 frame | hening dan puncaknya dirancang bersama |
 
 - Ultimate atau adegan utama: rata-rata 2,3 ke atas, dan tidak ada 0 atau 1 di Terbaca, Waktu, dan Suara dan gambar.
-- Efek ringan: rata-rata 1,8 ke atas, dan Terbaca paling sedikit 2.
+- Serangan, skill, dan hit: rata-rata 2 ke atas, dan Terbaca, Waktu, serta Suara dan gambar paling sedikit 2. Ini yang paling sering dilihat, jadi tidak dinilai lebih longgar daripada ultimate di tiga ukuran itu.
+- Satu paket: tidak ada skill yang nilainya lebih dari 0,5 di bawah ultimate tokohnya.
 
 ## Gerbang yang tidak bisa ditawar
 
@@ -24,6 +25,12 @@ Penilai memberi 0 sampai 3 untuk tiap ukuran, dengan bukti berupa frame, detik, 
 3. Kamera, cahaya, dan volume kembali seperti semula.
 4. Ada versi "kurangi gerak".
 5. Daerah kena sama bentuknya dengan tanda bahayanya, kalau efek ini serangan.
+
+## Tiga gambar yang selalu dibuka
+
+1. **Frame puncak beruntun**, 24 frame. Dunianya gelap dulu? Tiap gambar tintanya beda? Warnanya kembali di frame yang gelap?
+2. **Hitam putih.** Ringan, berat, dan kritis masih bisa dibedakan? Bentuk utamanya masih terbaca?
+3. **Kecil**, selebar 160 piksel. Masih tahu siapa memukul siapa?
 
 ## Cara memberi catatan
 

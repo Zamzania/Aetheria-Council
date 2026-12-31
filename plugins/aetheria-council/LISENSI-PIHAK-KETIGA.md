@@ -24,6 +24,31 @@ Tidak satu pun pembuat di bawah ini mendukung atau terlibat dalam proyek ini.
 | [owoevan-dev/sfx-skill](https://github.com/owoevan-dev/sfx-skill) | Copyright (c) 2026 sfx-skill contributors |
 | [cjdum/claude-gamedev-skills](https://github.com/cjdum/claude-gamedev-skills) | Copyright (c) 2026 cjdum |
 | [Serion89/gamedev](https://github.com/Serion89/gamedev) | Copyright (c) 2026 Sahil Bhatt (Serion89) |
+| [MRRengi/rng-vfx](https://github.com/MRRengi/rng-vfx) | Copyright (c) 2026 Maks (rengi.dev) |
+| [KanzeroG/roblox-vfx-animation](https://github.com/KanzeroG/roblox-vfx-animation) | Copyright (c) 2026 the roblox-vfx-animation contributors |
+| [DaxingVFX/UE-VFX-Skill](https://github.com/DaxingVFX/UE-VFX-Skill) | Copyright (c) 2026 Alex_yu, DaxingVFX, moyksk001 |
+| [chaojijunquan/game-vfx-guide](https://github.com/chaojijunquan/game-vfx-guide) | Copyright (c) 2026 chaojijunquan |
+| [chaojijunquan/game-hit-feel-guide](https://github.com/chaojijunquan/game-hit-feel-guide) | Copyright (c) 2026 chaojijunquan |
+| [Justin-sky/game-feel-skill](https://github.com/Justin-sky/game-feel-skill) | Copyright (c) 2026 Justin-sky and Game Feel contributors |
+| [caTTo1in/godot-six-layer-hitfeel](https://github.com/caTTo1in/godot-six-layer-hitfeel) | Copyright (c) 2026 godot-six-layer-hitfeel contributors |
+| [ch3aly-jpg/juice](https://github.com/ch3aly-jpg/juice) | Copyright (c) 2026 ch3aly-jpg |
+| [francosae/maneki-vfx](https://github.com/francosae/maneki-vfx) | Copyright (c) 2026 Pluh Inc. |
+| [LucaBiada/vfxagent](https://github.com/LucaBiada/vfxagent) | Copyright (c) 2026 Luca Biada - Fenyce |
+| [profesorshader/shader-impact-frames](https://github.com/profesorshader/shader-impact-frames) | Copyright (c) 2026 Profesor Shader |
+| [alejandrocastellanos/godot-3d-vfx](https://github.com/alejandrocastellanos/godot-3d-vfx) | Copyright (c) 2026 Alejo Castellanos |
+| [sanghuynhxuan/webgl-game-skills](https://github.com/sanghuynhxuan/webgl-game-skills) | Copyright (c) 2026 webgl-game-skills contributors |
+| [HaJH/unreal-graph-skills](https://github.com/HaJH/unreal-graph-skills) | Copyright (c) 2026 Jeonghyeon Ha |
+| [tavlei/tavlei-fx](https://github.com/tavlei/tavlei-fx) | Copyright (c) 2026 Tavlei FX contributors |
+| [reeboolabs/reeboo-stylized-vfx-free](https://github.com/reeboolabs/reeboo-stylized-vfx-free) | Copyright (c) 2026 REEBOO Labs |
+| [JLKunakorn/roblox-glow-vfx](https://github.com/JLKunakorn/roblox-glow-vfx) | Copyright (c) 2026 JLKunakorn |
+| [SnowSable/Roblox-VFX-Skill](https://github.com/SnowSable/Roblox-VFX-Skill) | Copyright (c) 2026 Frxctured |
+| [aqui6615-oss/roblox-vfx-skills-grokED](https://github.com/aqui6615-oss/roblox-vfx-skills-grokED) | Copyright (c) 2026 2BleC |
+| [lurkar/just-add-z](https://github.com/lurkar/just-add-z) | Copyright (c) 2026 lurkar |
+| [atomcut/soundexpert](https://github.com/atomcut/soundexpert) | Copyright (c) 2026 AtomCut |
+| [00vchannel/video-edit-sound-director](https://github.com/00vchannel/video-edit-sound-director) | Copyright (c) 2026 00vchannel |
+| [lelouchsvg/fx-beta](https://github.com/lelouchsvg/fx-beta) | Copyright (c) 2026 the chud life |
+| [zhuxu317/game-sfx-skill](https://github.com/zhuxu317/game-sfx-skill) | Copyright (c) 2026 zhuxu317 |
+| [matthewjschultz/mjs-claude-skill-mjsfx](https://github.com/matthewjschultz/mjs-claude-skill-mjsfx) | Copyright (c) 2026 Matthew J. Schultz |
 | [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | Copyright (c) 2026 alchaincyf (花叔 · 花生) |
 | [fatihaydost/brand-identity-skill](https://github.com/fatihaydost/brand-identity-skill) | Copyright (c) 2026 Fatih Aydost |
 | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | Copyright (c) 2026 kaankiziltug |

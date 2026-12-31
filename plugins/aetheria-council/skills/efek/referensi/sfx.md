@@ -21,7 +21,7 @@ Lalu satu pertanyaan sumber: **adakah benda di dunia ini yang membuat suara itu?
 | puing | 2 sampai 8 kHz | sesudah badan |
 | ruang | sesuai tempatnya | ekor |
 
-- Semua lapisan satu hantaman mulai dalam 5 ms.
+- Semua lapisan satu hantaman mulai dalam 5 ms. Satu pengecualian: kalau puncaknya memakai gambar tinta lebih dari 0,1 detik, badan dan basnya menunggu sampai warnanya kembali. Rinciannya di `sfx-jurus.md`.
 - Kena lebih keras 4 sampai 8 dB daripada ayunannya.
 - Hantaman yang isinya sub saja hilang di speaker HP. Harmonik 150 sampai 900 Hz yang membuatnya terdengar.
 - Gelombang sinus yang nadanya turun terdengar seperti drum. Beri derau, bahan nyata, dan bentuk yang tidak rata.
@@ -66,6 +66,8 @@ Lalu satu pertanyaan sumber: **adakah benda di dunia ini yang membuat suara itu?
 - `pandu.png`: bentuk gelombang dengan garis ketukan
 
 Gunanya mencoba waktu dan lubangnya di bawah animasi. Sesudah waktunya terasa benar, tiap kejadian diganti suara asli dengan titik sinkron yang sama. Trek pandu tidak dipakai sebagai hasil akhir.
+
+Untuk jurus dan ultimate ada `racik_sfx.py`, yang membaca berkas yang sama tapi menghasilkan racikan berlapis per unsur, motif nada, ragam, dan berkas satuan siap pasang. Cara memakainya ada di `sfx-jurus.md`.
 
 ## 8. Sumber dan lisensi
 

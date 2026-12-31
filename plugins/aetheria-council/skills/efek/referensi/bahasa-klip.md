@@ -1,8 +1,8 @@
 # Bahasa waktu klip sinematik
 
-Dari tiga klip pendek buatan komunitas yang dibedah per frame dengan `bedah_klip.py`: satu bertema penghentian waktu (hanya efek suara), satu retakan dimensi (musik padat), satu pembelahan langit (musik). Gambar dilihat sebagai frame diam, suara hanya diukur. Yang disimpan di sini pola waktunya, bukan isi klipnya.
+Dari lima klip buatan komunitas yang dibedah per frame dengan `bedah_klip.py`: penghentian waktu (hanya efek suara), retakan dimensi (musik padat), pembelahan langit (musik), satu adegan bermotif serangga bersayap, dan satu latihan berisi lima jurus. Klip gim resmi ada di `gaya-gim.md` dan `ultimate.md`. Gambar dilihat sebagai frame diam, suara hanya diukur. Yang disimpan di sini pola waktunya, bukan isi klipnya.
 
-## Pola yang muncul di ketiganya
+## Pola yang muncul di tiga klip pertama
 
 **Sesuatu diambil 2 sampai 4 frame (70 sampai 130 ms) sebelum hantaman, lalu semuanya kembali tepat di hantaman.** Yang diambil bisa volume, bass, cahaya, atau ketiganya. Tanpa lubang ini, puncak yang keras pun terasa datar.
 
@@ -27,10 +27,14 @@ Tiga bentuk lubang yang terukur:
 9. **Akibatnya punya ekor.** Hantaman utama diikuti ekor suara sekitar 2,5 detik, atau dentum rendah berulang tiap 0,65 detik saat dunia menutup.
 10. **Tinggalkan satu benda tenang.** Dunia kembali, lalu satu sisa kecil jatuh, menyala redup, atau jadi debu. Itu yang diingat orang.
 11. **Penutup sebagai pembuka yang dibalik** membuat adegan pendek terasa utuh.
+12. **Satu motif di semua ukuran.** Di satu klip, benda yang sama tampil sendirian di jari, lalu sebagai kawanan yang menutup layar, cincin di sekeliling matahari, lambang raksasa, pola retakan di badan target, dan terakhir kembali ke jari. Penonton tidak pernah bertanya apa hubungannya.
+13. **Enam sampai dua belas gambar tinta, semuanya berbeda.** Di klip latihan, target memutih tepat satu frame, lalu gambarnya berganti tiap frame selama 0,25 sampai 0,5 detik, dan yang terakhir ditahan dua frame. Rinciannya di `tinta.md`.
+14. **Dua palet, satu jangkar warna.** Dunianya berganti dari hangat ke dingin, bendanya tetap sewarna. Mata tidak kehilangan tokohnya.
+15. **Pusat cahaya pecah menurut urutan**: inti putih, garis mendatar, serpih, cincin di permukaan, cipratan, lalu kilau kedua sekitar 0,35 detik kemudian. Lambangnya muncul lagi sesudah itu sebagai hadiah.
 
 ## Yang sengaja tidak ditiru
 
-Salah satu klip memakai sampai 4,5 kilat per detik. Pedoman WCAG 2.3.1 membatasi tiga per detik karena risiko kejang pada sebagian orang. Rasa ramainya bisa didapat dengan mengganti gambar di frame yang tidak menambah selisih terang: bentuk, arah garis, atau warna, dengan tingkat terang yang tetap.
+Dua klip memakai 4,5 sampai 5,5 kilat per detik. Pedoman WCAG 2.3.1 membatasi tiga per detik karena risiko kejang pada sebagian orang. Rasa ramainya bisa didapat dengan mengganti gambar di frame yang tidak menambah selisih terang: bentuk, arah garis, atau warna, dengan tingkat terang yang tetap.
 
 ## Cara membedah klip lain
 

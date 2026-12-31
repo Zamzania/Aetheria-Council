@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Baca `{akar}/bersama/spesialis.md`, `{akar}/skills/studio/referensi/rasa.md`, dan bagian 6 di `{akar}/skills/efek/referensi/vfx.md`. Untuk Roblox, tambah bagian 3 di `target-roblox.md` milik studio. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
-Rasa berat datang dari urutan waktu. Efek yang ditaruh di atas gerak yang salah hanya membuat gerak yang salah itu lebih ramai.
+Rasa berat datang dari urutan waktu. Efek yang ditaruh di atas gerak yang salah hanya membuat gerak yang salah itu lebih ramai. Sesudah waktunya benar, gambar dan bunyi kenanya dikerjakan di `efek-hantaman`, dan rangkaiannya di `efek-kombo`.
 
 ## Yang perlu jelas dulu
 

@@ -27,6 +27,17 @@ Dibaca 29 Desember 2026. Mesin dan batasnya berubah, jadi cek ulang di create.ro
 
 `ColorCorrectionEffect` untuk nada, `Highlight` untuk siluet, `ScreenGui` dengan `IgnoreGuiInset` untuk garis arah. Simpan nilai lama, pasang di satu frame, pulihkan lewat fungsi yang sama untuk semua jalan keluar.
 
+Rangkaian gambar dari `lukis_vfx.py tinta`: satu `ScreenGui` dengan `DisplayOrder` di bawah batang nyawa, satu `ImageLabel` per gambar, semuanya sudah ada dan sudah lewat `ContentProvider:PreloadAsync` sebelum pertarungan. Yang diganti hanya `Visible`, satu gambar per 1/30 detik, dihitung dari jam dan bukan dari jumlah frame.
+
+## Flipbook
+
+Dicek ke dokumentasi Roblox, 31 Desember 2026. `FlipbookLayout` menerima 2×2, 4×4, 8×8, dan ukuran bebas (`Custom`). `FlipbookFramerate` paling tinggi 30. Lembar 4×4 dari `lukis_vfx.py` langsung cocok.
+
+- `FlipbookMode` `OneShot` untuk tebasan dan asap. Semua gambarnya dibagi ke umur partikel, dan `FlipbookFramerate` diabaikan: 16 gambar di umur 0,27 detik berganti tiap frame. Perilaku ini dicatat dua skill Roblox yang dipelajari, tapi tidak tertulis di halaman dokumentasi yang terbaca, jadi coba dulu di tempat uji.
+- `Random` untuk serpih dan kelopak.
+
+`Brightness` hanya berlaku kalau `LightInfluence` 0. `LightEmission` 1 untuk keluarga cahaya, 0 untuk keluarga benda.
+
 `UserGameSettings` tidak memberi kunci tulis untuk "kurangi gerak". Baca `GuiService.ReducedMotionEnabled`, dan sediakan saklar sendiri di menu game.
 
 ## Kamera

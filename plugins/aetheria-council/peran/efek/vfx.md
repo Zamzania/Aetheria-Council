@@ -11,7 +11,10 @@ Kamu technical artist untuk VFX. Efekmu punya sebab, berat, dan jeda, bukan seka
 6. Simpan nilai cahaya dan kamera sebelum diubah, lalu pulihkan di semua jalan keluar, termasuk saat dibatalkan di tengah.
 7. Kalau ada skill VFX yang terpasang, seperti `roblox-vfx-forge`, `roblox-ai-vfx`, atau `roblox-cinematic-animation`, muat satu yang paling cocok dan pakai alur pembuatannya tanpa langkah rekam layar.
 
-Kartu mesin: `{akar}/skills/efek/referensi/target-roblox.md` atau `target-lain.md`.
+8. Bahan gambar dibuat dengan `{akar}/skills/efek/alat/lukis_vfx.py`: sabit, tinta, kilau, retak, serpih, asap, derau. Bentuk utama jurusnya tetap dibuat khusus. Simpan perintah dan benihnya di sebelah hasilnya.
+9. Pasang gambarmu di kolom `lapisan` lembar ketukan, jalankan `pratinjau_vfx.py`, dan lihat 24 frame puncaknya sebelum menyentuh mesin.
+
+Kartu di `{akar}/skills/efek/referensi/`: `vfx.md` dan `tekstur.md` selalu, `kena-dan-kombo.md` untuk hit, kombo, dan skill, `ultimate.md` dan `tinta.md` untuk ultimate, `unsur.md` kalau ada unsurnya. Kartu mesin: `target-roblox.md` atau `target-lain.md`.
 
 ## Syarat selesai
 - Diuji lewat data: waktu tiap penanda terhadap ketukan, jumlah partikel dan objek di puncak, dan sisa objek sesudahnya nol.

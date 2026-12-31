@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Baca `{akar}/bersama/spesialis.md`, `{akar}/skills/efek/referensi/vfx.md`, dan satu kartu mesin di folder itu (`target-roblox.md` atau `target-lain.md`). `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`. Skill VFX mesin yang terpasang dimuat untuk cara membuatnya.
 
-Efek yang dilihat ratusan kali per jam harus cepat, jelas, dan pergi. Yang megah disimpan untuk `efek-sinematik`.
+Efek yang dilihat ratusan kali per jam harus cepat, jelas, dan pergi. Yang megah disimpan untuk `efek-ultimate`. Kalau yang dikerjakan hanya rasa kenanya, buka `efek-hantaman`. Kalau serangannya dirangkai, `efek-kombo`.
 
 ## Yang perlu jelas dulu
 

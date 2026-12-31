@@ -1,5 +1,8 @@
 """Uji alat tim efek. Butuh numpy. Bagian video dilewati kalau ffmpeg tidak ada."""
+import contextlib
+import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -7,12 +10,16 @@ import tempfile
 import unittest
 import wave
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
 ALAT = Path(__file__).resolve().parents[1] / "plugins/aetheria-council/skills/efek/alat"
 sys.path.insert(0, str(ALAT))
 import bedah_klip  # noqa: E402
+import lukis_vfx  # noqa: E402
+import pratinjau_vfx  # noqa: E402
+import racik_sfx  # noqa: E402
 import rakit_sfx  # noqa: E402
 
 
@@ -114,6 +121,150 @@ class Kilat(unittest.TestCase):
             t[i * 6 + 2:i * 6 + 4] = 0.9
         self.assertGreater(bedah_klip.kilatan(t, fps)[1], 3)
         self.assertEqual(bedah_klip.kilatan(np.full(60, 0.4), fps)[1], 0)
+
+
+def jalan(modul, *arg):
+    """(kode keluar, keluaran) dari main() sebuah alat, tanpa membuka proses baru."""
+    k = io.StringIO()
+    with contextlib.redirect_stdout(k), contextlib.redirect_stderr(k):
+        k.reconfigure = lambda **_: None
+        try:
+            kode = modul.main([str(x) for x in arg])
+        except SystemExit as e:
+            kode = e.code
+    return kode or 0, k.getvalue()
+
+
+def pendek(**ubah):
+    return {"kelas": "berat", "fps": 30, "durasi": 1.2, "ketukan": [
+        {"t": 0.0, "nama": "angkat", "jenis": "tenang", "kuat": 0.1},
+        {"t": 0.4, "nama": "lubang", "jenis": "hening", "sampai": 0.5, "kuat": 0},
+        {"t": 0.5, "nama": "kena", "jenis": "hantam", "rupa": "pukul", "kuat": 1.0},
+        {"t": 0.8, "nama": "serpih", "jenis": "akibat", "rupa": "serpih", "sampai": 1.1, "kuat": 0.3}], **ubah}
+
+
+class ContohDiKartu(unittest.TestCase):
+    """Tiap lembar ketukan di kartu dan skill harus bisa langsung dijalankan pembacanya."""
+
+    def test_semua_lembar_sah(self):
+        efek, n, bahan = ALAT.parents[1], 0, pratinjau_vfx.Bahan(7, 64)
+        for md in [*efek.glob("efek*/SKILL.md"), *efek.glob("efek/referensi/*.md")]:
+            for blok in re.findall(r"```json\n(.*?)```", md.read_text("utf-8"), re.S):
+                d = json.loads(re.sub(r"(?m)^> ?", "", blok))
+                if "ketukan" not in d:
+                    continue
+                n += 1
+                k, masalah = pratinjau_vfx.siapkan(d)
+                self.assertEqual(masalah, [], md)
+                for lapis in (x for b in k for x in b["lapisan"]):
+                    bahan(lapis["gambar"])  # ValueError kalau namanya tidak dikenal
+        self.assertGreaterEqual(n, 9)
+
+
+class Lukis(unittest.TestCase):
+    def test_lembar_16_gambar_dan_bisa_diulang(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            for f in ("a", "b"):
+                self.assertEqual(jalan(lukis_vfx, "tebasan,serpih", "--out", Path(t, f), "--sisi", 256)[0], 0)
+            g = np.asarray(Image.open(Path(t, "a/tebasan_badan.png")))
+            self.assertEqual(g.shape, (256, 256, 4))
+            petak = g[..., 3].reshape(4, 64, 4, 64).swapaxes(1, 2).reshape(16, 64, 64)
+            self.assertTrue(all(p[0].max() == p[-1].max() == p[:, 0].max() == p[:, -1].max() == 0 for p in petak))
+            self.assertGreaterEqual(sum(p.max() > 0 for p in petak), 12)
+            for f in ("tebasan_badan.png", "serpih.png"):
+                self.assertEqual(Path(t, "a", f).read_bytes(), Path(t, "b", f).read_bytes())
+
+    def test_tinta_aman_dan_berbeda(self):
+        gbr = [np.asarray(b, float) for b in lukis_vfx.tinta(320, 180, 8, 7, (0.4, 0.8, 1.0), (1.0, 0.35, 0.57), (0.6, 0.5), 0.0)]
+        gbr = [b / 255 if b.max() > 1.5 else b for b in gbr]
+        self.assertLessEqual(lukis_vfx.kilat_wcag(gbr, 30), 3)
+        self.assertTrue(all(np.abs(a - b).mean() > 0.03 for a, b in zip(gbr, gbr[1:])))
+
+    def test_kilat_dihitung(self):
+        h, p = np.zeros((9, 16, 3)), np.ones((9, 16, 3))
+        self.assertGreater(lukis_vfx.kilat_wcag([h, p] * 15, 30), 3)
+        self.assertTrue(lukis_vfx.merah_jenuh((1.0, 0.05, 0.05)))
+        self.assertFalse(lukis_vfx.merah_jenuh((1.0, 0.35, 0.57)))
+
+    def test_masukan_salah(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(jalan(lukis_vfx, "naga", "--out", t)[0], 2)
+
+
+class Pratinjau(unittest.TestCase):
+    def test_kolom_salah_ditolak(self):
+        for ubah in ({"kelas": "dewa"}, {"ketukan": [dict(b, rupa="naga") if b["jenis"] == "hantam" else b for b in pendek()["ketukan"]]},
+                     {"ketukan": [dict(b, tinta=2) if b["jenis"] == "hantam" else b for b in pendek()["ketukan"]]}):
+            with self.assertRaises(ValueError):
+                pratinjau_vfx.siapkan(pendek(**ubah))
+
+    def test_video_gelap_dulu_lalu_puncak(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = pendek()
+            d["ketukan"][2]["lapisan"] = [{"gambar": "serpih", "umur": 0.4, "jumlah": 5, "sebar": 0.4, "campur": "alfa"}]
+            Path(t, "k.json").write_text(json.dumps(d), "utf-8")
+            kode, teks = jalan(pratinjau_vfx, Path(t, "k.json"), "--out", Path(t, "o"), "--ukuran", "240x136")
+            self.assertEqual(kode, 0, teks)
+            self.assertTrue(list(Path(t, "o").glob("pratinjau.*")) and Path(t, "o/lembar.png").exists())
+            u = json.loads(Path(t, "o/ukuran.json").read_text("utf-8"))
+            self.assertLessEqual(u["kilat_per_detik"], 3)
+            self.assertLess(u["terang_lubang"], u["terang_sebelum_puncak"])
+
+    def test_tanpa_ffmpeg_jadi_gif(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(pratinjau_vfx.shutil, "which", return_value=None):
+            Path(t, "k.json").write_text(json.dumps(pendek()), "utf-8")
+            self.assertEqual(jalan(pratinjau_vfx, Path(t, "k.json"), "--out", Path(t, "o"), "--ukuran", "160x90")[0], 0)
+            self.assertTrue(Path(t, "o/pratinjau.gif").exists())
+
+    def test_gambar_tidak_ada(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = pendek()
+            d["ketukan"][2]["lapisan"] = [{"gambar": "tidak-ada.png"}]
+            Path(t, "k.json").write_text(json.dumps(d), "utf-8")
+            self.assertEqual(jalan(pratinjau_vfx, Path(t, "k.json"), "--out", Path(t, "o"), "--ukuran", "240x136")[0], 2)
+
+
+class Racik(unittest.TestCase):
+    def test_tepat_kosong_dan_bisa_diulang(self):
+        with tempfile.TemporaryDirectory() as t:
+            Path(t, "k.json").write_text(json.dumps(pendek()), "utf-8")
+            for f in ("a", "b"):
+                kode, teks = jalan(racik_sfx, Path(t, "k.json"), "--out", Path(t, f), "--unsur", "logam", "--ragam", 2)
+                self.assertEqual(kode, 0, teks)
+            self.assertEqual(Path(t, "a/campur.wav").read_bytes(), Path(t, "b/campur.wav").read_bytes())
+            r = json.loads(Path(t, "a/racik.json").read_text("utf-8"))
+            self.assertLessEqual(abs(r["ukuran"]["kena"][0]["selisih_ms"]), 20)
+            self.assertLessEqual(r["ukuran"]["lubang_db"], -12)
+            for s in r["satuan"]:
+                self.assertTrue(Path(t, "a/satuan", s["berkas"]).exists())
+                self.assertAlmostEqual(s["mulai_putar"] + s["titik_sinkron"], s["t"], places=3)
+            self.assertTrue(any(s["berkas"].endswith("_b.wav") for s in r["satuan"]))
+
+    def test_rekaman_jatuh_di_puncaknya(self):
+        with tempfile.TemporaryDirectory() as t:
+            x = np.zeros(24000)
+            x[9000:9200] = 0.9 * np.sin(np.arange(200) * 0.7)  # puncaknya 0,19 detik sesudah awal berkas
+            with wave.open(str(Path(t, "r.wav")), "wb") as w:
+                w.setparams((1, 2, 48000, 0, "NONE", ""))
+                w.writeframes((x * 32767).astype("<i2").tobytes())
+            d = pendek()
+            d["ketukan"][3]["bunyi"] = [{"berkas": "r.wav", "t": 0.1, "db": 12, "lapis": "nada"}]
+            hasil = {}
+            for f, isi in (("dengan", d), ("tanpa", pendek())):
+                Path(t, "k.json").write_text(json.dumps(isi), "utf-8")
+                self.assertEqual(jalan(racik_sfx, Path(t, "k.json"), "--out", Path(t, f), "--unsur", "api")[0], 0)
+                with wave.open(str(Path(t, f, "batang/nada.wav"))) as w:
+                    lebar, sr, kanal = w.getsampwidth(), w.getframerate(), w.getnchannels()
+                    b = np.frombuffer(w.readframes(w.getnframes()), np.uint8).reshape(-1, kanal, lebar)
+                hasil[f] = (b[:, 0, -2].astype(int) + 256 * b[:, 0, -1].astype(np.int8).astype(int)) / 32768
+            n = min(map(len, hasil.values()))
+            self.assertAlmostEqual(np.argmax(np.abs(hasil["dengan"][:n] - hasil["tanpa"][:n])) / sr, 0.9, delta=0.01)
+
+    def test_masukan_salah(self):
+        with tempfile.TemporaryDirectory() as t:
+            Path(t, "k.json").write_text(json.dumps(pendek()), "utf-8")
+            self.assertEqual(jalan(racik_sfx, Path(t, "k.json"), "--out", t, "--unsur", "api", "--nada", "H9 X1")[0], 2)
 
 
 if __name__ == "__main__":

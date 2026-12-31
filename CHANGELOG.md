@@ -1,5 +1,17 @@
 # Perubahan
 
+## 31 Desember 2026, efek sekelas gim besar
+
+- Tujuh skill efek baru, jadi 85 skill: `efek-ultimate`, `efek-skill`, `efek-kombo`, `efek-hantaman`, `efek-tinta`, `efek-tekstur`, dan `efek-sfx-jurus`. Hit, kombo, dan skill dikerjakan seteliti ultimate, dan rubriknya sekarang menilainya begitu.
+- Tiga alat baru. `lukis_vfx.py` melukis bahan efek (impact frame bergaya tinta, sabit, kilau, cincin, segel, retak, petir, asap dua nada, serpih, derau). `pratinjau_vfx.py` mengubah lembar ketukan jadi video dan lembar frame. `racik_sfx.py` meracik suara berlapis untuk delapan unsur, dengan motif nada, ragam, dan berkas satuan yang titik sinkronnya tercatat.
+- Tujuh kartu baru: `gaya-gim.md`, `ultimate.md`, `kena-dan-kombo.md`, `tinta.md`, `tekstur.md`, `unsur.md`, `sfx-jurus.md`. Angkanya dari 13 klip yang diukur per frame dan dari 39 repo yang dibaca.
+- Lembar ketukan punya kolom baru yang boleh kosong: `kelas`, `panggung`, `rupa`, `tinta`, `lapisan`, `bunyi`. Lembar lama tetap jalan.
+- Batas kilat dihitung menurut WCAG 2.3.1, termasuk peringatan untuk merah jenuh.
+- `efek-sinematik` sekarang khusus cutscene. Ultimate pindah ke `efek-ultimate`.
+- Gambar contoh di halaman plugin, seluruhnya keluaran alatnya sendiri.
+- `rakit_sfx.py` tidak lagi menolak hening yang persis 0,07 detik.
+- Beban diam tetap 1.310 token. Misi ultimate naik sekitar 4 persen karena kartunya lebih lengkap, misi lain tidak berubah.
+
 ## 31 Desember 2026, 66 skill satu pekerjaan
 
 - Dari 12 skill jadi 78. Keahlian yang dulu hanya ada di dalam tim sekarang bisa dipanggil sendiri: 15 untuk game, 5 efek, 11 desain, 7 musik, 5 komunitas, 10 riset, 5 ekonomi, 6 pasar, dan 2 belajar. Contohnya `studio-bos`, `efek-sinematik`, `desain-logo`, `musik-lirik`, `riset-sidang`, dan `ekonomi-kurs`.

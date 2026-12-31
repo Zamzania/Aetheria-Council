@@ -191,7 +191,7 @@ class Susunan(unittest.TestCase):
                 "path pengguna": r"C:\\Users\\(?!<)[\w.]+|/home/\w+/|/Users/\w+/",
                 "kunci": r"\b(?:sk-[\w-]{16,}|ghp_\w{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[\w-]{10,})"}
         for f in TEKS:
-            if f.suffix in (".png",) or f == Path(__file__).resolve():
+            if f.suffix in (".png", ".jpg") or f == Path(__file__).resolve():
                 continue
             for nama, p in pola.items():
                 self.assertNotRegex(f.read_text(encoding="utf-8"), p, f"{nama} di {f}")

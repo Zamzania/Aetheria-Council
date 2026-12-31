@@ -21,6 +21,10 @@ import numpy as np
 SR = 48_000
 JENIS = {"tenang", "pemicu", "detak", "naik", "hening", "hantam", "akibat", "sisa"}
 SAMPAI = {"naik", "hening", "akibat"}
+# dibaca pratinjau_vfx.py dan racik_sfx.py. Trek pandu cukup memakai jenisnya
+KELAS = ("ringan", "berat", "skill", "ultimate")
+RUPA = {"hantam": ("tebas", "tusuk", "pukul", "panah", "petir", "tanah", "tangkis"),
+        "pemicu": ("kilau", "dash", "tameng", "sembuh"), "akibat": ("kelopak", "bara", "serpih")}
 
 
 def _wajib_angka(b, kunci, i):
@@ -66,7 +70,7 @@ def periksa(data: dict) -> tuple[list[dict], list[str]]:
         lubang = [b for b in hasil if b["jenis"] == "hening" and abs(b["sampai"] - p) < 0.02]
         if not lubang:
             masalah.append("tidak ada 'hening' yang berakhir tepat di puncak")
-        elif not 0.07 <= lubang[0]["sampai"] - lubang[0]["t"] <= 0.7 + 1e-9:
+        elif not 0.07 - 1e-9 <= lubang[0]["sampai"] - lubang[0]["t"] <= 0.7 + 1e-9:
             masalah.append("'hening' sebelum puncak sebaiknya 0,07 sampai 0,7 detik")
     kilat = [b["t"] for b in hasil if b["kilat"]]
     for t in kilat:

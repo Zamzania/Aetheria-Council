@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Gerak
 
-Baca `{akar}/bersama/spesialis.md` dan `{akar}/skills/desain/referensi/gerak.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`. Untuk efek game pakai `efek-sinematik`, untuk bunyinya `efek-sfx`.
+Baca `{akar}/bersama/spesialis.md` dan `{akar}/skills/desain/referensi/gerak.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`. Untuk efek game pakai `efek-skill` atau `efek-ultimate`, untuk bunyinya `efek-sfx`.
 
 Gerak yang baik menjelaskan sesuatu: dari mana datangnya, apa yang berubah, mana yang penting. Gerak yang tidak menjelaskan apa pun dihapus.
 

@@ -1,21 +1,23 @@
 ---
 name: efek-sinematik
-description: "Merancang ultimate atau cutscene 3 sampai 12 detik: sebab, lembar ketukan, kamera, satu puncak, dan cara memulihkan dunia."
+description: "Merancang cutscene dan adegan besar 3 sampai 12 detik: sebab, lembar ketukan, kamera, satu puncak, dan cara memulihkan dunia."
 argument-hint: "[tokoh, senjata atau kekuatannya, dan mesinnya]"
 disable-model-invocation: true
 ---
 
-# Ultimate dan cutscene
+# Cutscene dan adegan besar
 
 Baca `{akar}/bersama/spesialis.md`, lalu `lembar-ketukan.md`, `bahasa-klip.md`, dan `vfx.md` di `{akar}/skills/efek/referensi/`, ditambah satu kartu mesin di folder yang sama (`target-roblox.md` atau `target-lain.md`). `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`. Kalau skill VFX mesinnya terpasang, misalnya `roblox-vfx-forge`, muat untuk cara membuatnya.
+
+Untuk ultimate dalam pertarungan, pakai `efek-ultimate`. Yang di sini adegan yang diceritakan: boss muncul, gerbang terbuka, tokoh pergi, langit berubah.
 
 Adegan besar bekerja karena dunia berubah, lalu berhenti, lalu satu hal terjadi. Jumlah partikel tidak pernah menggantikan itu.
 
 ## Yang perlu jelas dulu
 
 - Siapa tokohnya, terbuat dari apa kekuatannya, dan **kenapa sekarang**.
-- Dipakai kapan: sekali per pertarungan, atau tiap 40 detik. Yang sering dipakai harus di bawah 3 detik.
-- Daerah kena dan kerusakannya, kalau ini serangan.
+- Diputar kapan: sekali dalam cerita, tiap masuk arena, atau tiap boss kalah. Yang diputar berulang harus bisa dilewati.
+- Pemain memegang kendali atau tidak selama adegannya, dan apa yang boleh berubah di dunia sesudahnya.
 - Pemain lain ikut melihatnya atau tidak.
 
 ## Langkah
@@ -26,14 +28,14 @@ Adegan besar bekerja karena dunia berubah, lalu berhenti, lalu satu hal terjadi.
 4. **Yang diambil sebelum puncak**: suara, cahaya, atau gerak. Pilih dua.
 5. **Puncak** dirancang per frame untuk 8 frame pertama, menurut bagian 5 `vfx.md`.
 6. **Kamera.** Pelan hampir sepanjang waktu, mendekat sebelum puncak, melebar sesudahnya. Tiap potongan menjawab: apa yang baru diketahui penonton?
-7. **Balok polos.** Jalankan ketukannya dengan kotak dan trek pandu dari `rakit_sfx.py`. Kalau waktunya sudah terasa di sini, sisanya tinggal dipercantik.
+7. **Balok polos.** Jalankan ketukannya dengan kotak dan trek pandu dari `rakit_sfx.py`. Kalau waktunya sudah terasa di sini, sisanya tinggal dipercantik. `pratinjau_vfx.py` membuatkan video kasarnya dari lembar yang sama.
 8. **Lapisan satu per satu**: bentuk utama, cahaya, permukaan, serpihan, udara, sisa.
 9. **Pulihkan semuanya.** Cahaya, kamera, volume, langit, dan objek, di setiap jalan keluar: selesai, dilewati, mati, dan pindah tempat.
 10. **Versi ringan** untuk HP dan versi "kurangi gerak". Tulis ketukan mana yang tetap ada.
 
 ## Contoh jadi
 
-Tokoh: penenun. Kekuatannya benang. Ultimate 6 detik, dipakai sekali per pertarungan.
+Tokoh: penenun. Kekuatannya benang. Adegan pembuka babak terakhir, 6 detik, sekali dalam cerita.
 
 > **Sebab:** ia menarik satu benang dari udara, dan langit ternyata kain yang ikut tertarik.
 > **Bentuk khas:** satu garis lurus sangat tipis dari jarinya ke langit. Kerutannya menyebar dari garis itu.
@@ -46,7 +48,7 @@ Tokoh: penenun. Kekuatannya benang. Ultimate 6 detik, dipakai sekali per pertaru
 >   {"t": 1.1,  "nama": "ditarik",       "jenis": "naik", "sampai": 3.2, "kuat": 0.55, "gambar": "langit berkerut menuju garis, bayangan awan miring"},
 >   {"t": 3.2,  "nama": "tegang",        "jenis": "hening", "sampai": 3.62, "kuat": 0, "gambar": "semua diam, benang bergetar satu piksel"},
 >   {"t": 3.62, "nama": "putus",         "jenis": "hantam", "kuat": 1.0, "kilat": true, "kamera": "melebar 2 frame kemudian"},
->   {"t": 3.75, "nama": "kain jatuh",    "jenis": "akibat", "sampai": 5.1, "kuat": 0.45, "gambar": "langit turun sebagai lipatan, menekan daerah kena"},
+>   {"t": 3.75, "nama": "kain jatuh",    "jenis": "akibat", "sampai": 5.1, "kuat": 0.45, "gambar": "langit turun sebagai lipatan, menutup menara di kejauhan"},
 >   {"t": 5.5,  "nama": "sehelai",       "jenis": "sisa", "kuat": 0.15, "gambar": "satu benang turun ke telapak tangannya"}]}
 > ```
 >

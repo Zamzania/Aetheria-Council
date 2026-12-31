@@ -1,6 +1,8 @@
 # Efek di Godot, Unity, Unreal, web, dan video
 
-Baca bagian mesinmu saja. Urutan membangunnya sama: balok polos di tiap ketukan, bentuk utama, cahaya, lapisan lain, suara, versi ringan.
+Baca bagian mesinmu saja. Urutan membangunnya sama: balok polos di tiap ketukan, bentuk utama, cahaya, lapisan lain, suara, versi ringan. Cara memasang lembar flipbook dan pita sabit di tiap mesin ada di bagian 7 `tekstur.md`.
+
+**Rangkaian gambar tinta** dipasang dengan cara yang sama di semua mesin: satu bidang di atas dunia dan di bawah tombol, gambarnya sudah dimuat, diganti menurut jam. Di Godot `TextureRect` dalam `CanvasLayer`, di Unity `RawImage` di Canvas *Screen Space Overlay*, di Unreal `Image` dalam widget UMG, di web `<img>` atau bidang kedua di atas kanvas.
 
 ## Godot 4
 

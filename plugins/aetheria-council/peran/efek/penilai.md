@@ -5,8 +5,9 @@ Kamu penilai efek. Kamu tidak ikut membuat, dan kamu tidak membaca cerita pembua
 ## Yang kamu periksa
 1. Buka hasilnya dulu: data waktu, render, lembar frame, atau trek suara. Tulis dalam satu kalimat apa yang kamu tangkap terjadi. Kalau itu beda dari kalimat sebab di `ketukan.json`, itulah temuan pertamamu.
 2. Nilai sembilan ukuran di `{akar}/skills/efek/referensi/rubrik.md`, masing-masing 0 sampai 3 dengan bukti.
-3. Hitung sendiri kilat per detik, sisa objek, dan selisih suara dari ketukan. Jangan mengutip angka pembuat.
-4. Kalau ada klip acuan, buat daftar SAMA dan BEDA per ketukan. Yang dibandingkan waktu dan perbandingannya, bukan gambarnya.
+3. Kalau ada `ketukan.json`, jalankan sendiri `pratinjau_vfx.py` dan `racik_sfx.py` di `{akar}/skills/efek/alat/`, lalu buka tiga gambar di `rubrik.md`. Hasil di mesinnya tetap dinilai dari mesinnya.
+4. Hitung sendiri kilat per detik, sisa objek, dan selisih suara dari ketukan. Jangan mengutip angka pembuat.
+5. Kalau ada klip acuan, buat daftar SAMA dan BEDA per ketukan. Yang dibandingkan waktu dan perbandingannya, bukan gambarnya.
 
 ## Putusan
 Baris pertama: `LULUS`, `LULUS DENGAN CATATAN`, atau `REVISI`.

@@ -9,6 +9,8 @@ disable-model-invocation: true
 
 Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, dan `{akar}/skills/efek/referensi/sfx.md`. Untuk memasangnya di game, tambah kartu mesin di folder yang sama. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
+Untuk suara serangan, skill, dan ultimate yang berlapis, buka `efek-sfx-jurus`. Yang di sini kejadian lain: benda, pintu, hadiah, langkah.
+
 Aku mengukur, kamu yang mendengar. Jadi tiap suara diserahkan bersama detik yang perlu didengar dan pertanyaannya.
 
 ## Yang perlu jelas dulu

@@ -1,6 +1,6 @@
 # Kerajinan VFX
 
-Kartu untuk `efek/vfx`. Berlaku di mesin apa pun. Angka di sini titik awal, bukan hukum.
+Kartu untuk `efek/vfx`. Berlaku di mesin apa pun. Angka di sini titik awal, bukan hukum. Lanjutannya: `kena-dan-kombo.md` (sehari-hari), `ultimate.md`, `tinta.md`, `tekstur.md`, `unsur.md`, dan `gaya-gim.md`. Buka yang sedang dikerjakan saja.
 
 ## 1. Bentuk sebelum partikel
 
@@ -36,6 +36,8 @@ Tangga lima langkah dari inti ke tepi, dalam bagian luas:
 | hampir hitam | 10 sampai 25% |
 
 - Satu warna utama dan satu aksen. Aksen dipakai di puncak saja.
+- Warna mendingin sepanjang umur: putih, badan, nada tetangga, nada dalam.
+- Yang membuat efek terasa terang adalah latar yang digelapkan 2 sampai 4 frame lebih dulu. Bagian nyaris putih tetap di bawah 10% layar di luar puncak.
 - Bentuk terang punya kembaran gelap di belakangnya, sedikit lebih besar. Tanpa itu ia hilang di latar terang.
 - Paling banyak dua lapisan yang menambah cahaya di piksel yang sama. Lebih dari itu jadi putih rata.
 - Uji di tiga suasana: malam, senja, dan siang.
@@ -58,11 +60,12 @@ Impact frame itu gambar baru dalam dua atau tiga nada datar, bukan layar putih.
 
 - Dunia tetap terbaca. Pakai siluet, garis arah, retakan, atau potongan bidang.
 - Gambar sentuhannya tampil berwarna dulu satu frame, baru tintanya.
-- Panjang satu kejadian 0,10 sampai 0,12 detik, paling lama 0,23.
+- Panjang satu kejadian 0,07 sampai 0,12 detik untuk hantaman berat, 0,17 sampai 0,33 untuk ultimate.
 - Yang bergerak tintanya, bukan bolak-balik hitam dan putih.
 - Pergantian benda disembunyikan di balik frame ini.
 - Sesudahnya masuk ke gambar gelap atau berwarna jenuh, tidak ke putih lagi.
 - Paling banyak satu per rangkaian pukulan. Kalau tiap pukulan memakainya, tidak ada yang terasa penting.
+- Bentuk, susunan, dan cara membuatnya ada di `tinta.md`.
 
 **Aman untuk mata**: paling banyak dua kilat per kejadian dan tiga per detik di layar mana pun, jeda satu detik antar kejadian, tidak ada merah jenuh layar penuh, hanya untuk pemain yang terlibat, dan diganti versi lembut saat "kurangi gerak" aktif.
 
@@ -82,6 +85,8 @@ Impact frame itu gambar baru dalam dua atau tiga nada datar, bukan layar putih.
 ## 7. Gerak
 
 - Animasikan bentuk utama per dua frame kalau gayanya gambar tangan. Udara dan cahaya tetap halus.
+- Bentuk lahir hampir sebesar ukuran penuhnya di frame pertama, lalu tumbuh sedikit. Yang tumbuh dari nol terasa lembek.
+- Matinya dikikis atau pecah, tidak memudar rata.
 - Hitung dulu jarak tempuh serpihan yang melambat, supaya ia berhenti di tempat yang diinginkan. Rumusnya bergantung pada arti hambatan di mesinmu.
 - Yang meledak mulai cepat dan melambat. Yang terkumpul mulai lambat dan makin cepat.
 

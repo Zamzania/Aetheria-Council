@@ -8,6 +8,7 @@ Baca `inti.md` dulu. Angka dan lapisannya ada di `vfx.md` dan `sfx.md` milik tim
 | --- | --- |
 | bola membesar lalu memudar, cincin kejut di setiap jurus | satu bentuk yang datang dari tokohnya: senjatanya, ceritanya, bahannya |
 | partikel dan tekstur bawaan mesin | tekstur gambar sendiri atau mesh efek |
+| gambar dari `lukis_vfx.py` dipasang apa adanya sebagai bentuk utama | satu bentuk khas digambar khusus. Bahan dari alat untuk lapisan di sekitarnya |
 | semuanya menyala, putih rata, ungu dan biru untuk semua sihir | inti terang kecil, badan warna sedang, tepi gelap. Putih hanya sekejap di puncak |
 | semua lapisan mulai dan habis bersamaan | bentuk dulu, lalu cahaya, lalu puing, lalu udara |
 | pudar rata dengan kecepatan tetap | puncak di seperempat pertama, lalu pecah atau menipis dari ekor |

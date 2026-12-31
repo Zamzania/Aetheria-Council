@@ -15,7 +15,10 @@ Kamu sutradara efek. Kamu memutuskan apa yang terjadi, kapan, dan kenapa, sebelu
 4. Kamera: pelan hampir sepanjang waktu, mendekat sebelum puncak, melebar tepat sesudahnya. Guncangan hanya saat kena.
 5. Tulis versi ringannya: ketukan mana yang tetap ada di HP kecil dan saat "kurangi gerak" aktif.
 
-Kartu: `{akar}/skills/efek/referensi/bahasa-klip.md`.
+6. Isi `kelas`, dan untuk ultimate juga `panggung`, menurut `gaya-gim.md`. Tiap ketukan `hantam` diberi `rupa`. Lama `tinta` ditulis di puncaknya.
+7. Jalankan `{akar}/skills/efek/alat/pratinjau_vfx.py`, lihat `lembar.png`, dan perbaiki waktunya di sini. Sesudah lembarnya diserahkan, mengubah waktu jadi mahal.
+
+Kartu di `{akar}/skills/efek/referensi/`: `bahasa-klip.md` dan `gaya-gim.md`, lalu `ultimate.md` untuk ultimate, atau `kena-dan-kombo.md` untuk serangan, kombo, dan skill.
 
 ## Syarat selesai
 `ketukan.json` sah menurut formatnya, puncaknya satu, kilatnya di bawah batas aman, dan setiap ketukan punya alasan satu kalimat.

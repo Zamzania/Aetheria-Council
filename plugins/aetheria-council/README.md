@@ -2,14 +2,14 @@
 
 ![Peta delapan tim mengelilingi satu meja: studio game, efek, desain, musik, pasar, komunitas, riset, dan ekonomi](assets/peta.png)
 
-78 skill untuk game, VFX dan SFX, desain, musik, acara, riset, ekonomi, dan pasar, ditambah mode belajar. Bahasanya Indonesia, dan jawabannya mengikuti bahasa yang kamu pakai.
+85 skill untuk game, VFX dan SFX, desain, musik, acara, riset, ekonomi, dan pasar, ditambah mode belajar. Bahasanya Indonesia, dan jawabannya mengikuti bahasa yang kamu pakai.
 
 Ada dua cara memakainya:
 
-- **Satu pekerjaan, satu skill.** 66 skill seperti `studio-bos` atau `riset-sidang` mengerjakan satu hal sampai selesai. Tiap skill berisi yang harus jelas dulu, langkah, contoh jadi dengan angka yang dihitung, kesalahan yang sering, dan ukuran kapan hasilnya boleh diserahkan.
+- **Satu pekerjaan, satu skill.** 73 skill seperti `studio-bos` atau `riset-sidang` mengerjakan satu hal sampai selesai. Tiap skill berisi yang harus jelas dulu, langkah, contoh jadi dengan angka yang dihitung, kesalahan yang sering, dan ukuran kapan hasilnya boleh diserahkan.
 - **Pekerjaan besar, satu tim.** Delapan tim dengan 49 peran. Ada yang membuat, dan ada penilai yang tidak ikut membuat dan boleh mengembalikan hasilnya.
 
-*A council of 78 skills and eight agent teams for Claude: game design and code, cinematic VFX and SFX, design and 3D, music, events, academic research, economics, markets, and tutoring. Written in Indonesian. It answers in whatever language you use.*
+*A council of 85 skills and eight agent teams for Claude: game design and code, cinematic VFX and SFX, design and 3D, music, events, academic research, economics, markets, and tutoring. Written in Indonesian. It answers in whatever language you use.*
 
 ## Memasang
 
@@ -63,14 +63,25 @@ Tulis `/aetheria-council:` di depan nama skillnya.
 
 ### Efek VFX dan SFX
 
+![Dua belas frame dari alat pratinjau: kombo dayung, dash, tangkisan, proyektil, semburan lantai, dan ultimate peniup kaca](assets/contoh-efek.jpg)
+
+Semua frame di atas keluar dari alat di plugin ini, dari lembar ketukan yang ada di skillnya. Itu pratinjau untuk mencoba waktu, bentuk, dan suara, sebelum efeknya dibangun di mesin game.
+
 | Skill | Yang kamu dapat | Contoh permintaan |
 | --- | --- | --- |
 | `efek` | tim lengkap untuk satu efek besar | ultimate pedang bulan, contohnya klip.mp4 |
+| `efek-ultimate` | puncak per frame, video pratinjau, dan suaranya | ultimate peniup kaca, 6 detik, untuk gim aksi |
+| `efek-skill` | satu paket kemampuan yang bentuknya tidak kembar | penjaga lentera: proyektil, api lantai, tameng, sembuh |
+| `efek-kombo` | peta lintasan, irama kena, sambungan, dan penutup | kombo empat serangan dayung, biar mulus |
+| `efek-hantaman` | enam bagian rasa kena untuk tiap kelas hit | tongkatku kena batu, tangkisannya kurang terasa |
+| `efek-tinta` | rangkaian impact frame yang digambar dan aman | palu kena lonceng, tenaganya dari kiri |
+| `efek-tekstur` | tekstur, flipbook, dan materialnya di mesinmu | bahan efek kipas kertas, gaya datar |
+| `efek-sfx-jurus` | suara berlapis tepat di frame-nya, siap pasang | ultimate gong, unsurnya logam |
 | `efek-bedah-klip` | ukuran waktu per frame, gambar dan suara | klip.mp4, aku suka jedanya |
-| `efek-sinematik` | lembar ketukan, kamera, puncak, dan cara memulihkan dunia | naga keluar dari sumur, 7 detik |
+| `efek-sinematik` | cutscene: ketukan, kamera, puncak, dan pulihnya | naga keluar dari sumur, 7 detik |
 | `efek-serangan` | lapisan, waktu, dan jumlah benda yang aman untuk HP | tebasan air garam, serangan ringan dan berat |
 | `efek-suasana` | cuaca, cahaya, dan suara tempat, dengan jatahnya | hutan bakau waktu subuh |
-| `efek-sfx` | lapisan suara, titik sinkron, tingkat keras, dan lisensi | paket suara palu: ayun, kena, kritis |
+| `efek-sfx` | suara benda dan kejadian, titik sinkron, dan lisensi | peti harta dibuka, langkah di papan kayu |
 
 ### Desain grafis, layar, gerak, dan 3D
 
@@ -164,18 +175,18 @@ Tulis `/aetheria-council:` di depan nama skillnya.
 
 | Bagian | Isi |
 | --- | --- |
-| 78 skill | 66 untuk satu pekerjaan, 9 pintu tim dan belajar, 3 pembantu |
+| 85 skill | 73 untuk satu pekerjaan, 9 pintu tim dan belajar, 3 pembantu |
 | 49 peran, 7 kelas agent | dipakai tim, dengan alat yang dibatasi menurut tugasnya. Yang menilai tidak bisa menyunting |
-| 76 kartu pengetahuan | ukuran, rumus, batas mesin, dan jebakan, dibuka hanya waktu dipakai |
-| 17 alat Python | mengukur klip dan audio, memeriksa GLB dan kontras, mencocokkan sitasi, menghitung valuasi, menguji strategi |
+| 83 kartu pengetahuan | ukuran, rumus, batas mesin, dan jebakan, dibuka hanya waktu dipakai |
+| 20 alat Python | melukis bahan efek, membuat video pratinjau, meracik suara jurus, mengukur klip dan audio, memeriksa GLB dan kontras, mencocokkan sitasi, menghitung valuasi, menguji strategi |
 | aturan anti kesan AI | hasil yang bisa dibuat untuk siapa saja dikembalikan |
 
 Tidak ada hook, server MCP, atau program latar. Hanya dua alat sitasi yang memakai internet, ke Crossref dan OpenAlex.
 
 ## Kenapa tidak boros
 
-- Deskripsi 77 dari 78 skill baru dibaca waktu kamu memanggilnya. Sesi yang tidak memakai plugin ini hanya menanggung sekitar 1.300 token.
-- `claude plugin details aetheria-council` menulis sekitar 3.100 token, karena ia menjumlah semua deskripsi. Yang benar-benar masuk sesi kelihatan lewat `/context`: hanya `council` dan tujuh agent.
+- Deskripsi 84 dari 85 skill baru dibaca waktu kamu memanggilnya. Sesi yang tidak memakai plugin ini hanya menanggung sekitar 1.300 token.
+- `claude plugin details aetheria-council` menulis sekitar 3.350 token, karena ia menjumlah semua deskripsi. Yang benar-benar masuk sesi kelihatan lewat `/context`: hanya `council` dan tujuh agent.
 - Skill satu pekerjaan berjalan tanpa agent, karena agent baru selalu mulai dari sekitar 10 ribu token.
 - Tim bawaannya mode hemat: satu pembuat dan satu penilai. Tambah `langsung`, `biasa`, atau `lengkap` sesudah nama tim untuk menggantinya.
 - Yang diirit kerja di belakang layar. Jawaban untukmu tetap kalimat utuh.
@@ -191,7 +202,7 @@ claude plugin marketplace update aetheria
 claude plugin update aetheria-council@aetheria
 ```
 
-Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:studio` dan ada `studio-bos` sampai `studio-ui` di daftarnya. Halaman pluginnya memuat 78 skill, dan daftar perubahannya ada di [CHANGELOG](https://github.com/Zamzania/Aetheria-Council/blob/main/CHANGELOG.md).
+Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:efek` dan ada `efek-ultimate`, `efek-kombo`, dan `efek-hantaman` di daftarnya. Halaman pluginnya memuat 85 skill, dan daftar perubahannya ada di [CHANGELOG](https://github.com/Zamzania/Aetheria-Council/blob/main/CHANGELOG.md).
 
 ## Batasnya
 
@@ -200,6 +211,7 @@ Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:studi
 - Alat Python diuji di Linux, belum di Windows.
 - Kartu mesin game ditulis dari dokumentasi dan bacaan, belum dari proyek yang dirilis.
 - Tidak bisa mendengar. Untuk musik dan suara, kamu yang memutuskan dengan telinga.
+- Alat pratinjau efek menggambar arena polos dengan dua siluet. Efek yang sudah dipasang di Roblox, Godot, Unity, atau Unreal belum dibandingkan dengan pratinjaunya.
 - Ekonomi dan pasar di sini untuk memahami, bukan nasihat keuangan. Untuk skripsi, aturan kampusmu soal bantuan AI yang berlaku.
 
 Daftar lengkap yang belum diuji, sumber ilmunya, dan cara mengubahnya ada di [halaman GitHub](https://github.com/Zamzania/Aetheria-Council). Ketemu yang salah? Buka [issue](https://github.com/Zamzania/Aetheria-Council/issues).
