@@ -44,6 +44,14 @@ Naskah yang akan diserahkan ke dosen, sidang, atau jurnal memakai mode biasa, ke
 - Naskah panjang dikerjakan per bab. `prepare_audit.py` dan `catatan_kaki.py` boleh dijalankan `pembaca`, tapi putusannya tidak.
 - Lebih dari sekitar 40 catatan kaki dibagi ke dua verifikator dengan nomor yang tidak tumpang tindih.
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `riset-topik`, `riset-pustaka`, `riset-metode`, `riset-bab`: dari pertanyaan sampai naskah.
+- `riset-revisi` catatan dosen. `riset-audit` naskah utuh. `riset-kutipan` sitasi satu per satu. `riset-sidang` latihan jawab.
+- `riset-jurnal` skripsi jadi artikel. `riset-laporan` kegiatan lapangan jadi tulisan.
+
 ## Kartu di `{akar}/skills/riset/referensi/`
 
 `integritas.md` larangan dan pernyataan penggunaan AI. `pustaka.md` mencari dan menemukan celah. `bab.md` rantai rumusan sampai simpulan. `audit.md` empat belas modul pemeriksaan. `bahasa.md` EYD dan ciri tulisan mesin. `sidang.md` latihan jawab. `jurnal.md` memilih jurnal dan cek status. `laporan-kegiatan.md` dari rekaman dan catatan lapangan ke laporan, berita, atau artikel. Untuk modul atau dokumen berseri, `{akar}/skills/desain/referensi/dokumen-berseri.md`.

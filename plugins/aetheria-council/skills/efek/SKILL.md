@@ -31,6 +31,13 @@ Pinjaman: `studio/engineer` (hit dan jaringan), `desain/3d` (mesh efek), `musik/
 | suara saja | sfx, penilai | sama |
 | pukulan ringan | vfx saja, kamu yang menilai | vfx, penilai |
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `efek-bedah-klip` klip contoh jadi aturan waktu. `efek-sinematik` ultimate dan cutscene. `efek-serangan` efek sehari-hari.
+- `efek-suasana` cuaca dan tempat. `efek-sfx` suara satu kejadian atau satu paket.
+
 ## Kartu di `{akar}/skills/efek/referensi/`
 
 - `bahasa-klip.md` pola waktu dari klip sinematik yang diukur. `lembar-ketukan.md` format `ketukan.json`.

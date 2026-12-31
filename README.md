@@ -1,8 +1,13 @@
 # Aetheria Council
 
-Delapan tim ahli untuk [Claude Code](https://claude.com/claude-code), 49 peran, dibuat supaya irit limit, ditambah mode belajar. Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
+![Peta delapan tim mengelilingi satu meja: studio game, efek, desain, musik, pasar, komunitas, riset, dan ekonomi](plugins/aetheria-council/assets/peta.png)
 
-*Eight agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, UI, motion, engine-neutral 3D for games), music, events and community, academic research, economics, and market analysis, plus a tutor mode for all of them. Everything is written in Indonesian. The teams answer in whatever language you use.*
+78 skill dan delapan tim ahli untuk [Claude Code](https://claude.com/claude-code), dibuat supaya irit limit, ditambah mode belajar.
+
+- **Satu pekerjaan, satu skill.** 66 skill seperti `studio-bos`, `desain-poster`, atau `riset-sidang` mengerjakan satu hal sampai selesai, dengan langkah, contoh jadi yang angkanya dihitung, kesalahan yang sering, dan ukuran lulusnya. [Lihat semua skill](plugins/aetheria-council/README.md#semua-skill).
+- **Pekerjaan besar, satu tim.** 49 peran di delapan tim. Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
+
+*78 skills and eight agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, web, motion, engine-neutral 3D for games), music, events and community, academic research, economics, and market analysis, plus a tutor mode for all of them. Everything is written in Indonesian. The answers come in whatever language you use.*
 
 | Tim | Perintah | Untuk apa | Peran |
 | --- | --- | --- | --- |
@@ -33,7 +38,9 @@ Atau di dalam Claude Code:
 /plugin install aetheria-council@aetheria
 ```
 
-Buka sesi baru, ketik `/aetheria`. Dua belas perintah akan muncul.
+Di Claude Code 2.1.275 ke atas, satu baris juga cukup: `/plugin install aetheria-council --marketplace Zamzania/Aetheria-Council`.
+
+Buka sesi baru, ketik `/aetheria`. Semua skillnya muncul di daftar, dan mengetik `/aetheria-council:riset` menyaringnya ke satu tim.
 
 ### Kalau dulu memasang versi zip
 
@@ -56,6 +63,20 @@ Lalu buka sesi baru.
 
 ## Pakai
 
+Satu pekerjaan:
+
+```text
+/aetheria-council:studio-bos boss kapal hantu untuk 4 pemain
+/aetheria-council:efek-serangan tebasan air garam, serangan ringan dan berat
+/aetheria-council:desain-logo bengkel sepeda di kolong jembatan
+/aetheria-council:musik-lirik bait dua-ku cuma mengulang bait satu
+/aetheria-council:riset-sidang sidang Kamis, aku takut soal metode
+/aetheria-council:ekonomi-kurs kenapa rupiah melemah enam bulan ini?
+/aetheria-council:analisis-valuasi jaringan klinik ini, harga 28 ribu
+```
+
+Satu tim, atau biar dipilihkan:
+
 ```text
 /aetheria-council:council buatkan boss kedua untuk game-ku
 /aetheria-council:efek ultimate pedang bulan, contohnya klip.mp4
@@ -71,7 +92,7 @@ Lalu buka sesi baru.
 /aetheria-council:belajar ajarin aku ekonomi mikro dari nol
 ```
 
-Perintah `council` memilih timnya sendiri. Tidak harus pakai perintah: "pakai tim musik buat perbaiki lirik ini" juga jalan. Kalau berhenti di tengah, buka sesi baru dan tulis "lanjut council".
+Perintah `council` memilih tim atau skillnya sendiri. Tidak harus pakai perintah: "pakai tim musik buat perbaiki lirik ini" juga jalan. Kalau berhenti di tengah, buka sesi baru dan tulis "lanjut council".
 
 ### Mode
 
@@ -131,16 +152,19 @@ Yang diirit kerja di belakang layar. Jawaban untukmu tetap kalimat utuh.
 | | Versi pertama | Sekarang |
 | --- | --- | --- |
 | Beban di sesi yang tidak memakainya | 12.200 token | 1.300 token |
-| Sistem baru di game | 1.171 | 611 (turun 48%) |
-| Skill ultimate, gambar dan suara | 968 | 601 (turun 38%) |
-| Revisi bab skripsi | 1.083 | 706 (turun 35%) |
-| Laporan pasar lengkap | 731 | 508 (turun 31%) |
-| Poster | 487 | 480 (turun 1%) |
+| Sistem baru di game | 1.171 | 614 (turun 48%) |
+| Skill ultimate, gambar dan suara | 968 | 603 (turun 38%) |
+| Revisi bab skripsi | 1.083 | 708 (turun 35%) |
+| Laporan pasar lengkap | 731 | 510 (turun 30%) |
+| Poster | 487 | 482 (turun 1%) |
 
 Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masing-masing versi, dan bukan hasil menjalankannya. Sebagian besar turunnya datang dari tim yang lebih kecil. Dengan mode yang sama persis, turunnya 0% sampai 27%. Naskah yang akan diserahkan memakai mode `biasa`, jadi turunnya hanya sekitar 6%, karena di sana mutu yang diutamakan. Cara hitungnya ada di [asal-usul/hemat.md](plugins/aetheria-council/asal-usul/hemat.md).
 
 Yang membuatnya irit:
 
+- Dari 78 skill, hanya satu yang deskripsinya terbaca di setiap sesi. Sisanya dibaca waktu dipanggil, sekitar 1.300 sampai 2.200 token per skill.
+- `claude plugin details aetheria-council` menulis sekitar 3.100 token, karena ia menjumlah semua deskripsi, termasuk yang tidak dimuat. Yang benar-benar masuk sesi kelihatan lewat `/context`.
+- Skill satu pekerjaan berjalan tanpa agent sama sekali.
 - Agent dipakai hanya kalau perlu mata kedua atau kerjanya panjang. Agent baru selalu mulai dari sekitar 10 ribu token.
 - Berkas panjang dibaca model kecil, dan aturan pentingnya dikutip persis.
 - Aturan proyekmu diringkas sekali, lalu dipakai lagi di misi berikutnya.
@@ -205,9 +229,10 @@ Tidak disertakan dan belum dicoba di sini: [rtk](https://github.com/rtk-ai/rtk) 
 Ditulis jujur supaya kamu tahu bagian mana yang masih perlu mata dan telinga:
 
 - Skripnya diuji di Linux, belum di Windows.
-- Belum ada tim yang dijalankan sampai selesai di Claude Code. Yang sudah dicek: plugin terpasang, semua agent dan skill terbaca, dan semua rujukan berkas ada. Karena itu angka hemat per misi di atas masih taksiran.
+- Belum ada tim atau skill satu pekerjaan yang dijalankan sampai selesai di Claude Code. Yang sudah dicek: plugin terpasang, semua agent dan skill terbaca, dan semua rujukan berkas ada. Karena itu angka hemat per misi di atas masih taksiran.
 - Di mode hemat, sebagian peran dirangkap sesi utama. Mutunya terhadap tim besar belum dibandingkan. Kalau hasilnya kurang, minta mode `biasa`.
-- Kartu Roblox, Godot, Unity, dan Unreal ditulis dari bacaan. `cek_glb.py` diuji dengan ekspor Blender 5.3 dan berkas rusak buatan sendiri, belum dengan impor di mesin game.
+- Contoh jadi di 66 skill satu pekerjaan memakai cerita dan data karangan, kecuali disebut sumbernya. Angkanya dihitung ulang, tetapi belum dibandingkan dengan hasil proyek sungguhan.
+- Kartu Roblox, Godot, Unity, dan Unreal ditulis dari bacaan, dan tiga yang terakhir dicocokkan dengan dokumentasi resminya. `cek_glb.py` diuji dengan ekspor Blender 5.3 dan berkas rusak buatan sendiri, belum dengan impor di mesin game.
 - Kartu suara dan `ukur_audio.py` bersandar pada pengukuran. Tidak ada yang mendengar hasilnya.
 - Audit naskah diuji dengan berkas Word dari Pandoc dan LibreOffice, belum dengan skripsi sungguhan dari Microsoft Word.
 - Pencarian ke Crossref dan OpenAlex diuji dengan jawaban tiruan.
@@ -220,14 +245,14 @@ Ketemu yang salah? Buka [issue](https://github.com/Zamzania/Aetheria-Council/iss
 
 ## Mengubah dan menguji
 
-Tiap peran satu berkas teks di `plugins/aetheria-council/peran/`, dan kelas agentnya di `agents/`. Sesudah mengubah:
+Tiap skill satu berkas `SKILL.md` di `plugins/aetheria-council/skills/`, tiap peran satu berkas teks di `peran/`, dan kelas agentnya di `agents/`. Skill baru untuk satu pekerjaan diberi nama `<tim>-<nama>`, memuat lima bagian yang sama, lalu didaftarkan di skill timnya, di `council`, dan di README plugin. Sesudah mengubah:
 
 ```text
 uv run --no-project --with numpy --with pillow python -m unittest discover tests
 claude plugin validate plugins/aetheria-council
 ```
 
-`tests/test_susunan.py` menjaga aturan bersama, kunci alat, dan rujukan berkas, dan menolak perubahan yang membuat beban diamnya lewat 1.500 token. `tests/ukur_token.py` membandingkan pemakaian dengan versi lain.
+`tests/test_susunan.py` menjaga aturan bersama, kunci alat, isi tiap skill, daftar skill di semua tempat, dan rujukan berkas, dan menolak perubahan yang membuat beban diamnya lewat 1.500 token. `tests/ukur_token.py` membandingkan pemakaian dengan versi lain.
 
 ## Lisensi
 

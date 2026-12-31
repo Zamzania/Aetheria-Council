@@ -1,9 +1,13 @@
 {
   "name": "aetheria-council",
-  "description": "Delapan tim agent untuk Claude Code yang irit limit: studio game, efek VFX dan SFX, desain (grafis, UI, gerak, 3D game), musik, acara dan komunitas, lab riset, ekonomi, dan meja analisis pasar. Ada mode belajar untuk semua topiknya. Hasil yang terasa buatan AI ditolak di semua tim.",
+  "displayName": "Aetheria Council",
+  "description": "78 skill dan delapan tim agent yang irit limit: studio game, efek VFX dan SFX, desain (grafis, web, gerak, 3D game), musik, acara dan komunitas, riset dan skripsi, ekonomi, dan analisis pasar. 66 skill mengerjakan satu hal sampai selesai, seperti satu boss, satu poster, atau latihan sidang. Ada mode belajar untuk semua topiknya, dan hasil yang terasa buatan AI ditolak.",
   "author": { "name": "Zamzania", "url": "https://github.com/Zamzania" },
   "homepage": "https://github.com/Zamzania/Aetheria-Council",
   "repository": "https://github.com/Zamzania/Aetheria-Council",
+  "documentationUrl": "https://github.com/Zamzania/Aetheria-Council#readme",
+  "supportUrl": "https://github.com/Zamzania/Aetheria-Council/issues",
+  "icon": "./assets/icon.png",
   "license": "MIT",
   "keywords": ["agents", "game", "roblox", "vfx", "sfx", "design", "blender", "music", "research", "skripsi", "economics", "investing", "crypto", "tutor", "indonesia"],
   "network": { "hosts": ["api.crossref.org", "api.openalex.org"] }

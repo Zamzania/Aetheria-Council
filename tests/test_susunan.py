@@ -14,7 +14,8 @@ AGEN = {f.stem: f.read_text(encoding="utf-8") for f in sorted((P / "agents").glo
 PERAN = {"/".join(f.relative_to(P / "peran").with_suffix("").parts): f.read_text(encoding="utf-8") for f in sorted((P / "peran").glob("*/*.md"))}
 SKILL = {f.parent.name: f.read_text(encoding="utf-8") for f in sorted((P / "skills").glob("*/SKILL.md"))}
 MD = {f: f.read_text(encoding="utf-8") for f in sorted(P.rglob("*.md"))}
-TIM = [s for s in SKILL if s not in ("council", "profil", "manusiawi", "belajar")]
+TIM = [s for s in SKILL if "-" not in s and s not in ("council", "profil", "manusiawi", "belajar")]
+SPESIALIS = {s: t for s, t in SKILL.items() if "-" in s}          # satu skill satu pekerjaan: <tim>-<nama>
 TEKS = [f for f in AKAR.rglob("*") if f.is_file() and ".git" not in f.parts and "__pycache__" not in f.parts]
 
 
@@ -94,6 +95,47 @@ class Susunan(unittest.TestCase):
             self.assertIn("skills/belajar/SKILL.md", SKILL[tim], tim)
         for f in re.findall(r"\{akar\}/skills/(\w+)/referensi/`", SKILL["belajar"]):
             self.assertTrue((P / "skills" / f / "referensi").is_dir(), f)
+
+    def test_spesialis_lengkap(self):
+        bagian = ["## Yang perlu jelas dulu", "## Langkah", "## Contoh jadi", "## Yang sering salah", "## Diterima kalau"]
+        for nama, teks in SPESIALIS.items():
+            k = kepala(teks)
+            self.assertEqual(k["name"], nama)
+            self.assertLessEqual({"description", "argument-hint", "disable-model-invocation"}, set(k), nama)
+            self.assertEqual([b for b in teks.splitlines() if b in bagian], bagian, nama)      # bagian tambahan boleh
+            self.assertIn("{akar}/bersama/spesialis.md", teks, nama)
+            self.assertIn("`{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`", teks, nama)
+            self.assertGreater(len(teks.split()), 400, nama)      # lebih tipis dari ini belum memuat contoh jadi
+            self.assertIn(nama.split("-")[0], TIM + ["belajar"], nama)
+
+    def test_daftar_skill_cocok_di_semua_tempat(self):
+        def disebut(teks):
+            return set(re.findall(r"`((?:%s)-[a-z0-9-]+)`" % "|".join(TIM + ["belajar"]), teks))
+        self.assertEqual(disebut(SKILL["council"].split("## Panduan satu pekerjaan")[1]), set(SPESIALIS))
+        for tim in TIM + ["belajar"]:
+            punya = {s for s in SPESIALIS if s.startswith(tim + "-")}
+            for s in punya:
+                self.assertRegex(SKILL[tim], rf"\b{s}\b", tim)
+            self.assertLessEqual({s for s in disebut(SKILL[tim]) if s.startswith(tim + "-")}, punya, tim)
+        halaman = (P / "README.md").read_text(encoding="utf-8")
+        baris = re.findall(r"^\| `([a-z0-9-]+)` \| ", halaman, re.M)
+        self.assertEqual(sorted(baris), sorted(SKILL))
+        for f in (halaman, (P / ".claude-plugin/plugin.json").read_text(encoding="utf-8"),
+                  (AKAR / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"), (AKAR / "README.md").read_text(encoding="utf-8")):
+            self.assertEqual({int(n) for n in re.findall(r"\b(\d+) skill\b(?! dan plugin publik)", f)} - {len(SKILL), len(SPESIALIS), len(SKILL) - 1}, set())
+            self.assertIn(f"{len(SKILL)} skill", f)
+
+    def test_halaman_plugin(self):
+        manifes = json.loads((P / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifes["displayName"], "Aetheria Council")
+        self.assertEqual((P / manifes["icon"]).read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+        for teks, dasar in (((P / "README.md").read_text(encoding="utf-8"), P), ((AKAR / "README.md").read_text(encoding="utf-8"), AKAR)):
+            for r in re.findall(r"\]\((?!https?:|#)([^)#]+)", teks):
+                self.assertTrue((dasar / r).exists(), r)
+        kartu, alat = len(list(P.glob("skills/*/referensi/*.md"))), [f for f in P.glob("skills/*/alat/*.py") if "__main__" in f.read_text(encoding="utf-8")]
+        self.assertIn(f"| {kartu} kartu pengetahuan |", (P / "README.md").read_text(encoding="utf-8"))
+        self.assertIn(f"| {len(alat)} alat Python |", (P / "README.md").read_text(encoding="utf-8"))
+        self.assertLess(sum(f.is_file() and "__pycache__" not in f.parts for f in P.rglob("*")), 512)      # batas direktori Anthropic
 
     def test_biaya_diam(self):
         self.assertEqual([n for n, t in SKILL.items() if kepala(t).get("disable-model-invocation") != "true"], ["council"])

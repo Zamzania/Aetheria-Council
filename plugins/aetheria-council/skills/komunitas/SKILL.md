@@ -30,6 +30,13 @@ Pinjaman: `desain/grafis` (poster, dek), `riset/pustaka` (bahan diskusi).
 | cari sponsor | dana, lead | dana, konten, lead |
 | konten atau server | konten | konten, lead |
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `komunitas-acara` konsep sampai rundown. `komunitas-proposal` proposal, TOR, surat, LPJ. `komunitas-sponsor` anggaran dan dana.
+- `komunitas-konten` caption, video pendek, kalender. `komunitas-discord` server.
+
 ## Kartu di `{akar}/skills/komunitas/referensi/`
 
 `acara.md` isi proposal, hitung mundur, rundown, risiko. `dana.md` anggaran, sponsor, laporan. `konten.md` pilar, naskah, kalender, izin foto. `discord.md` struktur server, peran, izin, bot. Untuk laporan atau berita sesudah acara, `{akar}/skills/riset/referensi/laporan-kegiatan.md`.

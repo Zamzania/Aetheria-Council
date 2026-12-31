@@ -32,6 +32,13 @@ Pinjaman: `desain/grafis` (sampul), `komunitas/konten` (rencana rilis).
 | mix atau master | mix | mix, produser |
 | map osu! | komposer, produser | sama |
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `musik-lagu` lagu utuh. `musik-lirik` dan `musik-melodi` satu bagiannya. `musik-latar` musik game dan video.
+- `musik-vokal` latihan dan peta lagu. `musik-mix` rekaman dan mix. `musik-osu` beatmap.
+
 ## Kartu di `{akar}/skills/musik/referensi/`
 
 `lirik.md` gerbang niat dan 13 titik cek. `melodi.md` struktur, tekanan kata, aransemen. `vokal.md` ciri suara, latihan, batas aman. `rekam-mix.md` rantai rekam rumahan dan loudness. `hak-cipta.md` cover, kemiripan, sampel. `osu.md` map standard dan mania.

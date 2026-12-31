@@ -27,6 +27,12 @@ Yang ternyata kecil pengaruhnya: bicara dengan kalimat patah-patah. Catatan juju
 
 Yang ditulis sendiri: tujuh kelas agent untuk 42 peran, `sumber.md` dan `verifikasi.csv` supaya satu sumber riset cukup dibuka sekali per pihak, dan `tests/ukur_token.py`.
 
+## Skill satu pekerjaan
+
+Sejak 31 Desember 2026 ada 66 skill yang mengerjakan satu hal tanpa agent. Deskripsinya ditandai supaya tidak ikut terbaca di sesi, jadi dari 12 skill ke 78 skill beban diamnya naik dari 1.309 jadi 1.310 token. Isi satu skill 1.300 sampai 2.200 token, dan dibaca hanya saat dipanggil. Yang bertambah sedikit adalah petunjuk `council` dan tim, karena memuat daftar namanya: misi contoh naik 0,2 sampai 0,5 persen.
+
+Dicek juga di Claude Code 2.1.358, 31 Desember 2026: `/context` di sesi kosong menunjukkan total yang sama, 37,2 ribu token, untuk versi 12 skill dan versi 78 skill. Yang tercatat dari plugin ini hanya `council` (sekitar 210 token) dan tujuh agent (268 token). Hitungan 1.310 di sini lebih besar karena ikut menghitung daftar alat tiap agent. `claude plugin details` menulis sekitar 3.088 token, karena menjumlah semua deskripsi. Dua plugin kecil yang sama persis, dengan dan tanpa `disable-model-invocation`, mendapat angka yang sama di sana.
+
 ## Ditinggalkan
 
 - **Perantara dan server** (token-optimizer-mcp, context-mode, proxy caveman): semua percakapan lewat program tambahan. Pengujian context-mode sendiri belum menunjukkan penghematan di sesi nyata.

@@ -53,6 +53,15 @@ Alur uji tidak mengubah apa pun sebelum temuannya disetujui.
 4. Cek yang sudah ada di proyek supaya tidak dibuat dua kali.
 5. Pilih kriteria terima dari bagian yang cocok di `{akar}/skills/studio/mutu.md`.
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `studio-ide` sebelum membangun apa pun. `studio-loop` aksi inti dan putaran main. `studio-ekonomi` harga, hadiah, kemajuan.
+- `studio-pertarungan` serangan dan menghindar. `studio-musuh` jenis dan gelombang. `studio-bos` satu boss.
+- `studio-level` satu tempat. `studio-cerita` tokoh, misi, dialog. `studio-tutorial` sepuluh menit pertama. `studio-ui` HUD dan menu.
+- `studio-jaringan` server dan data. `studio-bug` mencari akar. `studio-performa` FPS. `studio-playtest` uji dengan orang. `studio-rilis` halaman toko dan hari rilis.
+
 ## Kartu di `{akar}/skills/studio/referensi/`
 
 Buka hanya yang dipakai, dan sebut di pesan tugas agent.

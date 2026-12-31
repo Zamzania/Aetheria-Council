@@ -35,6 +35,14 @@ Berkas perannya di `{akar}/peran/desain/`.
 | karakter | karakter, kritikus | direktur, karakter, kritikus |
 | **nilai** karya yang sudah ada | kritikus | sama |
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `desain-logo`, `desain-poster` (juga feed), `desain-slide`, `desain-dokumen`, `desain-web`, `desain-warna` (palet dan huruf), `desain-gerak`.
+- 3D: `desain-karakter-3d`, `desain-aset-3d`, `desain-dunia-3d`.
+- `desain-kritik` untuk menilai yang sudah jadi. Kritikus juga memakainya.
+
 ## Kartu di `{akar}/skills/desain/referensi/`
 
 - `arah.md` brief, tiga arah, uji refleks. `rubrik.md` kartu nilai.

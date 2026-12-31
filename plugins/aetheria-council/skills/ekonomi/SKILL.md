@@ -36,6 +36,13 @@ Pilih kacamatanya dari pertanyaannya. "Kenapa harga beras naik?" itu mikro. "Ken
 
 Yang akan dikumpulkan ke kampus atau jurnal dikerjakan tim `riset`, yang meminjam peran dari sini. Harga saham, obligasi, atau kripto dikerjakan tim `analisis`.
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `ekonomi-makro` keadaan satu negara. `ekonomi-mikro` satu pasar. `ekonomi-kurs` kurs dan neraca pembayaran.
+- `ekonomi-berita` rilis data dan berita. `ekonomi-kebijakan` membedah satu aturan.
+
 ## Kartu dan alat di `{akar}/skills/ekonomi/`
 
 - `referensi/makro.md` output, inflasi, kerja, moneter, fiskal, utang, siklus, perdebatan antar mazhab.

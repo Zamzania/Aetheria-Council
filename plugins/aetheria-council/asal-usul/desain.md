@@ -27,7 +27,7 @@
 ## Ditinggalkan
 
 - **Superfuture/design-review**: tanpa lisensi.
-- **Owl-Listener/designer-skills** (MIT, 111 skill kecil), **arnabbagxd/Brand-building-skills** (MIT), **howardz27/poster-generator-skill** (MIT), **cloveric/claude-drawing-skill** (MIT), **arjun988/blender-skills** (MIT), **achimala/dream-loop** (MIT), **gokayfem/image-to-sculpt** (MIT): hanya dilihat daftar isinya. Menambahkannya akan membuat pemicu yang saling berebut.
+- **Owl-Listener/designer-skills** (MIT, 111 skill kecil), **arnabbagxd/Brand-building-skills** (MIT), **howardz27/poster-generator-skill** (MIT), **cloveric/claude-drawing-skill** (MIT), **achimala/dream-loop** (MIT), **gokayfem/image-to-sculpt** (MIT): hanya dilihat daftar isinya. Menambahkannya akan membuat pemicu yang saling berebut.
 - Pembuat gambar dan mesh AI, kecuali profil pengguna mengizinkan.
 
 ## Ditulis sendiri

@@ -41,6 +41,13 @@ Pinjaman: `ekonomi/makro` dan `ekonomi/dunia` kalau suku bunga, inflasi, atau ku
 
 Naikkan cepat ke dalam kalau salah satu tanda di `sumber-data.md` muncul, misalnya gerak lebih dari 5% dalam 24 jam. Tanpa lead, kamu yang menulis `laporan.md` menurut bagian "Yang kamu kerjakan" di `lead.md`.
 
+## Panduan per pekerjaan
+
+Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
+
+- `analisis-saham` membaca perusahaan. `analisis-valuasi` menaksir nilainya. `analisis-kripto` satu koin atau token.
+- `analisis-teknikal` grafik. `analisis-strategi` uji aturan trading. `analisis-portofolio` susunan aset dalam persen.
+
 ## Kartu dan alat di `{akar}/skills/analisis/`
 
 - `referensi/sumber-data.md` urutan sumber dan angka yang sering salah baca. `referensi/prediksi.md` menulis dan menilai prediksi.

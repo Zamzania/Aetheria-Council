@@ -1,17 +1,17 @@
 # Alur 3D untuk game
 
-Berlaku untuk mesin apa pun. Prop kecil boleh melewati tahap yang ditandai (–), tapi tidak boleh melewati buktinya.
+Berlaku untuk mesin apa pun. Prop kecil boleh melewati tahap yang bertanda (opsional), tapi tidak boleh melewati buktinya.
 
 | Tahap | Dikerjakan | Bukti sebelum lanjut |
 | --- | --- | --- |
 | 1. Lembar aset | fungsi, ukuran meter, jarak lihat, jumlah di layar, mesin, anggaran, bagian bergerak, yang tidak terlihat di acuan | `aset.json` awal, dugaan ditandai |
-| 2. Kalibrasi (–) | kamera dicocokkan ke acuan, benda pembanding setinggi manusia | tumpang tindih acuan dan benda pembanding |
+| 2. Kalibrasi (opsional) | kamera dicocokkan ke acuan, benda pembanding setinggi manusia | tumpang tindih acuan dan benda pembanding |
 | 3. Balok kasar | massa besar saja, 15 sampai 60 bentuk dasar | siluet hitam dari sudut acuan dan di ukuran main |
 | 4. Bentuk kedua | ketebalan, sambungan, bidang yang menangkap cahaya | render tanah liat empat sudut |
 | 5. Topologi | loop di sendi, tepi dan bevel di siluet, segitiga dalam anggaran | gambar kawat dan jumlah segitiga |
 | 6. UV dan panggang | kerapatan tekstur seragam, sambungan di tempat tersembunyi | papan kotak-kotak dan normal di bawah cahaya yang bergerak |
 | 7. Bahan | warna, normal, kekasaran, logam, aus yang masuk akal | render di cahaya netral, terang, dan gelap |
-| 8. Rig atau bagian gerak (–) | sendi, soket, engsel | lembar pose atau engsel di dua ujungnya |
+| 8. Rig atau bagian gerak (opsional) | sendi, soket, engsel | lembar pose atau engsel di dua ujungnya |
 | 9. LOD dan tabrakan | turunan jarak jauh, bentuk tabrakan sederhana | siluet tiap LOD pada jaraknya |
 | 10. Serah | ekspor, impor ulang, manifes | `cek_glb.py` lolos, impor ulang cocok, `aset.json` lengkap |
 

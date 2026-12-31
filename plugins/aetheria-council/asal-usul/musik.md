@@ -22,4 +22,4 @@
 
 - `ukur_audio.py`: loudness, keseimbangan pita terhadap lagu acuan, yang hilang di mono, klip, ditambah nada, vibrato, dan pergeseran vokal per nada. Kandidat yang ada butuh layanan luar atau tidak bisa diuji di sini.
 - Kartu ciri suara: dari ukuran dan pilihan penyanyi, bukan dari meniru penyanyi lain.
-- Aturan hak cipta: tidak menulis, melengkapi, atau meniru lirik dan melodi yang sudah ada.
+- Aturan hak cipta: tidak menulis, melengkapi, atau meniru lirik dan melodi yang sudah ada. Kartunya disusun ulang 31 Desember 2026 dari undang-undang dan putusan Mahkamah Konstitusi terbaru.

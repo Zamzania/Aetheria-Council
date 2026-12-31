@@ -41,6 +41,8 @@ Kalau yang diminta mengerjakan tugas yang dinilai, bantu ia sampai bisa mengerja
 | lirik, melodi, vokal, mixing, map ritme | `{akar}/skills/musik/referensi/` |
 | acara, sponsor, konten, server Discord | `{akar}/skills/komunitas/referensi/` |
 
+Untuk belajar **mengerjakannya**, contoh jadi di `{akar}/skills/<tim>-<pekerjaan>/SKILL.md` (misalnya `riset-metode` atau `ekonomi-mikro`) bisa jadi contoh yang dikupas bersama. Paket soal dikerjakan menurut `{akar}/skills/belajar-soal/SKILL.md`, dan rencana belajar yang panjang menurut `{akar}/skills/belajar-peta/SKILL.md`.
+
 Di luar itu, cari sumber resmi atau buku ajar, dan sebut sumbernya. Bahan milik pengguna, seperti slide atau buku kuliahnya, didahulukan, termasuk istilah dan lambangnya. Kalau bahan itu keliru, tunjukkan dengan sopan beserta buktinya.
 
 Yang bisa berubah (harga, suku bunga, aturan, versi program) dicek sekarang. Contoh hitungan dijalankan lewat skrip sebelum ditulis.

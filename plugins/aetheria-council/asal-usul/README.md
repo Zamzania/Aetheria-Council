@@ -1,6 +1,6 @@
 # Asal-usul
 
-Catatan tiap tim: apa yang ditemukan di internet, apa yang diambil, apa yang diubah dan kenapa, apa yang ditinggalkan. Pencarian dan pembacaan dilakukan 29 dan 30 Desember 2026.
+Catatan tiap tim: apa yang ditemukan di internet, apa yang diambil, apa yang diubah dan kenapa, apa yang ditinggalkan. Pencarian dan pembacaan dilakukan 29 sampai 31 Desember 2026.
 
 Cara kerjanya: cari dulu skill dan plugin terbaik untuk tiap tim, baca isinya, ambil pengetahuannya, tulis ulang dengan bahasa dan susunan sendiri, lalu sesuaikan supaya cocok satu sama lain. Yang ditulis dari nol hanya celah yang tidak diisi kandidat mana pun, dan itu disebut di tiap berkas.
 
@@ -20,6 +20,7 @@ Cara kerjanya: cari dulu skill dan plugin terbaik untuk tiap tim, baca isinya, a
 | lab riset | [riset.md](riset.md) |
 | ekonomi | [ekonomi.md](ekonomi.md) |
 | meja analisis | [analisis.md](analisis.md) |
+| 66 skill satu pekerjaan | [spesialis.md](spesialis.md) |
 | hemat token, semua tim | [hemat.md](hemat.md) |
 | anti kesan mesin, semua tim | [manusiawi.md](manusiawi.md) |
 | mode belajar, semua tim | [belajar.md](belajar.md) |

@@ -1,12 +1,13 @@
 {
   "name": "aetheria",
   "owner": { "name": "Zamzania", "url": "https://github.com/Zamzania" },
-  "description": "Aetheria Council: delapan tim agent untuk game, efek, desain, musik, komunitas, riset, ekonomi, dan analisis, plus mode belajar.",
+  "description": "Aetheria Council: 78 skill dan delapan tim agent untuk game, efek, desain, musik, komunitas, riset, ekonomi, dan analisis, plus mode belajar.",
   "plugins": [
     {
       "name": "aetheria-council",
+      "displayName": "Aetheria Council",
       "source": "./plugins/aetheria-council",
-      "description": "Studio game, VFX dan SFX, desain (grafis, UI, gerak, 3D game), musik, acara dan komunitas, lab riset, ekonomi, meja analisis pasar, dan mode belajar.",
+      "description": "78 skill dan delapan tim: studio game, VFX dan SFX, desain (grafis, web, gerak, 3D game), musik, acara dan komunitas, riset dan skripsi, ekonomi, analisis pasar, dan mode belajar.",
       "category": "productivity"
     }
   ]

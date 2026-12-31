@@ -31,6 +31,7 @@ Tidak satu pun pembuat di bawah ini mendukung atau terlibat dalam proyek ini.
 | [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) | Copyright (c) 2026 echris6 |
 | [majidmanzarpour/blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) | Copyright (c) 2026 Majid Manzarpour |
 | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | Copyright (c) 2026 EL4CTEO |
+| [arjun988/blender-skills](https://github.com/arjun988/blender-skills) | Copyright (c) 2026 blender-skills contributors |
 | [droppedoutofcontext/claude-3d-character-skill](https://github.com/droppedoutofcontext/claude-3d-character-skill) | Copyright (c) 2026 Ivan Vasilev |
 | [Vocaler-AI/music-skills](https://github.com/Vocaler-AI/music-skills) | Copyright (c) 2026 Vocaler |
 | [jtydhr88/lyric-writing-skills](https://github.com/jtydhr88/lyric-writing-skills) | Copyright (c) 2026 Terry Jia |

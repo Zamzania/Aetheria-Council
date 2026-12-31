@@ -1,5 +1,15 @@
 # Perubahan
 
+## 31 Desember 2026, 66 skill satu pekerjaan
+
+- Dari 12 skill jadi 78. Keahlian yang dulu hanya ada di dalam tim sekarang bisa dipanggil sendiri: 15 untuk game, 5 efek, 11 desain, 7 musik, 5 komunitas, 10 riset, 5 ekonomi, 6 pasar, dan 2 belajar. Contohnya `studio-bos`, `efek-sinematik`, `desain-logo`, `musik-lirik`, `riset-sidang`, dan `ekonomi-kurs`.
+- Tiap skill memuat yang harus jelas dulu, langkah, contoh jadi dengan angka yang dihitung, yang sering salah, dan ukuran lulus. Aturan bersamanya di `bersama/spesialis.md`.
+- `council` memilihkan skill atau tim. Kedua belas perintah lama tetap jalan seperti biasa, dan mode `langsung` memakai skill yang cocok kalau ada.
+- Halaman plugin: README di folder plugin yang memuat semua skill beserta contoh permintaannya, nama tampil "Aetheria Council", ikon, dan peta timnya.
+- Kartu Godot, Unity, dan Unreal untuk studio dan efek ditulis ulang dan dicocokkan dengan dokumentasi resminya. Kartu hak cipta musik memuat undang-undang, putusan Mahkamah Konstitusi 17 Desember 2025, dan aturan cover di YouTube.
+- Uji baru: tiap skill harus lengkap, dan daftarnya harus sama di tim, `council`, dan README.
+- Beban diam naik 1 token, jadi sekitar 1.310. Misi contoh naik 0,2 sampai 0,5 persen.
+
 ## 30 Desember 2026, ekonomi dan belajar
 
 - Tim baru `/aetheria-council:ekonomi`: makro, mikro, dagang dan kurs, membaca data, membedah kebijakan. Lima peran, enam kartu, dan `kurva.py` yang menghitung sekaligus menggambar permintaan, penawaran, pajak, batas harga, dan monopoli.

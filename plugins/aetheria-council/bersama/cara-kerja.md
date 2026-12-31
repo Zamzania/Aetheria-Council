@@ -10,7 +10,7 @@ Pesan pengguna, aturan proyek yang ditunjuk profil, profil (`~/Documents/Aetheri
 
 Agent memakai limit yang sama dengan sesi utama dan selalu mulai dari nol. Pakai agent hanya kalau hasilnya perlu mata yang tidak ikut membuat, atau kerjanya lebih dari sekitar dua belas langkah dan tidak butuh isi percakapan. Yang lebih pendek lebih murah kamu kerjakan sendiri.
 
-- **langsung**: tanpa agent dan tanpa folder kerja. Kamu baca berkas peran, `aturan.md` timnya, dan kartunya, lalu kerjakan. Untuk kerja kecil yang mudah dicek.
+- **langsung**: tanpa agent dan tanpa folder kerja. Kamu baca berkas peran, `aturan.md` timnya, dan kartunya, lalu kerjakan. Kalau SKILL.md tim punya panduan untuk pekerjaan itu, bacalah panduannya saja, karena kartunya sudah disebut di sana. Untuk kerja kecil yang mudah dicek.
 - **hemat** (bawaan): satu pembuat dan satu penilai. Peran lain kamu pegang sendiri, dengan berkas peran dan `aturan.md` di `{akar}/peran/<tim>/`. Kalau pembuatannya pendek, kamu yang membuat dan agentnya cuma penilai.
 - **biasa**: paling banyak empat agent. Kalau diminta, kalau profil menyebutnya, atau kalau hasilnya sulit dibatalkan, seperti rilis dan naskah yang diserahkan.
 - **lengkap**: semua peran yang relevan. Hanya kalau diminta.
