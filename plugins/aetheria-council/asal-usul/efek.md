@@ -6,6 +6,8 @@ Tiga klip sinematik dari pengguna dibedah per frame. Gambarnya dilihat dari poto
 
 31 Desember 2026 ditambah dua klip komunitas, empat klip Wuthering Waves, dan empat klip Honkai: Star Rail, dengan cara yang sama. Hasilnya di `gaya-gim.md`, `ultimate.md`, `kena-dan-kombo.md`, dan `tinta.md`. Kedua gim itu milik pembuatnya. Yang dicatat waktu, urutan, dan perbandingan ukurannya. Tokoh, lambang, bentuk khas, dan suaranya tidak ditiru, dan tidak ada potongan gambarnya di repo ini. Gambar contoh di README seluruhnya dari alat plugin ini.
 
+Pada hari yang sama ke-13 klip dibedah ulang untuk panggung 3D: jarak dan gerak kamera, garis badan, kain, cahaya, lapisan, dan sisanya. Hasilnya di `adegan-3d.md`. Gerak kamera diukur dari pergeseran titik gambar antarframe.
+
 Temuan utama klip pertama: 70 sampai 130 ms sebelum hantaman besar selalu ada yang diambil dulu, entah volume, bass, atau cahaya, lalu semuanya kembali tepat di hantaman.
 
 ## VFX yang dipakai
@@ -47,6 +49,16 @@ Temuan utama klip pertama: 70 sampai 130 ms sebelum hantaman besar selalu ada ya
 | [00vchannel/video-edit-sound-director](https://github.com/00vchannel/video-edit-sound-director) | MIT, `760a964` | tarikan berhenti sebelum kena, musik turun sebentar lalu kembali, periksa mono |
 | [lelouchsvg/fx-beta](https://github.com/lelouchsvg/fx-beta), [zhuxu317/game-sfx-skill](https://github.com/zhuxu317/game-sfx-skill), [matthewjschultz/mjs-claude-skill-mjsfx](https://github.com/matthewjschultz/mjs-claude-skill-mjsfx) | MIT, `c991997`, `7da7706`, `f0c1025` | ragam untuk yang berulang, titik sinkron per berkas |
 | [kunitoki/sonic-skills](https://github.com/kunitoki/sonic-skills) | Unlicense, `8b6dcfe` | cara memeriksa sintesis |
+
+## Panggung 3D
+
+Mesin panggung, pose, kain, tempat, dan semua efeknya di `skills/efek/panggung/` ditulis untuk plugin ini. Yang dipakai dari luar:
+
+| Sumber | Lisensi, versi | Cara dipakai |
+| --- | --- | --- |
+| [three.js](https://github.com/mrdoob/three.js) | MIT, 0.188.0 | pustaka gambar 3D, diambil browser dari jsDelivr. Tidak disertakan di repo |
+| [@pixiv/three-vrm](https://github.com/pixiv/three-vrm) | MIT, 3.7.0 | membaca tokoh VRM, diambil dengan cara yang sama |
+| Dua tokoh contoh VRoid Studio, dari [madjin/vrm-samples](https://github.com/madjin/vrm-samples) | CC0 menurut data di dalam berkasnya, `e16eb18` | diunduh saat `siapkan`, sidik jarinya dicocokkan. Pakaian, warna, dan senjatanya diganti di `mesin/tokoh.js` |
 
 Tanpa lisensi, jadi hanya dipelajari idenya dan tidak disalin: TheAstrayDev/rig-motion-skill, geamgoodgg-netizen/roblox-vfx-artist-skill, guiguiyan930-source/game-skill-vfx-production, jaatboy09030/create_skills-by-jaat, jifeng-2025/game-development-skills, ogomez92/genny, pixelruler/roblox-developer-skills, dan subhamde25/sound-designer-skill.
 

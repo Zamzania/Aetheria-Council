@@ -181,9 +181,11 @@ class Susunan(unittest.TestCase):
     def test_hanya_satu_modul_yang_memakai_jaringan(self):
         jaringan = {f.name for f in P.rglob("*.py")
                     if re.search(r"^\s*(?:import|from) (?:urllib\.request|requests|socket|http)", f.read_text(encoding="utf-8"), re.M)}
-        self.assertEqual(jaringan, {"verify_references.py"})
+        self.assertEqual(jaringan, {"verify_references.py", "panggung_3d.py"})
         manifes = json.loads((P / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         host = set(re.findall(r'"https://(api\.[\w.]+)"', (P / "skills/riset/alat/verify_references.py").read_text(encoding="utf-8")))
+        panggung = (P / "skills/efek/alat/panggung_3d.py").read_text(encoding="utf-8")
+        host |= set(re.findall(r"https://([\w.]+)/", panggung)) - {"docs.python.org"}
         self.assertEqual(host, set(manifes["network"]["hosts"]))
 
     def test_tidak_ada_data_pribadi(self):

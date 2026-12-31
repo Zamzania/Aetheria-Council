@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Kombo yang mulus
 
-Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, lalu `kena-dan-kombo.md` dan `gaya-gim.md` di `{akar}/skills/efek/referensi/`, ditambah satu kartu mesin di folder itu. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, lalu `kena-dan-kombo.md`, `gaya-gim.md`, dan `adegan-3d.md` di `{akar}/skills/efek/referensi/`, ditambah satu kartu mesin di folder itu. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Mulus datang dari serangan yang saling menyerahkan gerak. Efeknya mengikuti, jadi mulailah dari lintasan senjata, bukan dari partikel.
 
@@ -26,7 +26,7 @@ Mulus datang dari serangan yang saling menyerahkan gerak. Efeknya mengikuti, jad
 4. **Umur sabit** paling lama sampai serangan berikutnya mulai. Yang tersisa saat itu tinggal garis tipis.
 5. **Tangga.** Ukuran, beku, dan bunyi naik sedikit tiap serangan, 10 sampai 15%, lalu penutup melompat 60% ke atas.
 6. **Sambungan dash.** Badan jadi siluet 2 sampai 4 frame, bayangan tertinggal, dan efek berikutnya lahir di titik mendaratnya.
-7. **Kamera** menyusul dengan jeda, tanpa potongan. Satu dorongan di penutup.
+7. **Kamera** mengitari pasangan, menyusul dengan jeda, tanpa potongan. Satu dorongan di penutup. Cobalah di `efek-panggung-3d`: adegan `kombo` di sana sudah menyambung terjang, tiga tebasan, tangkisan, dan skill.
 8. **Bunyi.** Desirnya bergeser nada mengikuti arah ayun, kenanya memakai ragam yang berbeda, dan motif satu nada baru muncul di penutup.
 9. **Coba putus di mana saja.** Tiap serangan yang disela harus menghabiskan efeknya sendiri tanpa menunggu.
 10. **Ukur dari masukan pemain**: waktu dari tombol sampai gambar pertama berubah. Di atas 0,1 detik, tidak ada efek yang bisa menutupinya.

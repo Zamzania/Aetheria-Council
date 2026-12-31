@@ -64,7 +64,9 @@ def ukur_gambar(rgb):
     sat = np.where(maks > 0.05, (maks - mini) / np.maximum(maks, 1e-6), 0)
     beda = np.zeros(len(rgb), np.float32)
     beda[1:] = np.abs(terang[1:] - terang[:-1]).mean((1, 2))
-    return {"terang": terang.mean((1, 2)), "kontras": terang.std((1, 2)), "jenuh": (sat * maks).mean((1, 2)),
+    linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4) @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    petak = linear.reshape(len(rgb), H // 3, 3, W // 3, 3).mean((2, 4))
+    return {"petak": petak, "terang": terang.mean((1, 2)), "kontras": terang.std((1, 2)), "jenuh": (sat * maks).mean((1, 2)),
             "beda": beda, "hitam": (terang < 0.06).mean((1, 2)), "putih": (terang > 0.9).mean((1, 2)),
             "warna": rgb.reshape(len(rgb), -1, 3).mean(1)}
 
@@ -181,20 +183,27 @@ def lubang(s, g, fps, bunyi):
     return hasil
 
 
-def kilatan(terang, fps):
-    """Pasangan naik-turun terang >= 10% (WCAG 2.3.1), dan jumlah terbanyak dalam satu detik."""
-    balik, acuan, arah = [], terang[0], 0
-    for i, t in enumerate(terang):
-        if arah >= 0 and t <= acuan - 0.1 and min(t, acuan) < 0.8:
+def kilatan(petak, fps):
+    """Kilat menurut WCAG 2.3.1: tiap petak layar berbalik terang >= 10% luminans dengan sisi gelap di bawah 0,8, dan
+    dihitung hanya kalau >= 25% layar berbalik ke arah yang sama dalam 0,1 detik. Dua balikan = satu kilat."""
+    mini, maks, arah = petak[0].copy(), petak[0].copy(), np.zeros(petak[0].shape, int)
+    naik, turun = np.zeros(petak.shape, bool), np.zeros(petak.shape, bool)
+    for i, x in enumerate(petak):
+        mini, maks = np.minimum(mini, x), np.maximum(maks, x)
+        naik[i] = (x - mini >= 0.1) & (mini < 0.8) & (arah != 1)
+        turun[i] = (maks - x >= 0.1) & (x < 0.8) & (arah != -1) & ~naik[i]
+        arah[naik[i]], arah[turun[i]] = 1, -1
+        kena = naik[i] | turun[i]
+        mini[kena] = maks[kena] = x[kena]
+    balik, lalu, mulai, lebar = [], 0, 0, max(1, round(fps * 0.1))
+    for i in range(len(petak)):
+        n, t = (np.any(m[max(mulai, i - lebar + 1):i + 1], 0).mean() for m in (naik, turun))
+        if max(n, t) < 0.25:
+            continue
+        kini = 1 if n > t else -1 if t > n else -lalu or 1       # sama luas: layarnya bertukar, tetap satu balikan
+        if kini != lalu:
             balik.append(i)
-            arah, acuan = -1, t
-        elif arah <= 0 and t >= acuan + 0.1 and min(t, acuan) < 0.8:
-            balik.append(i)
-            arah, acuan = 1, t
-        elif arah > 0:
-            acuan = max(acuan, t)
-        elif arah < 0:
-            acuan = min(acuan, t)
+            lalu, mulai = kini, i + 1                            # yang sudah dihitung tidak dihitung lagi
     terbanyak = max((sum(1 for j in balik if i <= j < i + fps) for i in balik), default=0)
     return balik, terbanyak / 2
 
@@ -262,7 +271,7 @@ def laporan(jalur, inf, g, s, fps, saat):
     L = [f"# Bedah klip: {os.path.basename(jalur)}", "",
          f"{inf['durasi']:.2f} detik, {inf['lebar']}x{inf['tinggi']}, diukur {fps:g} frame per detik.", ""]
     gambar = kejadian_gambar(g, fps)
-    balik, per_detik = kilatan(g["terang"], fps)
+    balik, per_detik = kilatan(g["petak"], fps)
     bunyi = hantaman(s, fps) if s else []
     if s:
         diam = rentang(s["rms"] < max(-50, np.percentile(s["rms"], 95) - 38), int(fps * 0.12))
@@ -281,7 +290,7 @@ def laporan(jalur, inf, g, s, fps, saat):
     L += ["## Keamanan kilat", "",
           f"Paling banyak {per_detik:g} kilatan dalam satu detik. "
           + ("LEBIH dari 3: kurangi atau sediakan versi tenang (WCAG 2.3.1)." if per_detik > 3 else "Masih di batas 3 per detik (WCAG 2.3.1)."),
-          "Ukuran ini rata-rata seluruh layar, jadi kilat kecil di satu sudut tidak terhitung.", ""]
+          "Yang dihitung hanya kilat yang mengenai seperempat layar atau lebih, dan kilat merah jenuh tidak diukur di sini.", ""]
     L += ["## Garis waktu per 0,5 detik", "",
           "| Detik | Terang | Gerak | Warna |" + (" Volume | Berat di | Hantaman |" if s else ""),
           "|---|---|---|---|" + ("---|---|---|" if s else "")]

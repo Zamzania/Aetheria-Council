@@ -1,7 +1,7 @@
 {
   "name": "aetheria-council",
   "displayName": "Aetheria Council",
-  "description": "85 skill dan delapan tim agent yang irit limit: studio game, efek VFX dan SFX dari hit sampai ultimate, desain (grafis, web, gerak, 3D game), musik, acara dan komunitas, riset dan skripsi, ekonomi, dan analisis pasar. 73 skill mengerjakan satu hal sampai selesai, seperti satu boss, satu poster, atau latihan sidang. Ada mode belajar untuk semua topiknya, dan hasil yang terasa buatan AI ditolak.",
+  "description": "86 skill dan delapan tim agent yang irit limit: studio game, efek VFX dan SFX dari hit sampai ultimate, desain (grafis, web, gerak, 3D game), musik, acara dan komunitas, riset dan skripsi, ekonomi, dan analisis pasar. 74 skill mengerjakan satu hal sampai selesai, seperti satu boss, satu poster, atau latihan sidang. Ada mode belajar untuk semua topiknya, dan hasil yang terasa buatan AI ditolak.",
   "author": { "name": "Zamzania", "url": "https://github.com/Zamzania" },
   "homepage": "https://github.com/Zamzania/Aetheria-Council",
   "repository": "https://github.com/Zamzania/Aetheria-Council",
@@ -10,5 +10,5 @@
   "icon": "./assets/icon.png",
   "license": "MIT",
   "keywords": ["agents", "game", "roblox", "vfx", "sfx", "design", "blender", "music", "research", "skripsi", "economics", "investing", "crypto", "tutor", "indonesia"],
-  "network": { "hosts": ["api.crossref.org", "api.openalex.org"] }
+  "network": { "hosts": ["api.crossref.org", "api.openalex.org", "raw.githubusercontent.com", "cdn.jsdelivr.net"] }
 }

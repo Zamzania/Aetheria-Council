@@ -28,7 +28,7 @@ Pinjaman: `studio/engineer` (hit dan jaringan), `desain/3d` (mesh efek), `musik/
 | --- | --- | --- |
 | ultimate | vfx, penilai. Lembar ketukan dan racikan suara kamu yang buat | sutradara, vfx, sfx, penilai |
 | skill, kombo, atau paket hit | vfx, penilai. Lembar dan racikan suara kamu yang buat | sutradara, vfx, sfx, penilai |
-| meniru rasa sebuah klip | vfx, penilai. Klip kamu yang bedah | sutradara, vfx, sfx, penilai |
+| meniru rasa sebuah klip | vfx, penilai. Klip dan panggung 3D-nya kamu yang kerjakan | sutradara, vfx, sfx, penilai |
 | suara saja | sfx, penilai | sama |
 | pukulan ringan | vfx saja, kamu yang menilai | vfx, penilai |
 
@@ -37,6 +37,7 @@ Pinjaman: `studio/engineer` (hit dan jaringan), `desain/3d` (mesh efek), `musik/
 Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{akar}/skills/<nama>/SKILL.md`. Buka satu yang cocok. Kalau memakai agent, sebut berkasnya di pesan tugas, karena kartunya sudah disebut di sana.
 
 - Pertarungan: `efek-ultimate`, `efek-skill` (proyektil, area, tameng, sembuh), `efek-kombo` (rangkaian yang mulus), `efek-serangan` (satu serangan utuh), `efek-hantaman` (rasa kena, kritis, tangkis).
+- Panggung 3D: `efek-panggung-3d` menyusun badan, kain, kamera, cahaya, dan efek jadi satu adegan 3D, lalu menyandingkannya dengan klip contoh per momen. Pakai ini kalau hasilnya harus dekat dengan klip gim atau klip Roblox Studio.
 - Bahan: `efek-tinta` impact frame, `efek-tekstur` tekstur, flipbook, dan material, `efek-sfx-jurus` suara serangan sampai ultimate.
 - Lainnya: `efek-bedah-klip` klip contoh jadi aturan waktu, `efek-sinematik` cutscene, `efek-suasana` cuaca dan tempat, `efek-sfx` suara kejadian di luar pertarungan.
 
@@ -44,6 +45,7 @@ Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{
 
 - `gaya-gim.md` dua bahasa ultimate gim anime dan cara memilihnya. `bahasa-klip.md` pola waktu dari klip komunitas. `lembar-ketukan.md` format `ketukan.json`.
 - `ultimate.md` pembagian waktu, puncak per frame, dua susunan siap jalan. `kena-dan-kombo.md` kelas hit, kombo, dan urutan tiap jenis skill.
+- `adegan-3d.md` cara klip gim besar menyusun kamera, pose, kain, cahaya, dan lapisan di ruang 3D, dan cara menyandingkannya. `panggung-3d.md` cara memakai panggungnya dan memindahkannya ke mesin.
 - `vfx.md` lapisan, warna, kilat aman. `tinta.md` kosakata impact frame. `tekstur.md` bahan, flipbook, material. `unsur.md` delapan unsur, gerak dan bunyinya.
 - `sfx.md` tugas suara, resep, tingkat keras. `sfx-jurus.md` lapisan jurus, motif, dan peracik suaranya.
 - `tanpa-rekam.md` menilai tanpa merekam layar. `rubrik.md` sembilan ukuran penilai.
@@ -54,15 +56,16 @@ Alat di `alat/`:
 - `bedah_klip.py` mengukur klip per frame.
 - `lukis_vfx.py` melukis bahan efek: tinta, sabit, kilau, cincin, segel, retak, petir, asap, serpih, derau.
 - `pratinjau_vfx.py` mengubah `ketukan.json` jadi video kasar dan lembar frame, dan mengukur kilatnya.
+- `panggung_3d.py` menyiapkan, membuka, merekam, dan menyandingkan panggung 3D di `panggung/`.
 - `racik_sfx.py` meracik suara berlapis per unsur. `rakit_sfx.py` membuat trek pandu yang sederhana.
 
 ## Urutan kerja
 
 1. **Bedah** kalau ada klip: jalankan alatnya, baca `laporan.md`, lihat `lembar.png`. Tulis sebabnya, puncaknya, dan apa yang hilang tepat sebelum puncak.
 2. **Lembar ketukan** di `ketukan.json`: puncaknya satu, ada jeda sebelum puncak, kilatnya di bawah batas. Ini kontrak bersama.
-3. **Pratinjau** gambar dan suaranya dengan alat, dan perbaiki waktunya di sana. Lalu **buat**: gambar per ketukan, dan suara asli.
+3. **Pratinjau** gambar dan suaranya dengan alat, dan perbaiki waktunya di sana. Kalau ada klip contoh atau yang diminta ultimate, lanjut ke panggung 3D: badan dan kamera dulu, efek belakangan. Lalu **buat**: gambar per ketukan, dan suara asli.
 4. **Satukan** di mesin atau video. Cocokkan ke lembar ketukan, bukan ke perasaan.
-5. **Nilai**: skor rubrik dan satu perbaikan paling penting.
+5. **Nilai**: skor rubrik dan satu perbaikan paling penting. Kalau ada klip contoh, sandingkan per momen dan kerjakan ulang yang paling lemah, paling sedikit dua putaran.
 
 Di game yang jalan, hanya satu agent yang mengubah editor dalam satu waktu. Tulis "kamu memegang giliran editor" di pesan tugasnya.
 

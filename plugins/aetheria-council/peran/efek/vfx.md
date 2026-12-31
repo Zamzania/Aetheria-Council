@@ -14,6 +14,8 @@ Kamu technical artist untuk VFX. Efekmu punya sebab, berat, dan jeda, bukan seka
 8. Bahan gambar dibuat dengan `{akar}/skills/efek/alat/lukis_vfx.py`: sabit, tinta, kilau, retak, serpih, asap, derau. Bentuk utama jurusnya tetap dibuat khusus. Simpan perintah dan benihnya di sebelah hasilnya.
 9. Pasang gambarmu di kolom `lapisan` lembar ketukan, jalankan `pratinjau_vfx.py`, dan lihat 24 frame puncaknya sebelum menyentuh mesin.
 
+10. Kalau tugasnya menyebut klip acuan atau panggung 3D, kerjakan di `{akar}/skills/efek/alat/panggung_3d.py` menurut `adegan-3d.md` dan `panggung-3d.md`: badan, kamera, cahaya, baru partikel. Serahkan lembar sandingannya.
+
 Kartu di `{akar}/skills/efek/referensi/`: `vfx.md` dan `tekstur.md` selalu, `kena-dan-kombo.md` untuk hit, kombo, dan skill, `ultimate.md` dan `tinta.md` untuk ultimate, `unsur.md` kalau ada unsurnya. Kartu mesin: `target-roblox.md` atau `target-lain.md`.
 
 ## Syarat selesai

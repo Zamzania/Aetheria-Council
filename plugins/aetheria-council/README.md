@@ -6,10 +6,10 @@
 
 Ada dua cara memakainya:
 
-- **Satu pekerjaan, satu skill.** 73 skill seperti `studio-bos` atau `riset-sidang` mengerjakan satu hal sampai selesai. Tiap skill berisi yang harus jelas dulu, langkah, contoh jadi dengan angka yang dihitung, kesalahan yang sering, dan ukuran kapan hasilnya boleh diserahkan.
+- **Satu pekerjaan, satu skill.** 74 skill seperti `studio-bos` atau `riset-sidang` mengerjakan satu hal sampai selesai. Tiap skill berisi yang harus jelas dulu, langkah, contoh jadi dengan angka yang dihitung, kesalahan yang sering, dan ukuran kapan hasilnya boleh diserahkan.
 - **Pekerjaan besar, satu tim.** Delapan tim dengan 49 peran. Ada yang membuat, dan ada penilai yang tidak ikut membuat dan boleh mengembalikan hasilnya.
 
-*A council of 85 skills and eight agent teams for Claude: game design and code, cinematic VFX and SFX, design and 3D, music, events, academic research, economics, markets, and tutoring. Written in Indonesian. It answers in whatever language you use.*
+*A council of 86 skills and eight agent teams for Claude: game design and code, cinematic VFX and SFX, design and 3D, music, events, academic research, economics, markets, and tutoring. Written in Indonesian. It answers in whatever language you use.*
 
 ## Memasang
 
@@ -63,14 +63,15 @@ Tulis `/aetheria-council:` di depan nama skillnya.
 
 ### Efek VFX dan SFX
 
-![Dua belas frame dari alat pratinjau: kombo dayung, dash, tangkisan, proyektil, semburan lantai, dan ultimate peniup kaca](assets/contoh-efek.jpg)
+![Dua belas frame dari panggung 3D: kombo pedang, tangkisan, hujan pedang cahaya, ultimate gerhana dengan tinta dan dunia terbalik, jurus gaya giliran, dan jam raksasa bergaya klip Roblox Studio](assets/contoh-efek.jpg)
 
-Semua frame di atas keluar dari alat di plugin ini, dari lembar ketukan yang ada di skillnya. Itu pratinjau untuk mencoba waktu, bentuk, dan suara, sebelum efeknya dibangun di mesin game.
+Semua frame di atas keluar dari panggung 3D di plugin ini, dan kelima adegannya ikut terpasang untuk dibuka, digeser per frame, dan diubah. Tokoh dasarnya contoh VRoid berlisensi CC0, pakaian dan semua efeknya dibuat di sini. Panggung ini untuk mencoba kamera, pose, cahaya, dan waktu sebelum jurusnya dibangun di mesin game, bukan pengganti mesinnya.
 
 | Skill | Yang kamu dapat | Contoh permintaan |
 | --- | --- | --- |
 | `efek` | tim lengkap untuk satu efek besar | ultimate pedang bulan, contohnya klip.mp4 |
 | `efek-ultimate` | puncak per frame, video pratinjau, dan suaranya | ultimate peniup kaca, 6 detik, untuk gim aksi |
+| `efek-panggung-3d` | jurus dalam adegan 3D, videonya, dan lembar sandingan dengan klip contohmu | tangkisan pedang, kameranya kayak di klip.mp4 |
 | `efek-skill` | satu paket kemampuan yang bentuknya tidak kembar | penjaga lentera: proyektil, api lantai, tameng, sembuh |
 | `efek-kombo` | peta lintasan, irama kena, sambungan, dan penutup | kombo empat serangan dayung, biar mulus |
 | `efek-hantaman` | enam bagian rasa kena untuk tiap kelas hit | tongkatku kena batu, tangkisannya kurang terasa |
@@ -175,17 +176,17 @@ Semua frame di atas keluar dari alat di plugin ini, dari lembar ketukan yang ada
 
 | Bagian | Isi |
 | --- | --- |
-| 85 skill | 73 untuk satu pekerjaan, 9 pintu tim dan belajar, 3 pembantu |
+| 86 skill | 74 untuk satu pekerjaan, 9 pintu tim dan belajar, 3 pembantu |
 | 49 peran, 7 kelas agent | dipakai tim, dengan alat yang dibatasi menurut tugasnya. Yang menilai tidak bisa menyunting |
-| 83 kartu pengetahuan | ukuran, rumus, batas mesin, dan jebakan, dibuka hanya waktu dipakai |
-| 20 alat Python | melukis bahan efek, membuat video pratinjau, meracik suara jurus, mengukur klip dan audio, memeriksa GLB dan kontras, mencocokkan sitasi, menghitung valuasi, menguji strategi |
+| 85 kartu pengetahuan | ukuran, rumus, batas mesin, dan jebakan, dibuka hanya waktu dipakai |
+| 21 alat Python | menyusun jurus di panggung 3D dan menyandingkannya dengan klip contoh, melukis bahan efek, membuat video pratinjau, meracik suara jurus, mengukur klip dan audio, memeriksa GLB dan kontras, mencocokkan sitasi, menghitung valuasi, menguji strategi |
 | aturan anti kesan AI | hasil yang bisa dibuat untuk siapa saja dikembalikan |
 
-Tidak ada hook, server MCP, atau program latar. Hanya dua alat sitasi yang memakai internet, ke Crossref dan OpenAlex.
+Tidak ada hook, server MCP, atau program latar. Yang memakai internet hanya dua alat sitasi (Crossref dan OpenAlex) dan panggung 3D (mengunduh dua tokoh contoh dari GitHub, dan pustaka three.js dari jsDelivr).
 
 ## Kenapa tidak boros
 
-- Deskripsi 84 dari 85 skill baru dibaca waktu kamu memanggilnya. Sesi yang tidak memakai plugin ini hanya menanggung sekitar 1.300 token.
+- Deskripsi 85 dari 86 skill baru dibaca waktu kamu memanggilnya. Sesi yang tidak memakai plugin ini hanya menanggung sekitar 1.300 token.
 - `claude plugin details aetheria-council` menulis sekitar 3.350 token, karena ia menjumlah semua deskripsi. Yang benar-benar masuk sesi kelihatan lewat `/context`: hanya `council` dan tujuh agent.
 - Skill satu pekerjaan berjalan tanpa agent, karena agent baru selalu mulai dari sekitar 10 ribu token.
 - Tim bawaannya mode hemat: satu pembuat dan satu penilai. Tambah `langsung`, `biasa`, atau `lengkap` sesudah nama tim untuk menggantinya.
@@ -202,7 +203,7 @@ claude plugin marketplace update aetheria
 claude plugin update aetheria-council@aetheria
 ```
 
-Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:efek` dan ada `efek-ultimate`, `efek-kombo`, dan `efek-hantaman` di daftarnya. Halaman pluginnya memuat 85 skill, dan daftar perubahannya ada di [CHANGELOG](https://github.com/Zamzania/Aetheria-Council/blob/main/CHANGELOG.md).
+Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:efek` dan ada `efek-panggung-3d` di daftarnya. Halaman pluginnya memuat 86 skill, dan daftar perubahannya ada di [CHANGELOG](https://github.com/Zamzania/Aetheria-Council/blob/main/CHANGELOG.md).
 
 ## Batasnya
 
@@ -211,7 +212,7 @@ Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:efek`
 - Alat Python diuji di Linux, belum di Windows.
 - Kartu mesin game ditulis dari dokumentasi dan bacaan, belum dari proyek yang dirilis.
 - Tidak bisa mendengar. Untuk musik dan suara, kamu yang memutuskan dengan telinga.
-- Alat pratinjau efek menggambar arena polos dengan dua siluet. Efek yang sudah dipasang di Roblox, Godot, Unity, atau Unreal belum dibandingkan dengan pratinjaunya.
+- Panggung 3D memberi susunan yang dekat dengan gim besar, tapi detail model, tempat, dan animasinya masih di bawah gim yang digarap tim penuh. Efek yang sudah dipasang di Roblox, Godot, Unity, atau Unreal belum dibandingkan dengan panggungnya.
 - Ekonomi dan pasar di sini untuk memahami, bukan nasihat keuangan. Untuk skripsi, aturan kampusmu soal bantuan AI yang berlaku.
 
 Daftar lengkap yang belum diuji, sumber ilmunya, dan cara mengubahnya ada di [halaman GitHub](https://github.com/Zamzania/Aetheria-Council). Ketemu yang salah? Buka [issue](https://github.com/Zamzania/Aetheria-Council/issues).

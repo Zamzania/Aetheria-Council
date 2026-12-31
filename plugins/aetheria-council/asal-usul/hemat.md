@@ -35,6 +35,8 @@ Dicek juga di Claude Code 2.1.358, 31 Desember 2026: `/context` di sesi kosong m
 
 Hari yang sama ditambah tujuh skill efek, jadi 85. Beban diamnya tetap 1.310 token, dan `/context` di sesi kosong tetap 37,2 ribu. `claude plugin details` naik jadi sekitar 3.351 karena menjumlah tujuh deskripsi lagi. Tim efek sekarang membaca lebih banyak kartu untuk ultimate, jadi misi contohnya naik dari 603 jadi 625 (hemat) dan dari 971 jadi 1.012 ribu token setara (biasa). Itu disengaja. Skill terpanjang, `efek-ultimate`, sekitar 2.800 token.
 
+Masih di hari yang sama ditambah `efek-panggung-3d`, jadi 86. Beban diamnya tetap 1.310 token. Misi ultimate naik jadi 632 (hemat) dan 1.028 ribu token setara (biasa), karena sutradara dan penilainya sekarang membaca satu kartu lagi. Yang belum masuk taksiran: kalau panggung 3D-nya benar-benar dipakai, tiap putaran sandingan menambah satu atau dua gambar yang harus dilihat. Itu disengaja, karena tanpa melihat gambarnya hasilnya tidak bisa didekatkan ke contoh.
+
 ## Ditinggalkan
 
 - **Perantara dan server** (token-optimizer-mcp, context-mode, proxy caveman): semua percakapan lewat program tambahan. Pengujian context-mode sendiri belum menunjukkan penghematan di sesi nyata.

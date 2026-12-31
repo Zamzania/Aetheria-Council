@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Membedah klip contoh
 
-Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, dan `{akar}/skills/efek/referensi/bahasa-klip.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, `{akar}/skills/efek/referensi/bahasa-klip.md`, dan `{akar}/skills/efek/referensi/adegan-3d.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Yang diambil dari sebuah klip adalah **waktunya**: apa yang terjadi sebelum puncak, berapa lama, dan apa yang tertinggal. Gambar, tokoh, dan suaranya tetap milik pembuatnya.
 
@@ -26,10 +26,11 @@ Yang diambil dari sebuah klip adalah **waktunya**: apa yang terjadi sebelum punc
    ffmpeg -ss <detik mulai> -i "<klip>" -vf "fps=30,scale=320:-1,tile=5x3" -frames:v 1 puncak-1.png
    ```
 4. **Empat pertanyaan untuk tiap puncak.** Sebabnya apa? Apa yang **diambil** 2 sampai 8 frame sebelumnya (volume, bass, cahaya, gerak)? Urutan framenya apa? Ekornya berapa lama?
-5. **Kamera.** Diam, mendekat, atau memotong, dan pada frame ke berapa sesudah puncak.
+5. **Kamera, badan, dan cahaya.** Kamera: jarak ke tokoh tiap bidikan, sudut, dan pada frame ke berapa ia memotong. Badan: garis dari kaki sampai senjata, dan berapa lama pose ditahan. Kain: berapa frame tertinggal. Cahaya: apa yang berubah warna di lantai dan muka. Daftarnya di bagian 1 sampai 4 `adegan-3d.md`.
 6. **Tulis sebagai aturan**, bukan daftar benda. "Dunia berganti di belakang benda yang menyapu" bisa dipakai lagi. "Ada jam raksasa" tidak.
 7. **Ubah jadi perbandingan.** Hening 0,5 detik di klip 8 detik berarti 6%. Efek 3 detik cukup 0,2 detik.
-8. **Buat lembar ketukan** untuk efek pengguna dengan sebab dan bentuk miliknya sendiri, menurut `lembar-ketukan.md`.
+8. **Kalau hasilnya akan dibandingkan dengan klip ini**, catat 6 sampai 10 momen beserta fungsinya sekarang. Itu bahan sandingan di `efek-panggung-3d`.
+9. **Buat lembar ketukan** untuk efek pengguna dengan sebab dan bentuk miliknya sendiri, menurut `lembar-ketukan.md`.
 
 ## Contoh jadi
 

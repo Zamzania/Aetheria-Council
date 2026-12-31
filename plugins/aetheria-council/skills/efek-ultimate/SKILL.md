@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Ultimate
 
-Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `ultimate.md`, `gaya-gim.md`, `tinta.md`, `unsur.md`, dan `lembar-ketukan.md` di `{akar}/skills/efek/referensi/`. Saat memasang ke mesin, baru buka `tekstur.md` dan satu kartu mesin. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `ultimate.md`, `adegan-3d.md`, `gaya-gim.md`, `tinta.md`, `unsur.md`, dan `lembar-ketukan.md` di `{akar}/skills/efek/referensi/`. Saat memasang ke mesin, baru buka `tekstur.md` dan satu kartu mesin. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Ultimate yang diingat orang punya satu alasan, satu bentuk, satu lubang, dan satu ledakan. Semua yang lain ada untuk membuat ledakan itu terasa jauh.
 
@@ -26,11 +26,12 @@ Ultimate yang diingat orang punya satu alasan, satu bentuk, satu lubang, dan sat
 4. **Lembar ketukan.** Mulai dari salah satu susunan di bagian 3 `ultimate.md`, ganti sebab, nama, dan panjangnya. Tiga perempat waktu berada sebelum puncak.
 5. **Suara dulu.** `racik_sfx.py` dengan unsur dan motif nadanya. Kalau waktunya sudah tegang tanpa gambar, gambarnya akan bekerja.
 6. **Pratinjau.** `pratinjau_vfx.py` dengan `--suara campur.wav`. Buka `lembar.png` dan lihat frame puncaknya satu per satu.
-7. **Ganti bentuk bawaan.** Tekstur dari `efek-tekstur`, dipasang di kolom `lapisan`. Bentuk utama dibuat khusus. Yang bawaan dimatikan dengan `"bawaan": false` kalau sudah ada gantinya.
-8. **Frame puncak ditulis**, frame 0 sampai 30: gambar, kamera, tubuh, suara, seperti contoh di bawah.
-9. **Pasang di mesin** menurut kartunya, bentuk utama dulu, lalu cahaya, permukaan, serpih, udara, sisa.
-10. **Tiga versi lain**: untuk pemain di sekitarnya, untuk HP kecil, dan untuk "kurangi gerak".
-11. **Pulihkan semuanya** lewat satu fungsi, di semua jalan keluar: selesai, dilewati, mati, pindah tempat.
+7. **Panggung 3D** kalau ada klip contoh, atau tokohnya terlihat di layar: pindah ke `efek-panggung-3d` untuk pose, kain, 5 sampai 9 jarak kamera, dan cahaya di badan. Pratinjau datar hanya membuktikan waktunya.
+8. **Ganti bentuk bawaan.** Tekstur dari `efek-tekstur`, dipasang di kolom `lapisan`. Bentuk utama dibuat khusus. Yang bawaan dimatikan dengan `"bawaan": false` kalau sudah ada gantinya.
+9. **Frame puncak ditulis**, frame 0 sampai 30: gambar, kamera, tubuh, suara, seperti contoh di bawah.
+10. **Pasang di mesin** menurut kartunya, bentuk utama dulu, lalu cahaya, permukaan, serpih, udara, sisa.
+11. **Tiga versi lain**: untuk pemain di sekitarnya, untuk HP kecil, dan untuk "kurangi gerak".
+12. **Pulihkan semuanya** lewat satu fungsi, di semua jalan keluar: selesai, dilewati, mati, pindah tempat.
 
 ## Contoh jadi
 
@@ -80,6 +81,7 @@ Peniup kaca, gim aksi, sekali per pertarungan, 6,6 detik.
 - **Latar tidak digelapkan.** Efeknya lalu dinaikkan terus sampai layarnya putih.
 - **Bas bersama frame tinta.** Ledakannya kehilangan tempat mendarat.
 - **Tiga warna atau lebih.** Yang tertinggal di ingatan jadi tidak satu pun.
+- **Kameranya satu jarak.** Klip gim yang diukur memakai 5 sampai 9 jarak dalam satu ultimate, dan tiap pergantiannya ditutup sesuatu.
 - **Tokohnya berpose, dunianya yang bekerja.** Tangannya harus menyebabkan tiap perubahan.
 - **Bentuk bawaan alat dibiarkan.** Itu balok penyangga, bukan jurusnya.
 

@@ -29,9 +29,10 @@ Adegan besar bekerja karena dunia berubah, lalu berhenti, lalu satu hal terjadi.
 5. **Puncak** dirancang per frame untuk 8 frame pertama, menurut bagian 5 `vfx.md`.
 6. **Kamera.** Pelan hampir sepanjang waktu, mendekat sebelum puncak, melebar sesudahnya. Tiap potongan menjawab: apa yang baru diketahui penonton?
 7. **Balok polos.** Jalankan ketukannya dengan kotak dan trek pandu dari `rakit_sfx.py`. Kalau waktunya sudah terasa di sini, sisanya tinggal dipercantik. `pratinjau_vfx.py` membuatkan video kasarnya dari lembar yang sama.
-8. **Lapisan satu per satu**: bentuk utama, cahaya, permukaan, serpihan, udara, sisa.
-9. **Pulihkan semuanya.** Cahaya, kamera, volume, langit, dan objek, di setiap jalan keluar: selesai, dilewati, mati, dan pindah tempat.
-10. **Versi ringan** untuk HP dan versi "kurangi gerak". Tulis ketukan mana yang tetap ada.
+8. **Panggung 3D** kalau tokohnya ikut berakting atau ada klip contoh: `efek-panggung-3d`. Adegan `studio` di sana contoh dunia yang diganti, benda besar yang dirakit, hening, lalu pulih.
+9. **Lapisan satu per satu**: bentuk utama, cahaya, permukaan, serpihan, udara, sisa.
+10. **Pulihkan semuanya.** Cahaya, kamera, volume, langit, dan objek, di setiap jalan keluar: selesai, dilewati, mati, dan pindah tempat.
+11. **Versi ringan** untuk HP dan versi "kurangi gerak". Tulis ketukan mana yang tetap ada.
 
 ## Contoh jadi
 

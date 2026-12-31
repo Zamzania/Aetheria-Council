@@ -28,7 +28,8 @@ Skill berada di antara pukulan dan ultimate. Tugasnya menjawab tiga pertanyaan d
 6. **Yang bertahan lama harus tenang.** Tameng dan aura menyala penuh 0,3 detik, lalu turun ke 25% sampai kena sesuatu.
 7. **Akhir yang jujur.** Efek padam pada saat fungsinya padam, bukan setengah detik sesudahnya.
 8. **Lembar dan pratinjau per skill** dengan `"kelas": "skill"`, lalu satu lembar kontak berisi puncak semua skill berdampingan.
-9. **Hitung bersama**: semua skill tokoh ini menyala sekaligus, dikali jumlah pemain.
+9. **Di badan tokohnya.** Untuk skill andalan, susun sekali di `efek-panggung-3d`: tangan yang menyebabkannya, cahaya yang mengenai muka dan lantai, dan kamera yang tidak memotong.
+10. **Hitung bersama**: semua skill tokoh ini menyala sekaligus, dikali jumlah pemain.
 
 ## Contoh jadi
 

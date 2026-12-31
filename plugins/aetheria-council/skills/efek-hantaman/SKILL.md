@@ -25,9 +25,10 @@ Satu hit adalah enam hal kecil yang terjadi di waktu yang tepat. Kalau terasa ku
 3. **Bedakan lewat bentuk.** Ringan, berat, kritis, ditahan, dan tangkis harus terbaca dalam hitam putih dan tanpa angka.
 4. **Bahan yang dipukul mengubah hasilnya.** Percikan dan badan bunyinya milik target, serangannya milik senjata. Dua tabel kecil, bukan satu efek per pasangan.
 5. **Lembar pendek per kelas** dengan `"kelas"` yang sesuai, lalu `racik_sfx.py --ragam 4` dan `pratinjau_vfx.py`.
-6. **Beku dipasang per tubuh**, bukan dengan memperlambat seluruh gim, supaya pemain lain tidak ikut berhenti. Percikan dan cahaya tetap jalan.
-7. **Kena banyak musuh sekaligus**: beku tidak dijumlahkan. Bunyi digabung jadi satu yang 2 sampai 3 dB lebih keras dan sedikit lebih rendah.
-8. **Uji dengan tiga puluh hit beruntun.** Yang mengganggu di hit ke-30 dikecilkan sekarang.
+6. **Lihat dalam 3D** untuk kelas berat dan tangkisan: `efek-panggung-3d`, contoh jadinya memang tangkisan. Badan korban yang tetap tegak membatalkan pukulan apa pun.
+7. **Beku dipasang per tubuh**, bukan dengan memperlambat seluruh gim, supaya pemain lain tidak ikut berhenti. Percikan dan cahaya tetap jalan.
+8. **Kena banyak musuh sekaligus**: beku tidak dijumlahkan. Bunyi digabung jadi satu yang 2 sampai 3 dB lebih keras dan sedikit lebih rendah.
+9. **Uji dengan tiga puluh hit beruntun.** Yang mengganggu di hit ke-30 dikecilkan sekarang.
 
 ## Contoh jadi
 

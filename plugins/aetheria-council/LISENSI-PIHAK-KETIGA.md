@@ -153,3 +153,14 @@ Lisensinya: https://creativecommons.org/licenses/by/4.0/
 ## CC0
 
 [bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills) dilepas ke domain publik. Disebut di sini sebagai terima kasih.
+
+Dua tokoh contoh VRoid Studio di [madjin/vrm-samples](https://github.com/madjin/vrm-samples) (`Sakurada_Fumiriya.vrm`, `HairSample_Male.vrm`) bertanda CC0 di data berkasnya. Keduanya tidak disertakan, dan baru diunduh kalau kamu menyiapkan panggung 3D. Gambar contoh di halaman plugin memakai keduanya dengan pakaian buatan sendiri.
+
+## Pustaka yang diambil browser
+
+Tidak disertakan di repo ini. Halaman panggung 3D mengambilnya dari jsDelivr saat dibuka.
+
+| Pustaka | Lisensi | Pemegang hak cipta |
+| --- | --- | --- |
+| [three.js](https://github.com/mrdoob/three.js) 0.188.0 | MIT | Copyright © 2010-2026 three.js authors |
+| [@pixiv/three-vrm](https://github.com/pixiv/three-vrm) 3.7.0 | MIT | Copyright (c) 2019-2026 pixiv Inc. |

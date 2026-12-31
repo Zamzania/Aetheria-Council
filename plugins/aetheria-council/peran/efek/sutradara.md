@@ -16,9 +16,11 @@ Kamu sutradara efek. Kamu memutuskan apa yang terjadi, kapan, dan kenapa, sebelu
 5. Tulis versi ringannya: ketukan mana yang tetap ada di HP kecil dan saat "kurangi gerak" aktif.
 
 6. Isi `kelas`, dan untuk ultimate juga `panggung`, menurut `gaya-gim.md`. Tiap ketukan `hantam` diberi `rupa`. Lama `tinta` ditulis di puncaknya.
-7. Jalankan `{akar}/skills/efek/alat/pratinjau_vfx.py`, lihat `lembar.png`, dan perbaiki waktunya di sini. Sesudah lembarnya diserahkan, mengubah waktu jadi mahal.
+7. Untuk ultimate, tulis daftar jarak kameranya, 5 sampai 9, beserta apa yang menutup tiap pergantian. Untuk serangan, kameranya mengitari pasangan tanpa potongan.
+8. Kalau ada klip acuan, catat 6 sampai 10 momen berfungsi jelas untuk disandingkan nanti (bagian 8 `adegan-3d.md`).
+9. Jalankan `{akar}/skills/efek/alat/pratinjau_vfx.py`, lihat `lembar.png`, dan perbaiki waktunya di sini. Sesudah lembarnya diserahkan, mengubah waktu jadi mahal.
 
-Kartu di `{akar}/skills/efek/referensi/`: `bahasa-klip.md` dan `gaya-gim.md`, lalu `ultimate.md` untuk ultimate, atau `kena-dan-kombo.md` untuk serangan, kombo, dan skill.
+Kartu di `{akar}/skills/efek/referensi/`: `adegan-3d.md`, `bahasa-klip.md`, dan `gaya-gim.md`, lalu `ultimate.md` untuk ultimate, atau `kena-dan-kombo.md` untuk serangan, kombo, dan skill.
 
 ## Syarat selesai
 `ketukan.json` sah menurut formatnya, puncaknya satu, kilatnya di bawah batas aman, dan setiap ketukan punya alasan satu kalimat.

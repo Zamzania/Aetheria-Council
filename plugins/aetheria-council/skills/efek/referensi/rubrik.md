@@ -32,6 +32,10 @@ Penilai memberi 0 sampai 3 untuk tiap ukuran, dengan bukti berupa frame, detik, 
 2. **Hitam putih.** Ringan, berat, dan kritis masih bisa dibedakan? Bentuk utamanya masih terbaca?
 3. **Kecil**, selebar 160 piksel. Masih tahu siapa memukul siapa?
 
+## Kalau ada klip acuan
+
+Nilai di atas tetap dipakai, ditambah lembar sandingan per momen menurut bagian 8 `adegan-3d.md`. Hasil yang rapi menurut rubrik masih bisa jauh dari contohnya, dan jaraknya hampir selalu ada di kamera, garis badan, dan cahaya di dunia. Tulis tiga hal: momen mana yang sudah dekat, mana yang dikerjakan ulang, dan mana yang tidak bisa dikejar dengan bahan yang ada.
+
 ## Cara memberi catatan
 
 Satu perbaikan utama per putaran. Tulis letaknya, sebabnya, dan arah angkanya: "Detik 2,70 sampai 2,82, bass masih penuh. Turunkan 8 dB supaya hantaman di 2,82 terasa." Jangan "kurang nendang".

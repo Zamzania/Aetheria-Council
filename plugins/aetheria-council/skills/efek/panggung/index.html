@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panggung 3D</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #0d0f16; color: #e8ebf5; }
+  body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: 1fr auto; }
+  #layar { display: grid; place-items: center; overflow: hidden; }
+  canvas { max-width: 100%; max-height: calc(100vh - 76px); height: auto !important; aspect-ratio: 16/9; width: auto !important; }
+  #kendali { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 18px; background: #151927; }
+  button, select { font: inherit; color: inherit; background: #242b42; border: 1px solid #3a4467; border-radius: 6px; padding: 8px 14px; min-height: 40px; }
+  button:hover, select:hover { background: #2f3857; }
+  :focus-visible { outline: 2px solid #8fc7ff; outline-offset: 2px; }
+  #putar { display: contents; }
+  #garis { flex: 1 1 260px; accent-color: #8fc7ff; }
+  output { font-variant-numeric: tabular-nums; min-width: 9ch; }
+  #pesan { max-width: min(62ch, 100%); box-sizing: border-box; padding: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+</style>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.7.0/lib/three-vrm.module.js"
+    }
+  }
+</script>
+<body>
+  <main id="layar"><p id="pesan" role="status">Memuat panggung…</p></main>
+  <form id="kendali">
+    <span id="putar" hidden>
+    <button type="button" id="main">Putar</button>
+    <button type="button" id="mundur" aria-label="Mundur satu gambar">−1</button>
+    <button type="button" id="maju" aria-label="Maju satu gambar">+1</button>
+    <input id="garis" type="range" min="0" step="0.0333" value="0" aria-label="Waktu" />
+    <output id="jam">0,00</output>
+    <label>Laju <select id="laju"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option><option value="0.1">0,1×</option></select></label>
+    </span>
+    <label>Adegan <select id="adegan"></select></label>
+  </form>
+  <script type="module">
+    const DAFTAR = ['ultimate', 'kombo', 'giliran', 'studio', 'mulai'];
+    const q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i);
+    const nama = /^[\w-]+$/.test(q.get('a') || '') ? q.get('a') : 'mulai';
+    const kirim = (jalur, isi) => fetch(jalur, { method: 'POST', body: isi });
+    const gagal = (e) => {
+      const t = String((e && e.stack) || e);
+      if (!$('pesan')) return console.error(e);
+      const saran = /\.vrm/.test(t) ? 'Tokohnya belum ada di folder model. Jalankan `panggung_3d.py siapkan` tanpa --tanpa-model, atau pilih adegan studio yang tidak memakainya.' : /import|module|fetch/i.test(t) ? 'Pustaka 3D-nya gagal diambil. Periksa internetnya, atau buka dengan --pustaka <folder node_modules>.' : 'Ada yang salah di berkas adegannya.';
+      $('pesan').textContent = 'Panggungnya belum bisa dibuka. ' + saran + '\n\n' + t.split('\n')[0];
+      if (q.has('rekam')) kirim('galat', t.slice(0, 4000));
+    };
+    addEventListener('error', (e) => gagal(e.error || e.message));
+    addEventListener('unhandledrejection', (e) => gagal(e.reason));
+    for (const d of new Set([...DAFTAR, nama])) $('adegan').add(new Option(d, d, false, d === nama));
+    $('adegan').onchange = (e) => (location.search = '?a=' + e.target.value);
+    $('kendali').hidden = q.has('rekam');
+    try {
+      const w = +q.get('w') || 1280, h = Math.round((w * 9) / 16);
+      const { buat, AKHIR } = await import(`./adegan/${nama}.js`);
+      const A = await buat({ w, h }), layar = A.pg.R.domElement;
+      $('pesan').remove();
+      $('layar').append(layar);
+      if (q.has('rekam')) {
+        const { waktu } = await (await fetch('kerja.json')).json();
+        for (const [i, t] of waktu.entries()) {
+          A.ke(t);
+          const b = await new Promise((s) => layar.toBlob(s, 'image/jpeg', 0.94));
+          const r = await kirim(`gambar/${i}`, b);
+          if (!r.ok) throw new Error('gambar ' + i + ' ditolak');
+        }
+        await kirim('selesai', '');
+      } else {
+        let t = +q.get('t') || 0, jalan = false, lalu = 0;
+        const gambar = () => { A.ke(t); $('garis').value = t; $('jam').value = t.toFixed(2).replace('.', ',') + ' / ' + AKHIR.toFixed(1).replace('.', ','); };
+        const pindah = (x) => { jalan = false; $('main').textContent = 'Putar'; t = Math.min(AKHIR, Math.max(0, x)); gambar(); };
+        const putar = (s) => { if (!jalan) return; t += Math.min(0.1, (s - lalu) / 1000) * +$('laju').value; lalu = s; if (t > AKHIR) t = 0; gambar(); requestAnimationFrame(putar); };
+        $('garis').max = AKHIR;
+        $('garis').oninput = (e) => pindah(+e.target.value);
+        $('maju').onclick = () => pindah(t + 1 / 30);
+        $('mundur').onclick = () => pindah(t - 1 / 30);
+        $('main').onclick = () => { jalan = !jalan; $('main').textContent = jalan ? 'Jeda' : 'Putar'; if (jalan) { lalu = performance.now(); requestAnimationFrame(putar); } };
+        $('putar').hidden = false;
+        gambar();
+      }
+    } catch (e) { gagal(e); }
+  </script>
+</body>
+</html>

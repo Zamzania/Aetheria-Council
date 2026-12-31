@@ -116,11 +116,17 @@ class Pandu(unittest.TestCase):
 class Kilat(unittest.TestCase):
     def test_hitung_kilat(self):
         fps = 30
-        t = np.full(fps * 2, 0.2)
+        layar = np.full((fps * 2, 18, 32), 0.2, np.float32)
         for i in range(5):
-            t[i * 6 + 2:i * 6 + 4] = 0.9
-        self.assertGreater(bedah_klip.kilatan(t, fps)[1], 3)
-        self.assertEqual(bedah_klip.kilatan(np.full(60, 0.4), fps)[1], 0)
+            layar[i * 6 + 2:i * 6 + 4] = 0.9
+        self.assertGreater(bedah_klip.kilatan(layar, fps)[1], 3)
+        sudut = np.full_like(layar, 0.2)
+        sudut[:, :6, :8] = layar[:, :6, :8]             # seperduabelas layar: bukan kilat umum
+        self.assertEqual(bedah_klip.kilatan(sudut, fps)[1], 0)
+        # separuh naik saat separuh turun: rata-rata layarnya diam, tapi tetap kilat
+        silang = np.where(np.arange(32) < 16, layar, 1.1 - layar)
+        self.assertGreater(bedah_klip.kilatan(silang, fps)[1], 3)
+        self.assertEqual(bedah_klip.kilatan(np.full((60, 18, 32), 0.4), fps)[1], 0)
 
 
 def jalan(modul, *arg):

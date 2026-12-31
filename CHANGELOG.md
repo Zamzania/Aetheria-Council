@@ -1,5 +1,15 @@
 # Perubahan
 
+## 31 Desember 2026, panggung 3D
+
+- Skill baru `efek-panggung-3d`, jadi 86 skill. Jurus disusun sebagai adegan 3D: pose tokoh yang ditulis dari letak tangan dan kaki, kain yang bergerak sendiri, kamera, cahaya yang mengenai badan dan lantai, 14 jenis efek, gambar tinta, dan dunia yang dibalik warnanya.
+- Alat baru `panggung_3d.py`: menyiapkan panggung, membukanya di browser, menggambar lembar frame, menyandingkannya dengan klip contoh, dan merekam video. Lima adegan jadi ikut terpasang, dari satu tebasan sampai ultimate 9 detik.
+- Dua kartu baru. `adegan-3d.md` memuat hasil bedah ulang 13 klip: jarak kamera, garis badan, kain, cahaya, tujuh lapisan ledakan, dan cara menyandingkan per momen. `panggung-3d.md` cara memakai panggungnya dan memindahkannya ke Roblox, Godot, Unity, atau Unreal.
+- Delapan skill efek lama dan ketiga peran efek sekarang mulai dari kamera dan badan, dan hasilnya disandingkan dengan klip contoh paling sedikit dua putaran. Penilai mengembalikan hasil kalau ada momen yang nilainya nol.
+- `bedah_klip.py` menghitung kilat per petak layar, bukan rata-rata seluruh layar. Cara lama melewatkan latar yang berganti pola tanpa mengubah rata-rata terangnya.
+- Gambar contoh di halaman plugin diganti dengan frame dari panggung 3D.
+- Beban diam tetap 1.310 token. Misi ultimate naik sekitar 1 sampai 2 persen, di luar gambar sandingan yang dilihat.
+
 ## 31 Desember 2026, efek sekelas gim besar
 
 - Tujuh skill efek baru, jadi 85 skill: `efek-ultimate`, `efek-skill`, `efek-kombo`, `efek-hantaman`, `efek-tinta`, `efek-tekstur`, dan `efek-sfx-jurus`. Hit, kombo, dan skill dikerjakan seteliti ultimate, dan rubriknya sekarang menilainya begitu.

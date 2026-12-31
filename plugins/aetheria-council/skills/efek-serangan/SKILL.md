@@ -27,7 +27,8 @@ Efek yang dilihat ratusan kali per jam harus cepat, jelas, dan pergi. Yang megah
 6. **Tidak menutupi.** Lawan, tanda bahaya, dan badan pemain tetap terlihat di puncaknya. Asap rendah dan di belakang.
 7. **Sentuh dunia.** Cahaya sekejap ke lantai, debu searah pukulan, bekas yang hilang dalam 1 sampai 2 detik.
 8. **Kelas berat.** Ringan, berat, kritis harus beda bentuk, bukan beda ukuran.
-9. **Biaya.** Kalikan dengan jumlah pemain. Efek pemain lain memakai versi separuh.
+9. **Lihat di badan yang bergerak.** Adegan `mulai` di `efek-panggung-3d` memang satu tebasan utuh: ganti posenya, warnanya, dan bahannya, lalu lihat per frame.
+10. **Biaya.** Kalikan dengan jumlah pemain. Efek pemain lain memakai versi separuh.
 
 ## Contoh jadi
 

@@ -23,8 +23,8 @@ Setengah lusin gambar yang lewat dalam seperlima detik. Tidak ada yang sempat me
 1. **Tulis ceritanya dalam satu baris.** Tenaga datang, menyentuh, menembus, meledak, reda. Tiap gambar satu kata kerja.
 2. **Pilih jumlah** dari berat kejadiannya: 2 sampai 3 untuk hantaman berat, 5 sampai 10 untuk ultimate.
 3. **Pilih bentuk** dari kosakata di bagian 2 `tinta.md`. Bentuk yang bertetangga harus beda jenis.
-4. **Kunci polaritas.** Hitam dulu beberapa gambar, putih sekali, selesai. Warna efek di satu atau dua gambar.
-5. **Buat bahannya** dengan `lukis_vfx.py tinta`, beserta `--siluet`. Coba tiga `--benih`, lihat `lembar.png`.
+4. **Kunci polaritas.** Hitam dulu beberapa gambar, putih sekali, selesai. Garis latarnya mengalir dalam satu babak, bukan diacak ulang tiap gambar: latar yang berganti total juga terhitung kilat. Warna efek di satu atau dua gambar.
+5. **Buat bahannya.** Kalau adegannya 3D, paksa adegan itu sendiri jadi dua warna dengan kamera yang tetap bergerak (`tinta: 1` di `efek-panggung-3d`, atau pass layar penuh di mesinnya). Kalau tidak, `lukis_vfx.py tinta`, beserta `--siluet`. Coba tiga `--benih`, lihat `lembar.png`.
 6. **Buang yang lemah.** Lima gambar kuat mengalahkan delapan yang rata. Yang paling kuat ditahan dua frame.
 7. **Gambar ulang satu.** Satu gambar yang memuat motif tokohnya dibuat khusus: bentuk itu yang tidak dimiliki jurus lain.
 8. **Sambungkan ke kedua sisinya**: satu frame berwarna sebelum tinta, satu frame gelap berwarna sesudahnya.
