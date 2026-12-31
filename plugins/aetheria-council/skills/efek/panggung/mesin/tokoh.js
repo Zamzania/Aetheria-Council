@@ -345,7 +345,7 @@ export class Tokoh {
   _busana() {
     const g = this.gaya,
       L = this.lain;
-    const buat = (k, terang, gelap, dT, dG, peta, peta2) => {
+    const buat = (k, terang, gelap, dT, dG, peta, peta2, tebal = 0.03) => {
       for (const [sisi, t, gl, p] of [
         [THREE.FrontSide, terang, gelap, peta],
         [THREE.BackSide, dT, dG, peta2],
@@ -359,6 +359,13 @@ export class Tokoh {
         m.userData.dasarEmisi = C(0);
         m.userData.dasarKuat = 1;
         this.mt.push(m);
+        // sisi luar kain menang beberapa sentimeter dari badan, kain di bawahnya, dan lapisan dalamnya sendiri, jadi tembusan kecil tidak terlihat (selendang dikecualikan: kedua sisinya bisa menghadap luar)
+        m.polygonOffset = true;
+        o.onBeforeRender = (_, __, kam) => {
+          const d = Math.max(0.3, kam.position.distanceTo(k.g.boundingSphere.center));
+          m.polygonOffsetUnits =
+            ((-kam.near * (sisi === THREE.FrontSide || tebal > 0.06 ? tebal : tebal - 0.15)) / (d * d)) * 16777216;
+        };
       }
     };
     const tepi = '#' + g.tepi.toString(16).padStart(6, '0');
@@ -407,7 +414,7 @@ export class Tokoh {
       v.applyQuaternion(this.hasil.q.upperChest).add(this.hasil.p.upperChest);
       return this.keDunia(v);
     };
-    buat(this.bahu, g.dalam, g.dalamGelap, g.jubah, g.jubahGelap, petaTepi(0, tepi, { lebar: 20 }), null);
+    buat(this.bahu, g.dalam, g.dalamGelap, g.jubah, g.jubahGelap, petaTepi(0, tepi, { lebar: 20 }), null, 0.055);
     // syal: lilitan di leher dan dua ekor panjang
     const lilit = new THREE.TorusGeometry(0.074, 0.034, 10, 28);
     lilit.rotateX(Math.PI / 2);
@@ -451,6 +458,7 @@ export class Tokoh {
         g.syalGelap,
         petaTepi(0, tepi, { samping: false, lebar: 26, jarak: 22 }),
         petaTepi(0, tepi, { samping: false, lebar: 26, jarak: 22 }),
+        0.08,
       );
       return k;
     });
@@ -594,12 +602,16 @@ export class Tokoh {
     }
     kaps.push([T('hips'), T('chest'), 0.135]);
     const kb = [
-      [T('hips'), T('upperChest'), 0.13],
-      [T('leftUpperArm'), T('leftLowerArm'), 0.066],
-      [T('leftLowerArm'), T('leftHand'), 0.052],
-      ...kaps.slice(0, 4),
+      [T('hips'), T('upperChest'), 0.15],
+      [T('leftUpperArm'), T('leftLowerArm'), 0.07],
+      [T('leftLowerArm'), T('leftHand'), 0.055],
+      ...kaps.slice(0, 4).map(([a, b, R], i) => [a, b, R + (i % 2 ? 0.05 : 0.085)]),
     ];
-    const ks = [[T('spine'), T('upperChest'), 0.125], [T('upperChest'), T('neck'), 0.09], ...kaps];
+    const ks = [
+      [T('hips'), T('upperChest'), 0.165],
+      [T('upperChest'), T('neck'), 0.1],
+      ...kaps.slice(0, 4).map(([a, b, R], i) => [a, b, R + (i % 2 ? 0.1 : 0.12)]),
+    ];
     this.jubah.langkah(dt, this.jJubah, angin, kaps, this.lantai ?? 0);
     this.bahu.langkah(dt, this.jBahu, angin, kb, this.lantai ?? 0);
     for (const k of this.syal) k.langkah(dt, k.j, angin, ks, this.lantai ?? 0);

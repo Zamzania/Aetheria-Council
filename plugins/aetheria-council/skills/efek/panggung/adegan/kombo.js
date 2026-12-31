@@ -1,4 +1,5 @@
-// Gerak main tanpa potongan: menerjang, tiga tebasan yang bersambung, tangkisan, lalu skill.
+// Gerak main tanpa potongan, versi kedua: menerjang, tiga tebasan yang bersambung, tangkisan, lalu skill dengan hujan bilah.
+// Waktu di dalam berkas ini waktu gerak. `ketuk` memetakannya ke ketukan 0,4 detik, jadi tiap kena jatuh tepat di ketukan musik.
 import * as THREE from 'three';
 import { siapkan, putar, CAHAYA } from './dasar.js';
 import { Kamera, denyut } from '../mesin/kamera.js';
@@ -19,9 +20,29 @@ import {
   BilahCahaya,
   lembut,
 } from '../mesin/efek.js';
-export const AKHIR = 7.4,
-  KENA = [0.74, 1.14, 1.62, 2.42, 5.02],
-  TANGKIS = 2.42;
+import { Gumpal, Semburat, Kubah, Runtuh, Kawah } from '../mesin/megah.js';
+export const AKHIR = 8,
+  KENA = [0.8, 1.2, 1.6, 2.4, 3.2, 5.2],
+  TANGKIS = 2.4;
+// [waktu di video, waktu gerak]
+const PETA = [
+  [0, 0],
+  [0.8, 0.74],
+  [1.2, 1.14],
+  [1.6, 1.62],
+  [2.4, 2.42],
+  [3.2, 3.16],
+  [4, 3.95],
+  [5.2, 5.02],
+  [8, 7.6],
+];
+export const ketuk = (t) => {
+  let i = 0;
+  while (i < PETA.length - 2 && PETA[i + 1][0] <= t) i++;
+  const [a, x] = PETA[i],
+    [b, y] = PETA[i + 1];
+  return x + ((y - x) * (t - a)) / (b - a);
+};
 const ES = 0x6fc4ff,
   EMAS = 0xffc060,
   JGA = 0xff7a28;
@@ -344,7 +365,7 @@ export async function buat({ w, h }) {
       fL: [0.12, 0, 0.18],
       marah: 0.2,
     },
-    { t: 7.4, e: 'l' },
+    { t: 7.7, e: 'l' },
   ]);
   const bS = {
     h: [0, -0.14, 0],
@@ -465,8 +486,10 @@ export async function buat({ w, h }) {
       fR: [-0.2, 0.25, 0.2],
       fL: [0.2, 0.4, 0.3],
     },
-    { t: 5.5, e: 'o2', akar: [0, 0.5, -3.2], p: [-60, 0, 0] },
-    { t: 7.4, e: 'l' },
+    { t: 5.38, e: 'o2', akar: [-0.6, 1.3, -4.6], p: [-70, 0, 20] },
+    { t: 5.76, e: 'l', akar: [-1.35, 1.5, -7.9], p: [-96, 10, 30] },
+    { t: 5.82, e: 'o2', p: [6, 0, 0], k: [24, 0, 0], akar: [-1.4, 1.5, -8.0] },
+    { t: 7.7, e: 'l' },
   ]);
   const bilah = (t) => A.bilahDi(lakonA, t),
     ujung = (t) => bilah(t).ujung,
@@ -488,11 +511,11 @@ export async function buat({ w, h }) {
           { t: 0.5, o: [22, 4.6, 1.3, 0, 1.1, 0], fov: 58, r: 0, e: 's' },
           { t: 0.74, o: [34, 3.7, 1.25, 0, 1.1, 0], fov: 50, r: -2, e: 'i2' },
           { t: 0.86, o: [38, 3.5, 1.25, 0, 1.1, 0], fov: 49, r: -2, e: 'l' },
-          { t: 1.14, o: [62, 3.6, 1.0, 0, 1.1, 0], fov: 50, r: 2, e: 's' },
-          { t: 1.5, o: [84, 4.1, 1.5, 0, 1.0, 0], fov: 50, r: 0, e: 's' },
-          { t: 1.62, o: [90, 3.9, 1.6, 0, 1.0, 0], fov: 48, e: 'i2' },
-          { t: 2.0, o: [108, 4.5, 1.5, 0, 1.0, 0], fov: 50, e: 'o2' },
-          { t: 2.36, o: [118, 3.9, 1.1, 0, 1.1, 0], fov: 48, e: 's' },
+          { t: 1.14, o: [50, 3.6, 1.0, 0, 1.1, 0], fov: 50, r: 2, e: 's' },
+          { t: 1.5, o: [62, 4.1, 1.5, 0, 1.0, 0], fov: 50, r: 0, e: 's' },
+          { t: 1.62, o: [66, 3.9, 1.6, 0, 1.0, 0], fov: 48, e: 'i2' },
+          { t: 2.0, o: [78, 4.5, 1.5, 0, 1.0, 0], fov: 50, e: 'o2' },
+          { t: 2.36, o: [88, 3.9, 1.1, 0, 1.1, 0], fov: 48, e: 's' },
           { t: 2.52, o: [82, 2.55, 1.05, 0, 1.28, 0.12], fov: 44, r: -8, e: 'o3' },
           { t: 3.02, o: [74, 2.25, 1.0, 0, 1.32, 0.16], fov: 42, r: -6, e: 'l' },
           { t: 3.18, o: [70, 3.6, 1.2, 0, 1.1, 0], fov: 50, r: 0, e: 'o2' },
@@ -500,9 +523,10 @@ export async function buat({ w, h }) {
           { t: 4.5, o: [36, 7.0, 0.4, 0, 1.85, 0.3], fov: 60, r: 2, e: 's' },
           { t: 4.9, o: [28, 6.0, 0.7, 0, 1.3, 0.1], fov: 58, r: 0, e: 'i2' },
           { t: 5.02, o: [24, 5.2, 1.0, 0, 1.0, -0.4], fov: 58, e: 'l' },
-          { t: 5.4, o: [22, 6.4, 1.5, 0, 1.2, -0.6], fov: 56, e: 'o3' },
-          { t: 6.4, o: [6, 5.4, 1.25, 0, 1.15, 0], fov: 48, e: 's' },
-          { t: 7.4, o: [-4, 5.0, 1.2, 0, 1.2, 0], fov: 46, e: 's' },
+          { t: 5.4, o: [22, 7.4, 1.35, 0, 1.7, -1.0], fov: 60, e: 'o3' },
+          { t: 5.95, o: [17, 7.6, 1.35, 0, 1.7, -1.0], fov: 59, e: 'l' },
+          { t: 6.75, o: [4, 5.6, 1.2, 0, 1.2, 0], fov: 49, e: 's' },
+          { t: 7.7, o: [-7, 4.9, 1.2, 0, 1.25, 0], fov: 45, e: 's' },
         ],
       },
     ],
@@ -512,7 +536,10 @@ export async function buat({ w, h }) {
       [1.62, 0.9, 0.28],
       [2.42, 1.7, 0.35],
       [3.16, 0.6, 0.2],
-      [5.02, 2.6, 0.7],
+      [5.02, 2.6, 0.5],
+      [5.39, 1.0, 0.35],
+      [5.76, 1.5, 0.4],
+      [4.0, 0.3, 0.9],
     ],
   );
   // ---- terjangan
@@ -568,7 +595,7 @@ export async function buat({ w, h }) {
       putar: o.pt ?? 0.5,
       runcing: 60,
       kuat: 1.9,
-      pendar: 0.6,
+      pendar: o.pd ?? 0.28,
     });
     E.buat(Percikan, {
       t,
@@ -598,7 +625,7 @@ export async function buat({ w, h }) {
       berat: 9,
       seed: t * 7,
     });
-    E.buat(Lampu, { t, lama: 0.28, pusat: [p[0], p[1] + 0.2, p[2] + 0.4], kuat: o.l ?? 26, warna: ES });
+    E.buat(Lampu, { t, lama: 0.28, pusat: [p[0], p[1] + 0.2, p[2] + 0.4], kuat: o.l ?? 13, warna: ES });
   };
   E.buat(Tebasan, {
     t: 0.655,
@@ -659,7 +686,7 @@ export async function buat({ w, h }) {
     badan: EMAS,
     ujung: JGA,
   });
-  kena(1.62, [0, 1.1, -0.35], [0.3, 0.4, -1], { b: 3.4, n: 110, l: 40 });
+  kena(1.62, [0, 1.1, -0.35], [0.3, 0.4, -1], { b: 3.4, n: 110, l: 34, pd: 0.5 });
   E.buat(Cincin, { t: 1.6, lama: 0.45, pusat: [0, 0.04, 0.95], R: 3.6, tebal: 0.03, warna: ES, kuat: 1.2 });
   E.buat(Asap, {
     t: 1.6,
@@ -1043,6 +1070,284 @@ export async function buat({ w, h }) {
     pj: 0.03,
     kuat: 1.4,
   });
+  // ---- yang membuatnya lebih megah: semburat di tiap kena, tameng api di tangkisan, lingkar bilah ketiga, ledakan bervolume, tiang belakang runtuh
+  const R1 = E.buat(Runtuh, {
+      t: 5.76,
+      dunia: D,
+      pusat: [-1.7, 0, -9],
+      arah: [0.95, 0, 0.35],
+      tinggi: 7,
+      patah: 1.6,
+      seed: 5,
+    }),
+    R2 = E.buat(Runtuh, { t: 99, dunia: D, pusat: [3.6, 0, -8.4], tinggi: 7, seed: 8 });
+  for (const [t, p, b, pl] of [
+    [0.74, [-0.05, 1.25, -0.05], 3.4, 'biru'],
+    [1.14, [0, 1.35, -0.3], 3.6, 'biru'],
+    [1.62, [0, 1.1, -0.45], 5.0, 'biru'],
+    [3.16, [0, 1.4, -0.1], 4.6, 'biru'],
+  ])
+    E.buat(Semburat, {
+      t,
+      lama: 0.26,
+      pusat: p,
+      besar: b,
+      palet: pl,
+      rusuk: 1.7,
+      terang: 2.2,
+      gelap: 0.55,
+      dingin: 12,
+      mekar: 26,
+      seed: t * 0.7,
+      maju: 0.3,
+    });
+  E.buat(Gumpal, {
+    t: 1.62,
+    lama: 0.7,
+    pusat: [0, 0.5, 0.6],
+    ukuran: [3.4, 0.8, 3.4],
+    bentuk: 'cincin',
+    palet: 'debu',
+    pendar: 0,
+    suhu: () => 0.42,
+    mekar: 5,
+    terang: 1,
+    rapat: 3,
+    tonjol: 0.4,
+    seed: 0.3,
+    mulaiKikis: 0.2,
+    tepi: 0,
+  });
+  E.buat(Semburat, {
+    t: 2.42,
+    lama: 0.5,
+    pusat: TP(2.42).toArray(),
+    besar: 7.5,
+    palet: 'api',
+    rusuk: 1.4,
+    terang: 2.4,
+    gelap: 0.7,
+    dingin: 6,
+    seed: 0.9,
+    maju: 0.2,
+  });
+  E.buat(Kubah, {
+    t: 2.44,
+    lama: 0.62,
+    pusat: [0, 1.2, 0.75],
+    R0: 0.5,
+    R: 3.4,
+    palet: 'api',
+    kuat: 0.75,
+    terang: 1.7,
+    lantai: 0.0,
+  });
+  E.buat(BilahCahaya, {
+    t: 4.28,
+    lama: 0.76,
+    n: 20,
+    pusat: [0, 0, -0.45],
+    R: 4.4,
+    jeda: 0.018,
+    besar: 1.7,
+    condong: 0.22,
+    fase: 0.1,
+    kuat: 0.8,
+    dari: 11,
+  });
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * 6.283 + 0.1;
+    E.buat(Asap, {
+      t: 4.41 + i * 0.036,
+      n: 3,
+      pusat: [Math.sin(a) * 4.4, 0.05, -0.45 + Math.cos(a) * 4.4],
+      R: 0.15,
+      laju: [0.6, 1.8],
+      besar: 0.8,
+      lama: 0.7,
+      naik: 0.6,
+      w1: 0xaed4ff,
+      w2: 0x5a7ec8,
+      w3: 0x2a3470,
+      kuat: 0.6,
+      seed: i,
+    });
+  }
+  E.buat(Semburat, {
+    t: 5.02,
+    lama: 0.5,
+    pusat: P,
+    besar: 17,
+    palet: 'biru',
+    rusuk: 1.2,
+    terang: 2.3,
+    gelap: 0.8,
+    dingin: 7,
+    seed: 0.27,
+    maju: 0.8,
+  });
+  E.buat(Gumpal, {
+    t: 5.02,
+    lama: 1.15,
+    pusat: [0, 1.0, -1.0],
+    R: 2.5,
+    palet: [0x10164a, 0x2b2aa0, 0x2f86ff, 0x9fe6ff, 0xffffff],
+    dingin: 3.4,
+    mekar: 11,
+    terang: 2.1,
+    rapat: 1.1,
+    seed: 0.37,
+    mulaiKikis: 0.34,
+  });
+  E.buat(Gumpal, {
+    t: 5.05,
+    lama: 1.8,
+    pusat: [0, 0.95, -0.55],
+    ukuran: [8.5, 1.8, 8.5],
+    bentuk: 'cincin',
+    palet: 'debu',
+    pendar: 0.1,
+    suhu: (um) => 0.46 - 0.2 * um,
+    mekar: 2.6,
+    terang: 1.1,
+    rapat: 3.2,
+    tonjol: 0.36,
+    seed: 0.6,
+    mulaiKikis: 0.35,
+    tepi: 0,
+  });
+  E.buat(Kubah, { t: 5.02, lama: 0.6, pusat: [0, 0.4, -0.55], R: 8.5, palet: 'biru', kuat: 0.8, terang: 1.8 });
+  E.buat(Kawah, { t: 5.02, pusat: [0, 0, -0.75], R: 3.5, laju: 40, lewati: (x, z) => z > 0.9 && Math.abs(x) < 1.6 });
+  // lingkar bilah pecah berurutan ke luar, satu tiap setengah ketukan
+  for (const [t, R, n, b] of [
+    [5.2, 2.5, 8, 1.05],
+    [5.39, 4.4, 11, 1.25],
+  ])
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.283 + t,
+        x = Math.sin(a) * R,
+        z = -0.45 + Math.cos(a) * R;
+      if (z > 2.4) continue;
+      E.buat(Gumpal, {
+        t: t + (i % 3) * 0.02,
+        lama: 0.6,
+        pusat: [x, 0.75, z],
+        R: b,
+        palet: 'biru',
+        dingin: 6,
+        mekar: 13,
+        terang: 1.9,
+        rapat: 1.2,
+        seed: (i * 0.31 + t) % 1,
+        mulaiKikis: 0.25,
+      });
+      if (i % 2)
+        E.buat(Tiang, {
+          t,
+          lama: 0.4,
+          pusat: [x, 0, z],
+          R: 0.05,
+          tinggi: 26,
+          kuat: 1.3,
+          masuk: 0.08,
+          pangkat: 1.2,
+          warna: 0x7fc4ff,
+        });
+    }
+  E.buat(Pecahan, {
+    t: 5.2,
+    n: 120,
+    kristal: true,
+    pusat: [0, 1, -0.45],
+    R: 3.4,
+    tinggi: 1.4,
+    arah: [0, 1, 0],
+    sebar: 0.9,
+    laju: [2, 9],
+    besar: 0.3,
+    lama: 1.3,
+    berat: 5,
+    warna: 0x9fd4ff,
+    pijar: 0x3f9dff,
+    kPijar: 1.0,
+  });
+  E.buat(Cincin, { t: 5.39, lama: 0.6, pusat: [0, 0.06, -0.55], R: 10, tebal: 0.03, warna: 0x9fd4ff, kuat: 1 });
+  // lawan menghantam tiang belakang
+  E.buat(Semburat, {
+    t: 5.76,
+    lama: 0.4,
+    pusat: [-1.5, 1.9, -8.2],
+    besar: 7,
+    palet: 'emas',
+    rusuk: 1.4,
+    terang: 2.1,
+    gelap: 0.6,
+    dingin: 8,
+    seed: 0.71,
+    maju: 0.3,
+  });
+  E.buat(Percikan, {
+    t: 5.76,
+    n: 110,
+    pusat: [-1.5, 1.9, -8.1],
+    laju: [3, 14],
+    lama: 0.7,
+    besar: 0.045,
+    berat: 9,
+    warna: 0xffa04a,
+    warna2: 0xffe0a0,
+    kuat: 1.7,
+  });
+  E.buat(Pecahan, {
+    t: 5.76,
+    n: 60,
+    pusat: [-1.6, 1.8, -8.4],
+    R: 0.5,
+    arah: [0.2, 0.5, 1],
+    sebar: 0.8,
+    laju: [2, 8],
+    besar: 0.3,
+    lama: 1.6,
+    berat: 10,
+    warna: 0x9a8a80,
+  });
+  E.buat(Gumpal, {
+    t: 5.76,
+    lama: 1.4,
+    pusat: [-1.7, 1, -9],
+    R: 2.4,
+    palet: 'debu',
+    pendar: 0,
+    suhu: (um) => 0.5 - 0.18 * um,
+    mekar: 4,
+    terang: 1,
+    rapat: 1.5,
+    tonjol: 0.5,
+    seed: 0.18,
+    mulaiKikis: 0.25,
+    tepi: 0,
+  });
+  E.buat(Lampu, { t: 5.76, lama: 0.6, pusat: [-1.2, 2, -7.4], kuat: 36, warna: 0xffb060 });
+  for (const [i, l] of R1.L.entries())
+    if (l.jatuh && i % 2 === 0) {
+      const p = R1.di(i);
+      E.buat(Asap, {
+        t: R1.kapan(i),
+        n: 8,
+        pusat: [p.x, 0.1, p.z],
+        R: 0.6,
+        laju: [1.2, 3.2],
+        besar: 1.4,
+        lama: 1.1,
+        naik: 0.8,
+        w1: 0xf0dccf,
+        w2: 0xb3948f,
+        w3: 0x6c5560,
+        kuat: 0.55,
+        seret: 2.6,
+        seed: i,
+      });
+    }
   const angin = (t, p, w) => {
     const g = Math.sin(p.y * 3.1 + t * 7 + p.x * 2) * 0.5 + Math.sin(p.z * 4.3 - t * 5) * 0.5;
     if (t < 0.62) w.set(g * 4, 2, 15 + g * 5);
@@ -1055,6 +1360,7 @@ export async function buat({ w, h }) {
   };
   const tiap = (t, s) => {
     D.pilih('senja');
+    D.uP.tiup.value = 1.2 * denyut(t, 5.08, 1, 1.4) + 0.4 * denyut(t, 1.62, 0.5);
     const c = lembut(3.5, 3.95, t) * (1 - lembut(5.3, 6.1, t));
     const g = lembut(2.42, 2.5, t) * (1 - lembut(3.0, 3.14, t));
     D.cahaya(...CAHAYA.senja);
@@ -1068,7 +1374,7 @@ export async function buat({ w, h }) {
       0,
       0.4,
       t < 5 ? 1.2 + 4 * ((t * 1.0) % 1) : Math.max(0, t - 5.02) * 13,
-      t < 5 ? kl * 0.7 : 2 * Math.exp(-(t - 5.02) * 2.6),
+      t < 5 ? kl * 0.4 : 2 * Math.exp(-(t - 5.02) * 2.6),
     );
     D.uF.retakP.value.set(
       0,
@@ -1077,6 +1383,19 @@ export async function buat({ w, h }) {
       t >= 5.02 ? 1.5 * Math.exp(-(t - 5.02) * 1.5) + 0.02 : 0,
     );
     D.uF.wRetak.value.set(0.35, 0.95, 2.3);
+    {
+      const e = t - 5.02,
+        k = e < 0 ? 0 : Math.max(0, 1 - e / 1.5);
+      D.uF.cat.value.set(
+        0,
+        -0.55,
+        2 + 6.5 * (1 - Math.exp(-Math.max(0, e) * 6)),
+        k * (0.5 + 0.5 * Math.exp(-Math.max(0, e) * 2)),
+      );
+      D.uF.wC1.value.set(0.01, 0.016, 0.075);
+      D.uF.wC2.value.set(0.04, 0.13, 0.62);
+      D.uF.wC3.value.set(0.3, 0.7, 1.7).multiplyScalar(Math.exp(-Math.max(0, e - 0.3) * 1.2));
+    }
     D.uD.hembus.value.set(0, -0.5, t < 5.02 ? 1.1 : 2.6, t < 5.02 ? (t > 1.6 ? 1.6 : -1) : 5.02);
     const siluet =
       (t < 0.6 ? 0.85 * (1 - lembut(0.42, 0.6, t)) : 0) +
@@ -1089,7 +1408,7 @@ export async function buat({ w, h }) {
       kb * 4.5 + 0.25 + g * 1.6 + denyut(t, 5.02, 0.5) * 5,
       kb * 0.35 + denyut(t, 5.02, 0.4) * 0.8,
     );
-    B.lihat(t < 5.62);
+    B.lihat(t < 6.3);
     A.pedang.userData.garis.material.color
       .copy(A.pedang.userData.warna)
       .multiplyScalar(1.3 + 2 * c + denyut(t, 2.42, 0.6) * 2);
@@ -1102,8 +1421,8 @@ export async function buat({ w, h }) {
       rana: 0.7,
       pusat: pt.slice(0, 2),
       pisah: 0.0025 + 0.005 * ks + 0.03 * denyut(t, 2.42, 0.3) + 0.028 * denyut(t, 5.02, 0.4),
-      pusar: 0.04 * terj + 0.05 * ks + 0.22 * denyut(t, 2.42, 0.22) + 0.34 * denyut(t, 5.02, 0.28),
-      redup: Math.max(0.16, 0.8 * g, 0.6 * c) + 0.12 * ks + 0.3 * denyut(t, 5.02, 0.6),
+      pusar: 0.04 * terj + 0.03 * ks + 0.22 * denyut(t, 2.42, 0.22) + 0.34 * denyut(t, 5.02, 0.28),
+      redup: Math.max(0.3 * (1 - lembut(3.4, 4.2, t)), 0.16, 0.8 * g, 0.6 * c) + 0.3 * denyut(t, 5.02, 0.6),
       wRedup: g > 0.1 ? [0.015, 0.008, 0.02] : [0.012, 0.012, 0.05],
       kilat: 0.45 * denyut(t, 2.42, 0.07) + 0.6 * denyut(t, 5.02, 0.08),
       wKilat: t < 3 ? [1, 0.92, 0.8] : [0.85, 0.95, 1],
@@ -1111,19 +1430,28 @@ export async function buat({ w, h }) {
     };
     // dua gambar tinta pada tangkisan, dua pada hantaman skill
     if (t >= 2.42 && t < 2.485)
-      Object.assign(o, { tinta: 1, balik: t < 2.452 ? 1 : 0, benih: 3, laju: 0, ambang: 0.3, wAksen: [1, 0.42, 0.08] });
+      Object.assign(o, {
+        kilat: 0,
+        tinta: 1,
+        balik: t < 2.452 ? 1 : 0,
+        benih: 3,
+        laju: 0,
+        ambang: 0.3,
+        wAksen: [1, 0.42, 0.08],
+      });
     if (t >= 5.02 && t < 5.085)
       Object.assign(o, {
+        kilat: 0,
         tinta: 1,
-        balik: t < 5.052 ? 0 : 1,
+        balik: 1,
         benih: t < 5.052 ? 21 : 33,
         laju: 0,
         ambang: 0.34,
-        wTinta: t < 5.052 ? [0, 0, 0] : [0.02, 0.08, 0.32],
+        wTinta: t < 5.052 ? [0, 0, 0] : [0.006, 0.02, 0.11],
       });
     pg.atur(o);
   };
-  return putar({
+  const P2 = putar({
     ...X,
     kam,
     lakonA,
@@ -1133,4 +1461,5 @@ export async function buat({ w, h }) {
     lompat: [],
     tiap,
   });
+  return { ...P2, ke: (t) => P2.ke(ketuk(t)) };
 }

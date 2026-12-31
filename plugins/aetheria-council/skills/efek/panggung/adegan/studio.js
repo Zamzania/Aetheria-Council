@@ -5,6 +5,7 @@ import { Dunia } from '../mesin/dunia.js';
 import { Kamera, denyut } from '../mesin/kamera.js';
 import { V, MUDAH } from '../mesin/gerak.js';
 import { bahanKain } from '../mesin/tokoh.js';
+import { ukiran, busur, roda } from '../mesin/hiasan.js';
 import {
   Efek,
   Bintang,
@@ -19,7 +20,31 @@ import {
   lembut,
   acak,
 } from '../mesin/efek.js';
-export const AKHIR = 9.4;
+import { Gumpal, Semburat, Kubah } from '../mesin/megah.js';
+import { Meteor, Cakram, Planet } from '../mesin/kosmos.js';
+export const AKHIR = 9.6;
+// [waktu di video, waktu gerak]: kejadian besar jatuh di ketukan 0,4 detik
+const PETA = [
+  [0, 0],
+  [0.8, 0.85],
+  [1.6, 1.75],
+  [2.8, 2.78],
+  [4, 3.95],
+  [5.2, 5.3],
+  [5.9, 6.18],
+  [6, 6.28],
+  [6.8, 7.05],
+  [7.6, 7.72],
+  [8.4, 8.25],
+  [9.6, 9.4],
+];
+export const ketuk = (t) => {
+  let i = 0;
+  while (i < PETA.length - 2 && PETA[i + 1][0] <= t) i++;
+  const [a, x] = PETA[i],
+    [b, y] = PETA[i + 1];
+  return x + ((y - x) * (t - a)) / (b - a);
+};
 const ES = 0x7fc8ff,
   EM = 0xffcf80,
   C0 = [0, 6.4, -13];
@@ -275,77 +300,6 @@ export async function buat({ w, h }) {
   S.add(jam);
   jam.position.set(...C0);
   const pot = [];
-  const ukiran = (R0, R1, am, la, w = EM, ramai = 1) => {
-    const m = new THREE.MeshStandardMaterial({ color: 0x2a1c16, metalness: 0.7, roughness: 0.42 }),
-      U = (m.userData.u = {
-        uk: { value: new THREE.Vector4(R0, R1, am, la) },
-        w: { value: new THREE.Color(w) },
-        panas: { value: 0 },
-        nyala: { value: 1 },
-        ramai: { value: ramai },
-      });
-    m.customProgramCacheKey = () => 'ukiran';
-    m.onBeforeCompile = (c) => {
-      Object.assign(c.uniforms, U);
-      c.vertexShader = c.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 pL,nL;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\npL=position;nL=normal;');
-      c.fragmentShader = c.fragmentShader
-        .replace(
-          '#include <common>',
-          `#include <common>\nvarying vec3 pL,nL;uniform vec4 uk;uniform vec3 w;uniform float panas,nyala,ramai;${RISAU}`,
-        )
-        .replace(
-          '#include <emissivemap_fragment>',
-          `float r=length(pL.xy),a=atan(pL.y,pL.x)-uk.z;a=mod(a+3.14159265,6.2831853)-3.14159265;float l=uk.y-uk.x,d=min(min(r-uk.x,uk.y-r),(uk.w-abs(a))*r);
-   float g1=smoothstep(.028,.008,abs(d-.075)),g2=smoothstep(.018,.004,abs(d-.15))*.7;float x=(r-uk.x)/l,b=a*uk.y;float tk=step(.5,fract(b*7.))*step(.78,x)*step(x,.86);vec2 s=vec2(b*3.4,x*5.);vec2 id=floor(s*vec2(3.,2.));float ak=step(.46,h21(id))*step(.16,fract(s.x))*step(fract(s.x),.84)*step(.30,x)*step(x,.70)*ramai;float muka=smoothstep(.55,.9,abs(nL.z));float bara=.55+.75*fbm3(pL.xy*1.7+uk.z*3.);
-   float pg=muka*(g1*1.5+g2+tk*.8+ak*.62)*bara+(1.-muka)*.10*bara+.035;totalEmissiveRadiance+=w*(pg*2.3*nyala)+mix(w,vec3(1.),.45)*panas*(.35+.9*pg);`,
-        );
-    };
-    return m;
-  };
-  const polar = (k, R, a, awal) => k[awal ? 'moveTo' : 'lineTo'](Math.cos(a) * R, Math.sin(a) * R);
-  const jendela = (s, R0, R1, a0, a1) => {
-    const l = new THREE.Path();
-    for (let i = 0; i <= 8; i++) polar(l, R0, ap(i / 8, a0, a1), !i);
-    for (let i = 8; i >= 0; i--) polar(l, R1, ap(i / 8, a0, a1));
-    l.closePath();
-    s.holes.push(l);
-  };
-  const cetak = (s, td) =>
-    new THREE.ExtrudeGeometry(s, {
-      depth: td,
-      bevelEnabled: true,
-      bevelThickness: 0.05,
-      bevelSize: 0.03,
-      bevelSegments: 1,
-      curveSegments: 6,
-    });
-  const busur = (R0, R1, a0, a1, gigi, td, lubang = 0, m = 24) => {
-    const s = new THREE.Shape();
-    for (let i = 0; i <= m; i++) polar(s, R0, ap(i / m, a0, a1), !i);
-    for (let i = m * 2; i >= 0; i--) polar(s, R1 + (gigi && i % 8 < 4 ? gigi : 0), ap(i / (m * 2), a0, a1));
-    for (let i = 0; i < lubang; i++) {
-      const u = (a1 - a0) / lubang,
-        l = R1 - R0;
-      jendela(s, R0 + l * 0.3, R0 + l * 0.68, a0 + u * (i + 0.2), a0 + u * (i + 0.8));
-    }
-    return cetak(s, td);
-  };
-  const roda = (R, ng, jari, td) => {
-    const s = new THREE.Shape(),
-      m = ng * 8;
-    for (let i = 0; i < m; i++) polar(s, R + (i % 8 < 4 ? R * 0.12 : 0), (i / m) * 6.2832, !i);
-    s.closePath();
-    for (let i = 0; i < jari; i++) {
-      const u = 6.2832 / jari;
-      jendela(s, R * 0.3, R * 0.7, u * (i + 0.12), u * (i + 0.88));
-    }
-    const l = new THREE.Path();
-    l.absarc(0, 0, R * 0.13, 0, 6.283, true);
-    s.holes.push(l);
-    return cetak(s, td);
-  };
   let id = 0;
   const tambah = (o, cc, laju, am, Rm) => {
     const f = r() * 6.283;
@@ -767,6 +721,115 @@ export async function buat({ w, h }) {
     pj: 0.02,
     kuat: 1.4,
   });
+  // ---- yang membuatnya lebih megah: ledakan bervolume di pusat, jam yang meledak dua kali, dan hujan bara dari celah langit
+  E.buat(Semburat, {
+    t: 6.28,
+    lama: 0.55,
+    pusat: [0, 1.4, -1],
+    besar: 22,
+    palet: [0x07060f, 0x3a2a8a, 0x5f8fff, 0xffe0b0, 0xffffff],
+    rusuk: 1.1,
+    terang: 2.3,
+    gelap: 0.85,
+    dingin: 6,
+    seed: 0.21,
+    maju: 0.8,
+  });
+  E.buat(Gumpal, {
+    t: 6.28,
+    lama: 1.4,
+    pusat: [0, 1.6, -3.2],
+    R: 3.0,
+    palet: [0x0c0a20, 0x3a2470, 0x4f86ff, 0xffd8a0, 0xffffff],
+    dingin: 3.2,
+    mekar: 9,
+    terang: 2.2,
+    rapat: 1.05,
+    seed: 0.47,
+    mulaiKikis: 0.36,
+  });
+  E.buat(Gumpal, {
+    t: 6.32,
+    lama: 1.9,
+    pusat: [0, 1.2, -1],
+    ukuran: [11, 2.3, 11],
+    bentuk: 'cincin',
+    palet: [0x1c1c34, 0x3c3c62, 0x767aa8, 0xc4cbe8, 0xffffff],
+    suhu: (um) => 0.42 - 0.22 * um,
+    pendar: 0.25,
+    mekar: 2.4,
+    terang: 1.1,
+    rapat: 3,
+    tonjol: 0.34,
+    seed: 0.9,
+    mulaiKikis: 0.4,
+    tepi: 0,
+  });
+  E.buat(Kubah, { t: 6.28, lama: 0.75, pusat: [0, 0.4, -1], R: 14, palet: 'emas', kuat: 0.8, terang: 1.9 });
+  for (const [t, x, y, z, R, pl] of [
+    [6.66, -3.4, 8.2, -13, 3.0, 'api'],
+    [6.85, 3.8, 5.4, -12.4, 2.6, 'api'],
+    [7.05, 0, 6.6, -13, 4.2, 'emas'],
+    [7.25, -6.6, 3.6, -12, 2.2, 'api'],
+    [7.4, 6.2, 8.6, -13, 2.4, 'api'],
+  ]) {
+    E.buat(Gumpal, {
+      t,
+      lama: 1.0,
+      pusat: [x, y, z],
+      R,
+      palet: pl,
+      dingin: 3.8,
+      mekar: 10,
+      terang: 2.1,
+      rapat: 1.1,
+      seed: (t * 1.7) % 1,
+      mulaiKikis: 0.32,
+    });
+    E.buat(Lampu, { t, lama: 0.5, pusat: [x * 0.7, y * 0.8, z + 3], kuat: 60, warna: 0xffa045 });
+  }
+  E.buat(Semburat, {
+    t: 7.05,
+    lama: 0.45,
+    pusat: [0, 6.6, -12],
+    besar: 22,
+    palet: 'emas',
+    rusuk: 1.3,
+    terang: 2.0,
+    gelap: 0.5,
+    dingin: 7,
+    seed: 0.66,
+    maju: 1,
+  });
+  E.buat(Meteor, {
+    t: 6.7,
+    lama: 2.0,
+    n: 34,
+    sebar: 0.95,
+    tempuh: 0.5,
+    tebal: 0.55,
+    pj: 0.42,
+    kuat: 1.25,
+    warna: 0xffb050,
+    warna2: 0xc03a10,
+    dari: { x: [-40, 50], y: [30, 46], z: [-52, -34] },
+    ke: { x: [-13, 13], y: [0, 0.2], z: [-16, 2] },
+    seed: 21,
+  });
+  E.buat(Cakram, {
+    t: 4.55,
+    lama: 0.76,
+    pusat: [C0[0], C0[1], C0[2] - 7],
+    R: 19,
+    miring: [1.35, 0, 0.25],
+    n: 2200,
+    keping: 0.014,
+    masuk: 0.5,
+    laju: 1.6,
+    w1: 0xfff0d0,
+    w2: 0xffa040,
+    w3: 0x9a2a10,
+  });
   const kam = new Kamera(
     pg,
     [
@@ -812,8 +875,12 @@ export async function buat({ w, h }) {
     ],
     [
       [0.85, 0.7, 0.4],
-      [6.28, 2.6, 0.9],
+      [6.28, 2.6, 0.5],
       [1.8, 0.7, 0.6],
+      [3.95, 0.4, 0.25],
+      [6.66, 0.8, 0.3],
+      [7.05, 1.4, 0.4],
+      [7.4, 0.7, 0.3],
     ],
   );
   const J = [
@@ -863,7 +930,8 @@ export async function buat({ w, h }) {
   return {
     pg,
     X: { pg, D, E },
-    ke(t) {
+    ke(t0) {
+      const t = ketuk(t0);
       pose(t);
       lempeng(t);
       kawanan(t);

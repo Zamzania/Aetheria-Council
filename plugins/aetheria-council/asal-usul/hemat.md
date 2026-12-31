@@ -37,6 +37,8 @@ Hari yang sama ditambah tujuh skill efek, jadi 85. Beban diamnya tetap 1.310 tok
 
 Masih di hari yang sama ditambah `efek-panggung-3d`, jadi 86. Beban diamnya tetap 1.310 token. Misi ultimate naik jadi 632 (hemat) dan 1.028 ribu token setara (biasa), karena sutradara dan penilainya sekarang membaca satu kartu lagi. Yang belum masuk taksiran: kalau panggung 3D-nya benar-benar dipakai, tiap putaran sandingan menambah satu atau dua gambar yang harus dilihat. Itu disengaja, karena tanpa melihat gambarnya hasilnya tidak bisa didekatkan ke contoh.
 
+Lalu ditambah `efek-ketukan`, jadi 87. Beban diamnya masih 1.310 token. Misi ultimate naik jadi 644 (hemat) dan 1.051 ribu token setara (biasa), karena `sutradara` dan `vfx` membaca `adegan-megah.md`. Tabel pencocokan sumbernya sengaja ditaruh di `asal-usul/efek.md`, bukan di kartu, supaya tidak ikut terbaca tiap kali.
+
 ## Ditinggalkan
 
 - **Perantara dan server** (token-optimizer-mcp, context-mode, proxy caveman): semua percakapan lewat program tambahan. Pengujian context-mode sendiri belum menunjukkan penghematan di sesi nyata.

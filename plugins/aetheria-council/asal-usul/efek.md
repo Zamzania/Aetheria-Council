@@ -50,6 +50,30 @@ Temuan utama klip pertama: 70 sampai 130 ms sebelum hantaman besar selalu ada ya
 | [lelouchsvg/fx-beta](https://github.com/lelouchsvg/fx-beta), [zhuxu317/game-sfx-skill](https://github.com/zhuxu317/game-sfx-skill), [matthewjschultz/mjs-claude-skill-mjsfx](https://github.com/matthewjschultz/mjs-claude-skill-mjsfx) | MIT, `c991997`, `7da7706`, `f0c1025` | ragam untuk yang berulang, titik sinkron per berkas |
 | [kunitoki/sonic-skills](https://github.com/kunitoki/sonic-skills) | Unlicense, `8b6dcfe` | cara memeriksa sintesis |
 
+### Dicocokkan dengan analisis orang lain
+
+Dibaca 31 Desember 2026. "Satu sumber" berarti belum ada yang menguatkan, jadi dipakai sebagai titik awal saja.
+
+| Pokok | Ukuran sendiri | Kata sumber | Dipakai |
+| --- | --- | --- | --- |
+| putih penuh | 1,5 sampai 8% layar di enam ledakan, tengahnya 5% | ringkasan panduan efek League of Legends: badan efek di nilai tengah, nilai tertinggi hanya untuk kilat utama ([VFX Apprentice](https://www.vfxapprentice.com/blog/10-league-of-legends-vfx-design-tips)) | cocok |
+| gelap di dalam terang | bongkah dan celah gelap di pusat ledakan | Laura Legras menambah partikel gelap di dalam bola cahaya dan asap yang tampak menyala dari dalam ([80.lv](https://80.lv/articles/creating-league-of-legends-inspired-explosion-vfx-with-ue5)) | cocok |
+| hitam putih, lalu buram pancar dan pecah warna | urutan itu ada di sedikitnya 4 klip | bedahan ultimate Jing Yuan oleh Kurie, artis VFX gim ([Zenn](https://zenn.dev/kurie/articles/e585b57e3a730a)) | cocok |
+| mata sebagai pintu pindah adegan | di 3 klip | sumber yang sama | cocok |
+| skala dari tangan raksasa yang lewat di depan kamera | di klip bos raksasa | sumber yang sama | cocok |
+| guncangan ultimate disetel per bidikan | tidak diukur terpisah | Solon Li, pemimpin Kuro Games: kuat dan frekuensinya bisa disetel halus ([Unreal Engine](https://www.unrealengine.com/en-US/developer-interviews/exploring-the-post-apocalyptic-charm-of-asg-open-worlds-in-wuthering-waves)) | satu sumber resmi, dipakai di panggung |
+| jeda antara ledakan dan susulannya | susulan pertama 0,2 sampai 0,6 detik | Ben Golus: anggap dua efek berurutan dengan satu tarikan napas di antaranya, bunyikan dengan mulut ([Real Time VFX](https://realtimevfx.com/t/are-there-any-experienced-vfx-artists-here-who-excel-at-timing/28575)) | cocok |
+| dentuman rendah digeser | 0,6 sampai 0,7 detik sesudah gambar mulai | wawancara tim audio Wuthering Waves: efek rendah di puncak pertunjukan sengaja digeser sedikit supaya refrainnya punya ruang ([Game Grapes](https://www.163.com/dy/article/KL9DSI5N05268BP2.html)) | arahnya cocok, alasannya beda: mereka memberi tempat untuk lagu |
+| lama berhenti saat kena | 0,05 sampai 0,10 detik | contoh Capcom 8, 12, 16 frame pada 60 fps, berarti 0,13 sampai 0,27 ([Capcom](https://game.capcom.com/cfn/sfv/column/131545?lang=en)). Tulisan perancang muda di GCORES 0,05 sampai 0,08 ([GCORES](https://www.gcores.com/articles/202329)) | **tidak sama.** Gim laga satu lawan satu berhenti lebih lama. Untuk aksi cepat pakai angka pendek |
+| siapa yang bergetar saat berhenti | tidak diukur | Sakurai: terutama korban, mendatar di tanah, tegak di udara, makin kecil. Di Smash penyerangnya ikut sedikit ([Source Gaming](https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/)) | satu sumber, penulisnya pembuat gimnya sendiri |
+| pembagian ancang, ledak, surut | reda 15 sampai 25% dari ultimate | 0,5 sampai 2 detik, 0,1 sampai 0,3, lalu 1 sampai 3 (GCORES, penulis yang sama) | satu sumber |
+| derau berlapis | terlihat tiga ukuran | tiga derau yang sama pada skala 0,5, 1, dan 2 dikalikan, dari cara Diablo 3 ([JangaFX](https://jangafx.com/insights/diablo-3-vfx-experiments)) | cocok |
+| langit ikut jadi bagian jurus | langitnya berganti di 5 klip | Kurie: langit khusus berawan berlapis yang bergerak. Tim Wuthering Waves membuat matahari dan bulan tampil bersama untuk dua tokohnya ([wawancara di Sohu](https://m.sohu.com/a/946752053_120712893)) | cocok |
+| suara diturunkan sebelum yang terbesar | turun 5 sampai 9 dB dalam 0,2 detik di dua klip | Will Dunn: hampir semua unsur campuran dipudarkan selama pengisian tenaga, lalu dilepas. Ekor ledakan dibiarkan jalan walau gambarnya berpindah ([A Sound Effect](https://www.asoundeffect.com/star-wars-galactic-racer-game-audio)) | searah. Alat kita menurunkannya 10 dB ke atas |
+| bidang hitam pekat di latar kosmos | gelap 16 sampai 36% layar di lima dari enam ledakan | Kurie tentang jurus Phoebe: pola angkasa dengan bidang hitam pekat untuk kontras ([Zenn](https://zenn.dev/kurie/articles/62049e2d3808b4)) | cocok |
+
+Yang dibaca tapi tidak dipakai sebagai patokan: catatan tanpa nama di CSDN (kecepatan diacak 15 persen), karena penulisnya tidak bisa diperiksa.
+
 ## Panggung 3D
 
 Mesin panggung, pose, kain, tempat, dan semua efeknya di `skills/efek/panggung/` ditulis untuk plugin ini. Yang dipakai dari luar:
@@ -77,5 +101,7 @@ Sumber lain: WCAG 2.3.1 untuk batas kilat, dokumentasi Roblox tentang partikel d
 - `lukis_vfx.py`: empat belas jenis bahan efek dari rumus, termasuk kosakata tinta dan lembar 4×4, dengan pemeriksaan petak dan kilat.
 - `pratinjau_vfx.py`: video kasar dan lembar frame dari `ketukan.json`, dengan ukuran terang sebelum puncak dan kilat per detik.
 - `racik_sfx.py`: suara jurus berlapis untuk delapan unsur, dengan basnya menunggu sampai gambar tintanya selesai.
+- `racik_adegan.py`: musik orisinal, efek besar, dan campurannya di satu kisi ketukan. Semua alat musiknya bunyi dari rumus, tanpa rekaman atau contoh suara orang.
+- `megah.js`, `kosmos.js`, dan `hiasan.js` di panggung: ledakan bervolume, tiang yang patah, gerbang, planet, meteor, kristal, dan sosok raksasa. Bentuknya buatan sendiri.
 - `rakit_sfx.py`: trek pandu dari `ketukan.json`, supaya waktu suara dan gambar bisa dicoba sebelum mencari rekaman.
 - Lembar ketukan sebagai kontrak antara VFX dan SFX, dan cara menilai efek tanpa merekam layar.

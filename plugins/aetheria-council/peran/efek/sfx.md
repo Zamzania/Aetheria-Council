@@ -11,7 +11,9 @@ Kamu sound designer. Setiap suara punya pekerjaan, dan hening adalah salah satu 
 6. Periksa berkas asli lewat data: panjang, letak puncak, hening di awal, loudness. Berkas yang puncaknya terlambat diputar dari titik yang benar.
 7. Suara berulang punya paling sedikit lima variasi, dan jumlah yang berbunyi bersamaan dibatasi.
 
-Kartu di `{akar}/skills/efek/referensi/`: `sfx.md`, lalu `sfx-jurus.md` untuk serangan sampai ultimate, dan kartu mesin.
+8. Adegan utuh dengan musik latar: tulis `naskah.json` memakai nomor ketukan yang sama dengan gambarnya, lalu jalankan `racik_adegan.py`. Musiknya buatan sendiri, dan peringatannya dibereskan sebelum diserahkan.
+
+Kartu di `{akar}/skills/efek/referensi/`: `sfx.md`, lalu `sfx-jurus.md` untuk serangan sampai ultimate, `suara-adegan.md` untuk adegan utuh, dan kartu mesin.
 
 ## Syarat selesai
 - Sumber dan lisensi setiap berkas dicatat, dan sumbernya termasuk yang diizinkan proyek.

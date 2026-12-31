@@ -19,6 +19,7 @@ sys.path.insert(0, str(ALAT))
 import bedah_klip  # noqa: E402
 import lukis_vfx  # noqa: E402
 import pratinjau_vfx  # noqa: E402
+import racik_adegan  # noqa: E402
 import racik_sfx  # noqa: E402
 import rakit_sfx  # noqa: E402
 
@@ -127,6 +128,30 @@ class Kilat(unittest.TestCase):
         silang = np.where(np.arange(32) < 16, layar, 1.1 - layar)
         self.assertGreater(bedah_klip.kilatan(silang, fps)[1], 3)
         self.assertEqual(bedah_klip.kilatan(np.full((60, 18, 32), 0.4), fps)[1], 0)
+
+
+class Denyut(unittest.TestCase):
+    def test_tempo(self):
+        r = np.random.default_rng(3)
+        x = np.zeros((bedah_klip.SR * 10, 2), np.float32)
+        for b in range(96):                             # 150 ketukan per menit, dengan isian 1/16 yang lebih pelan
+            i, kuat = int(b * 0.1 * bedah_klip.SR), 0.12 if b % 4 else 0.5
+            x[i:i + 2000] += (r.standard_normal(2000) * np.linspace(1, 0, 2000) ** 3 * kuat)[:, None].astype(np.float32)
+        bpm, kuat, batas = bedah_klip.tempo(x)
+        self.assertAlmostEqual(min(bpm % 75, 75 - bpm % 75), 0, delta=1)
+        self.assertGreater(kuat, batas)
+        self.assertIsNone(bedah_klip.tempo(np.zeros((bedah_klip.SR * 10, 2), np.float32)))
+
+    def test_isi_sesudah_puncak(self):
+        rgb = np.full((60, bedah_klip.H, bedah_klip.W, 3), 0.3, np.float32)
+        rgb[20:22] = 1                                   # puncaknya, lalu separuh layar gelap dengan tiga susulan
+        rgb[22:, :, :48] = 0.02
+        for i in (28, 36, 44):
+            rgb[i:i + 2, :, 48:] = 0.8
+        p = bedah_klip.sesudah_puncak(bedah_klip.ukur_gambar(rgb), 30, 20 / 30)
+        self.assertAlmostEqual(p["silau"], 2 / 40, delta=0.005)
+        self.assertAlmostEqual(p["gelap"], 0.475, delta=0.01)
+        self.assertGreaterEqual(p["susulan"], 3 / (40 / 30))
 
 
 def jalan(modul, *arg):
@@ -271,6 +296,52 @@ class Racik(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             Path(t, "k.json").write_text(json.dumps(pendek()), "utf-8")
             self.assertEqual(jalan(racik_sfx, Path(t, "k.json"), "--out", t, "--unsur", "api", "--nada", "H9 X1")[0], 2)
+
+
+class Adegan(unittest.TestCase):
+    """Musik dan efek di satu kisi ketukan. Contohnya diambil dari kartunya, jadi kartunya ikut teruji."""
+
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        self.addCleanup(self.t.cleanup)
+        kartu = (ALAT.parent / "referensi/suara-adegan.md").read_text("utf-8")
+        self.naskah = json.loads(re.search(r"```json\n(.*?)```", kartu, re.S)[1])
+
+    def racik(self, d, nama="o"):
+        berkas = Path(self.t.name, nama + ".json")
+        berkas.write_text(json.dumps(d), "utf-8")
+        kode, teks = jalan(racik_adegan, berkas, "--out", Path(self.t.name, nama))
+        return kode, teks, Path(self.t.name, nama)
+
+    def test_contoh_kartu(self):
+        kode, teks, o = self.racik(self.naskah)
+        self.assertEqual(kode, 0, teks)
+        self.assertNotIn("PERIKSA", teks)
+        u = json.loads(teks[teks.index("{"):teks.rindex("}") + 1])
+        self.assertTrue(all(abs(k["selisih_ms"]) <= 20 for k in u["kena"]))
+        self.assertLessEqual(max(u["hening_db"]), -10)
+        self.assertTrue(3.2 <= u["paling_keras_detik"] <= 4.0, u)     # ledakannya di ketukan 8
+        self.assertLessEqual(u["puncak_dbfs"], -1)
+        for f in ("campur.wav", "batang/musik.wav", "batang/efek.wav"):
+            self.assertTrue((o / f).exists())
+        self.assertEqual(self.racik(self.naskah, "p")[0], 0)
+        self.assertEqual((o / "campur.wav").read_bytes(), (Path(self.t.name) / "p/campur.wav").read_bytes())
+
+    def test_semua_jenis_berbunyi(self):
+        g = [x for x in racik_adegan.GAYA if x != "hening"]
+        d = {"bpm": 150, "panjang": len(g) * 2, "musik": [{"b": i * 2, "akor": "Am7/C", "gaya": x, "tenaga": 0.5} for i, x in enumerate(g)],
+             "efek": [{"b": i * 0.8, "jenis": x, "lama": 1} for i, x in enumerate(racik_adegan.JENIS)],
+             "lagu": [{"b": i, "nada": "Bb4", "lama": 1, "alat": a} for i, a in enumerate(("tembaga", "paduan", "gesek", "petik"))]}
+        kode, teks, _ = self.racik(d)
+        self.assertEqual(kode, 0, teks)
+
+    def test_naskah_salah(self):
+        for ubah in ({"bpm": 5}, {"musik": []}, {"musik": [{"b": 0, "akor": "H", "gaya": "lari", "tenaga": 0.5}]},
+                     {"musik": [{"b": 0, "akor": "C", "gaya": "dugem", "tenaga": 0.5}]}, {"efek": [{"b": 99, "jenis": "tebas"}]},
+                     {"efek": [{"b": 1, "jenis": "bom"}]}, {"lagu": [{"b": 0, "nada": "C", "lama": 1}]}):
+            kode, teks, _ = self.racik({**self.naskah, **ubah})
+            self.assertEqual(kode, 2, ubah)
+            self.assertIn("belum bisa dipakai", teks)
 
 
 if __name__ == "__main__":

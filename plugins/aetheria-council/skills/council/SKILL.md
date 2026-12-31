@@ -31,7 +31,7 @@ argument-hint: "[langsung|hemat|biasa|lengkap] misi"
 ## Panduan satu pekerjaan
 
 - `studio-bos`, `studio-bug`, `studio-cerita`, `studio-ekonomi`, `studio-ide`, `studio-jaringan`, `studio-level`, `studio-loop`, `studio-musuh`, `studio-performa`, `studio-pertarungan`, `studio-playtest`, `studio-rilis`, `studio-tutorial`, `studio-ui`
-- `efek-bedah-klip`, `efek-hantaman`, `efek-kombo`, `efek-panggung-3d`, `efek-serangan`, `efek-sfx`, `efek-sfx-jurus`, `efek-sinematik`, `efek-skill`, `efek-suasana`, `efek-tekstur`, `efek-tinta`, `efek-ultimate`
+- `efek-bedah-klip`, `efek-hantaman`, `efek-ketukan`, `efek-kombo`, `efek-panggung-3d`, `efek-serangan`, `efek-sfx`, `efek-sfx-jurus`, `efek-sinematik`, `efek-skill`, `efek-suasana`, `efek-tekstur`, `efek-tinta`, `efek-ultimate`
 - `desain-aset-3d`, `desain-dokumen`, `desain-dunia-3d`, `desain-gerak`, `desain-karakter-3d`, `desain-kritik`, `desain-logo`, `desain-poster`, `desain-slide`, `desain-warna`, `desain-web`
 - `musik-lagu`, `musik-latar`, `musik-lirik`, `musik-melodi`, `musik-mix`, `musik-osu`, `musik-vokal`
 - `komunitas-acara`, `komunitas-discord`, `komunitas-konten`, `komunitas-proposal`, `komunitas-sponsor`

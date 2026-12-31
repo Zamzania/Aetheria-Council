@@ -1,5 +1,17 @@
 # Perubahan
 
+## 31 Desember 2026, ketukan dan kemegahan
+
+- Skill baru `efek-ketukan`, jadi 87 skill. Gambar, musik, dan bunyi ditaruh di satu kisi ketukan, puncaknya dihitung mundur, dan bagian sesudah puncaknya diisi akibat, bukan dibiarkan kosong.
+- Alat baru `racik_adegan.py` membuat suara satu adegan utuh dari satu naskah: musik orisinal dengan sembilan gaya, 17 jenis efek besar, dan campurannya. Ia memeriksa sendiri apakah tiap kena tepat di ketukannya, heningnya cukup dalam, dan nada rendahnya tidak bolong.
+- Panggung 3D punya tiga berkas efek besar baru: ledakan bervolume dengan kulit gelap dan celah menyala, sinar berserat, kubah yang robek, lantai yang terangkat, tiang yang patah, gerbang yang dirakit, planet, galaksi, meteor, kristal, dan sosok raksasa.
+- Keempat adegan panjang di panggung ditulis ulang di kisi 150 ketukan per menit. `ultimate` jadi 11,2 detik dengan separuhnya sesudah ledakan, `giliran` jadi 9,6 detik dengan sosok raksasa, hujan meteor, dan kristal. Halamannya punya reruntuhan jauh, pulau melayang, dan panji.
+- Kain tokoh tidak lagi terlihat tembus badan atau tembus kain lain.
+- Dua kartu baru, `adegan-megah.md` dan `suara-adegan.md`, dari bedah lapis kedua atas 13 klip. Ukurannya dicocokkan dengan 13 tulisan dan wawancara luar. Tabelnya, termasuk yang tidak cocok dan yang baru satu sumber, ada di `asal-usul/efek.md`.
+- `bedah_klip.py` sekarang juga mengukur denyut musik, dan isi layar sesudah puncak: bagian silau, bagian gelap, dan kejadian susulan.
+- Gambar contoh di halaman plugin diganti dengan dua belas frame dari adegan yang baru.
+- Beban diam tetap 1.310 token. Misi ultimate naik sekitar 2 persen.
+
 ## 31 Desember 2026, panggung 3D
 
 - Skill baru `efek-panggung-3d`, jadi 86 skill. Jurus disusun sebagai adegan 3D: pose tokoh yang ditulis dari letak tangan dan kaki, kain yang bergerak sendiri, kamera, cahaya yang mengenai badan dan lantai, 14 jenis efek, gambar tinta, dan dunia yang dibalik warnanya.

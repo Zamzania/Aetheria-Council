@@ -27,8 +27,9 @@ Jurus terdengar besar karena yang sebelumnya kosong. Aku bisa mengukur kosongnya
 5. **Lapisi** lewat kolom `bunyi`. Tiap rekaman menggantikan satu lapisan, bukan menumpuk di atasnya.
 6. **Ukur lagi.** Lubang sebelum puncak, bas selama tinta, speaker HP, mono.
 7. **Ragam** untuk yang berulang: tiga sampai lima versi tiap kena.
-8. **Terhadap musik.** Musik turun 6 dB selama 0,1 detik di puncak dan kembali dalam 0,2 sampai 0,4 detik.
-9. **Serahkan** berkas `satuan/` dengan tabel titik sinkron, sumber dan lisensi tiap rekaman, dan paling banyak lima titik yang perlu didengar.
+8. **Kalau adegannya butuh musik juga**, pindah ke `racik_adegan.py` menurut `suara-adegan.md`.
+9. **Terhadap musik.** Musik turun 6 dB selama 0,1 detik di puncak dan kembali dalam 0,2 sampai 0,4 detik.
+10. **Serahkan** berkas `satuan/` dengan tabel titik sinkron, sumber dan lisensi tiap rekaman, dan paling banyak lima titik yang perlu didengar.
 
 ## Contoh jadi
 

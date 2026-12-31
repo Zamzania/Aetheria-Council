@@ -221,7 +221,7 @@ export const LANGIT_PILIHAN = {
   },
 };
 export class Dunia {
-  constructor(pg) {
+  constructor(pg, { megah = true } = {}) {
     this.pg = pg;
     const S = pg.S;
     this.g = new THREE.Group();
@@ -266,6 +266,7 @@ export class Dunia {
     this._lantai();
     this._bangunan();
     this._daun();
+    if (megah) this._megah();
     this.pilih('senja');
   }
   pilih(n, n2, w = 0) {
@@ -313,6 +314,10 @@ export class Dunia {
       wkt: { value: 0 },
       retakP: { value: new THREE.Vector4(0, 0, 0, 0) },
       wRetak: { value: new THREE.Vector3(0.5, 1, 2.4) },
+      cat: { value: new THREE.Vector4(0, 0, 1, 0) },
+      wC1: { value: new THREE.Vector3(0.01, 0.02, 0.1) },
+      wC2: { value: new THREE.Vector3(0.05, 0.16, 0.75) },
+      wC3: { value: new THREE.Vector3(0.35, 0.75, 1.7) },
     };
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, this.uF);
@@ -322,13 +327,14 @@ export class Dunia {
       s.fragmentShader = s.fragmentShader
         .replace(
           '#include <common>',
-          `#include <common>\nvarying vec3 vW;uniform sampler2D tP,tS;uniform mat4 mP;uniform float kP,ukir,wkt;uniform vec4 pijar,retakP;uniform vec3 wPijar,wRetak;${RISAU}`,
+          `#include <common>\nvarying vec3 vW;uniform sampler2D tP,tS;uniform mat4 mP;uniform float kP,ukir,wkt;uniform vec4 pijar,retakP,cat;uniform vec3 wPijar,wRetak,wC1,wC2,wC3;${RISAU}`,
         )
         .replace('#include <roughnessmap_fragment>', 'vec3 sf=texture2D(tS,vMapUv).rgb;float roughnessFactor=sf.g;')
         .replace(
           '#include <opaque_fragment>',
           `vec4 rp=mP*vec4(vW,1.);vec3 nw=inverseTransformDirection(normal,viewMatrix);vec2 rj=nw.xz*(.035+.05*(1.-sf.r));float gl=(fbm3(vW.xz*7.+wkt*.35)-.5)*.02*sf.r;vec2 ru=rp.xy/rp.w+rj+vec2(gl,gl*.5);vec3 rf=vec3(0.);for(int i=0;i<4;i++)rf+=min(texture2D(tP,ru+vec2(0.,(float(i)-1.5)*.006*(1.4-sf.r))).rgb,vec3(6.));rf*=.25;vec3 vv=normalize(cameraPosition-vW);float fr=.06+.94*pow(1.-clamp(dot(vv,mix(vec3(0,1,0),nw,.35)),0.,1.),4.);outgoingLight=mix(outgoingLight,outgoingLight*.5,sf.r*.8);outgoingLight+=rf*fr*mix(.16,1.,sf.r)*kP;
       float dr=length(vW.xz-pijar.xy);float cm=exp(-abs(dr-pijar.z)*1.3)*pijar.w;outgoingLight+=wPijar*sf.b*(cm+ukir)*1.6;
+      if(cat.w>0.){vec2 q=vW.xz-cat.xy;float R=length(q);float n=fbm(q*.62+wkt*.25)*1.05+.42*fbm3(q*2.1-wkt*.5)-.12;float m=smoothstep(cat.z,cat.z*.62,R+(n-.55)*cat.z*.9);float T=n*1.15+(1.-R/cat.z)*.80-.42;vec3 w=mix(wC1,wC2,smoothstep(.30,.38,T));w=mix(w,wC3,smoothstep(.60,.67,T));w=mix(w,wC3*2.2+1.2,smoothstep(.95,1.02,T)*step(.6,cat.w));outgoingLight=mix(outgoingLight,w*(.75+.5*sf.r),m*min(1.,cat.w));}
       if(retakP.w>0.){vec2 q=vW.xz-retakP.xy;float R=length(q);if(R<retakP.z*1.15){vec2 vr=vor(q*1.05+vec2(fbm3(q*1.7),fbm3(q*1.7+9.))*.9+R*.05);float g=vr.y-vr.x;float lb=mix(.13,.02,clamp(R/retakP.z,0.,1.));float k=smoothstep(lb,0.,g)*smoothstep(retakP.z*1.1,retakP.z*.7,R+fbm3(q*1.3)*retakP.z*.35);float hl=smoothstep(lb*4.5,0.,g)*smoothstep(retakP.z,0.,R);outgoingLight*=1.-k*.85*min(1.,retakP.w*4.);outgoingLight+=wRetak*(k*2.6+hl*.28)*retakP.w;}}
       #include <opaque_fragment>`,
         );
@@ -643,7 +649,231 @@ export class Dunia {
     this.daun.frustumCulled = false;
     this.g.add(this.daun);
   }
+  // yang membuat tempatnya terasa raksasa: cincin langit yang patah, menara di kejauhan, pulau batu melayang, dan panji panjang di antara tiang
+  _megah() {
+    const r = acak(63),
+      u = this.uL,
+      J = new THREE.Group();
+    this.jauh = J;
+    this.g.add(J);
+    this.uJ = { kabut: { value: 0.42 }, pijar: { value: 0 }, wPijar: { value: new THREE.Vector3(1.4, 0.8, 0.35) } };
+    const mj = (kab) =>
+      new THREE.ShaderMaterial({
+        uniforms: { ...u, ...this.uJ, kab: { value: kab } },
+        vertexShader:
+          'varying vec3 n,w,q;void main(){q=position;mat4 m=modelMatrix;\n#ifdef USE_INSTANCING\nm=modelMatrix*instanceMatrix;\n#endif\nn=normalize(mat3(m)*normal);vec4 p=m*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+        fragmentShader: `varying vec3 n,w,q;uniform vec3 atas,tengah,bawah,surya,arahS,wPijar;uniform float kSurya,kab,pijar,badai;${RISAU}void main(){vec3 nn=normalize(n),v=normalize(cameraPosition-w);vec3 L=normalize(arahS+vec3(0.,.25,0.));float b=fbm(vec2(w.x*.11+w.z*.13,w.y*.16))*.6+fbm3(vec2(w.x+w.z,w.y)*.5)*.4;float l=max(0.,dot(nn,L));float tp=pow(1.-abs(dot(nn,v)),2.5)*max(0.,dot(-v,normalize(arahS)))*1.4;vec3 dasar=mix(atas,tengah,.45)*(.30+.35*b)+vec3(.012,.012,.02);vec3 c=dasar*(.75+.35*max(0.,nn.y))+surya*kSurya*(l*.34*(.5+b)+tp*.5);float y=clamp(w.y/90.,0.,1.);vec3 ud=mix(mix(bawah,tengah,.55),mix(tengah,atas,.6),smoothstep(0.,.6,y));c=mix(c,ud,kab*(1.-.35*y));c+=wPijar*pijar*smoothstep(.60,.75,b)*.9;gl_FragColor=vec4(c,1.);}`,
+      });
+    const tb = (g, p, rt, m) => {
+      const o = new THREE.Mesh(g, m);
+      o.position.set(...p);
+      o.rotation.set(...rt);
+      J.add(o);
+      return o;
+    };
+    // cincin langit patah: tiga lapis balok melengkung yang tidak penuh
+    const cincin = (R, td, l, a0, a1) => {
+      const sh = new THREE.Shape(),
+        n = 90;
+      for (let i = 0; i <= n; i++) {
+        const a = a0 + ((a1 - a0) * i) / n,
+          k = R + (i % 6 < 3 ? td * 0.1 : 0);
+        sh[i ? 'lineTo' : 'moveTo'](Math.cos(a) * k, Math.sin(a) * k);
+      }
+      for (let i = n; i >= 0; i--) {
+        const a = a0 + ((a1 - a0) * i) / n,
+          k = R - td + (i % 10 < 2 ? td * 0.16 : 0);
+        sh.lineTo(Math.cos(a) * k, Math.sin(a) * k);
+      }
+      return new THREE.ExtrudeGeometry(sh, {
+        depth: l,
+        bevelEnabled: true,
+        bevelSize: 0.5,
+        bevelThickness: 0.5,
+        bevelSegments: 1,
+      });
+    };
+    this.cl = [];
+    for (const s of [-1, 1]) {
+      const m1 = mj(0.34),
+        m2 = mj(0.46);
+      this.cl.push(
+        tb(cincin(62, 7, 6, -0.25, 3.72), [s * 14, 16, s * 165], [0, s > 0 ? Math.PI : 0, s * 0.16], m1),
+        tb(cincin(49, 2.6, 4, 0.35, 5.2), [s * 14, 16, s * 168], [0, s > 0 ? Math.PI : 0, 0], m2),
+      );
+      for (let i = 0; i < 11; i++) {
+        const x = (i - 5) * 24 + (r() - 0.5) * 14,
+          z = s * (105 + r() * 85),
+          h = 22 + r() * 46,
+          m = mj(0.28 + Math.abs(z) * 0.0014);
+        const w = 3 + r() * 4;
+        tb(new THREE.CylinderGeometry(w * 0.62, w, h, 8), [x, h / 2 - 14, z], [0, r() * 3, 0], m);
+        tb(new THREE.CylinderGeometry(w * 0.95, w * 0.7, 2.2, 8), [x, h - 14, z], [0, r() * 3, 0], m);
+        if (r() < 0.65) tb(new THREE.ConeGeometry(w * 0.72, h * 0.42, 8), [x, h - 13 + h * 0.21, z], [0, 0, 0], m);
+        if (r() < 0.5)
+          tb(new THREE.BoxGeometry(24, 2.4, 2.2), [x + 12, h * 0.62 - 14, z], [0, 0, (r() - 0.5) * 0.12], m);
+      }
+    }
+    // pulau batu melayang
+    const gp = new THREE.IcosahedronGeometry(1, 3),
+      p = gp.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      let x = p.getX(i),
+        y = p.getY(i),
+        z = p.getZ(i);
+      const k = 0.82 + 0.4 * ns(x * 2.1 + 7, z * 2.1 + y * 1.7 + 3);
+      if (y > 0.12) y = 0.12 + (y - 0.12) * 0.12;
+      else y *= 1.5 + 0.9 * ns(x * 3 + 20, z * 3 + 9);
+      p.setXYZ(i, x * k, y, z * k);
+    }
+    gp.computeVertexNormals();
+    const np = 26,
+      mp = mj(0.2),
+      I = new THREE.InstancedMesh(gp, mp, np);
+    I.frustumCulled = false;
+    J.add(I);
+    this.pulau = { I, d: [] };
+    for (let i = 0; i < np; i++) {
+      const a = r() * 6.283,
+        R = 34 + r() * 88,
+        b = 1.4 + Math.pow(r(), 2.2) * 8.5;
+      const x = Math.sin(a) * R * 1.15,
+        z = Math.cos(a) * R;
+      this.pulau.d.push({ x, z, y: 5 + r() * 34, b, w: r() * 6.28, p: r() * 0.5 });
+      if (b > 4.5) {
+        const k = new THREE.Group();
+        k.position.set(x, 0, z);
+        k.userData = this.pulau.d[i];
+        for (let q = 0; q < 4; q++) {
+          const h = (0.4 + r() * 0.8) * b * 0.55;
+          const o = new THREE.Mesh(new THREE.CylinderGeometry(b * 0.07, b * 0.08, h, 8), mp);
+          o.position.set((r() - 0.5) * b, h / 2 + b * 0.1, (r() - 0.5) * b);
+          k.add(o);
+        }
+        J.add(k);
+        (this.pulau.k ??= []).push(k);
+      }
+    }
+    // panji: kain panjang bermotif gerhana, digoyang di vertex shader
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 768;
+    const x = c.getContext('2d');
+    x.fillStyle = '#1b2558';
+    x.beginPath();
+    x.moveTo(0, 0);
+    x.lineTo(256, 0);
+    x.lineTo(256, 690);
+    for (let i = 8; i >= 0; i--) x.lineTo(i * 32, 690 + (i % 2 ? 66 : -10) + r() * 14);
+    x.closePath();
+    x.fill();
+    x.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 70; i++) {
+      x.fillStyle = `rgba(${r() < 0.5 ? '8,10,34' : '70,88,170'},.10)`;
+      x.fillRect(r() * 256, 0, 3 + r() * 14, 768);
+    }
+    x.strokeStyle = '#d9a441';
+    x.lineWidth = 9;
+    x.strokeRect(14, -20, 228, 680);
+    x.lineWidth = 2.5;
+    x.strokeRect(27, -20, 202, 655);
+    x.fillStyle = '#e4b75c';
+    x.beginPath();
+    x.arc(128, 250, 62, 0, 7);
+    x.fill();
+    x.fillStyle = '#1b2558';
+    x.beginPath();
+    x.arc(142, 244, 50, 0, 7);
+    x.fill();
+    x.strokeStyle = '#e4b75c';
+    x.lineWidth = 3;
+    x.beginPath();
+    x.arc(128, 250, 78, 0, 7);
+    x.stroke();
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * 6.283;
+      x.beginPath();
+      x.moveTo(128 + Math.cos(a) * 84, 250 + Math.sin(a) * 84);
+      x.lineTo(128 + Math.cos(a) * (i % 2 ? 96 : 108), 250 + Math.sin(a) * (i % 2 ? 96 : 108));
+      x.stroke();
+    }
+    for (let k = 0; k < 4; k++) {
+      x.save();
+      x.translate(128, 420 + k * 52);
+      x.rotate(0.785);
+      x.strokeRect(-13 + k * 1.6, -13 + k * 1.6, 26 - k * 3.2, 26 - k * 3.2);
+      x.restore();
+    }
+    const tx = new THREE.CanvasTexture(c);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = 4;
+    const mk = new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.85, alphaTest: 0.5 });
+    const ut = (this.uP = { t: u.t, tiup: { value: 0 } });
+    mk.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, ut);
+      s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform float t,tiup;')
+        .replace(
+          '#include <begin_vertex>',
+          'float yb=1.-uv.y;float fz=instanceMatrix[3][0]*.7+instanceMatrix[3][2]*.4;vec3 transformed=position;float g=sin(t*1.9+fz-yb*4.2)*.22+sin(t*3.3+fz*2.-yb*8.+uv.x*2.)*.07;transformed.z+=(g*(1.+tiup*2.)+tiup*1.6)*yb*yb*1.9;transformed.x+=sin(t*1.3+fz-yb*3.)*.10*yb;',
+        );
+    };
+    const nk = [];
+    for (let i = 0; i < 14; i++) {
+      const a = ((i + 0.5) / 14) * Math.PI * 2 + 0.12;
+      if (Math.abs(Math.sin(a)) < 0.2) continue;
+      nk.push([Math.sin(a) * 12.75, Math.cos(a) * 12.75, a]);
+    }
+    for (const s of [-1, 1]) for (const x of [-4.4, 4.4]) nk.push([x, s * 25.85, s > 0 ? 0 : Math.PI, 1.6]);
+    const K = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.45, 4.3, 6, 22).translate(0, -2.15, 0), mk, nk.length),
+      M = new THREE.Matrix4();
+    nk.forEach(([x, z, a, b = 1], i) => {
+      M.compose(
+        new THREE.Vector3(x, b > 1 ? 9.8 : 6.5 + (i % 3) * 0.25, z),
+        new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a),
+        new THREE.Vector3(b, b, b),
+      );
+      K.setMatrixAt(i, M);
+    });
+    for (const [x, z, a, b = 1] of nk) {
+      if (b > 1) continue;
+      const i = nk.findIndex((q) => q[0] === x && q[1] === z),
+        y = 6.55 + (i % 3) * 0.25;
+      for (const [w, h, yy] of [
+        [0.1, y, y / 2],
+        [1.75, 0.09, y],
+      ]) {
+        const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.09), this.mBatu);
+        o.position.set(x * 1.006, yy, z * 1.006);
+        o.rotation.y = a;
+        o.castShadow = true;
+        this.g.add(o);
+      }
+    }
+    K.castShadow = K.receiveShadow = true;
+    K.frustumCulled = false;
+    this.panji = K;
+    this.g.add(K);
+  }
   langkah(t, fokus) {
+    if (this.pulau) {
+      const M = new THREE.Matrix4(),
+        q = new THREE.Quaternion(),
+        Y = new THREE.Vector3(0, 1, 0);
+      this.pulau.d.forEach((d, i) => {
+        const y = d.y + Math.sin(t * 0.35 + d.w) * 0.8;
+        M.compose(
+          new THREE.Vector3(d.x, y, d.z),
+          q.setFromAxisAngle(Y, d.w + t * 0.01),
+          new THREE.Vector3(d.b, d.b, d.b),
+        );
+        this.pulau.I.setMatrixAt(i, M);
+      });
+      this.pulau.I.instanceMatrix.needsUpdate = true;
+      for (const k of this.pulau.k || []) {
+        k.position.y = k.userData.y + Math.sin(t * 0.35 + k.userData.w) * 0.8;
+      }
+    }
     this.uL.t.value = t;
     this.uD.t.value = t;
     this.uF.wkt.value = t;

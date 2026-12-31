@@ -13,10 +13,10 @@ python panggung_3d.py rekam <folder> --adegan mulai --suara campur.wav --out jur
 ```
 
 - `siapkan` menyalin panggung ke folder kerja dan mengunduh dua tokoh contoh, 38 MB, berlisensi CC0. Itu unduhan, jadi tunggu "ya". `--tanpa-model` melewatinya, dan hanya adegan `studio` yang jalan. Berkas yang sudah kamu ubah tidak ditimpa.
-- `lembar` dan `rekam` memakai Chrome atau Edge yang sudah ada, tanpa jendela, dengan profil sementara. Kartu grafis tidak wajib. Tanpa kartu grafis satu gambar 960 x 540 sekitar 0,5 sampai 2 detik.
+- `lembar` dan `rekam` memakai Chrome atau Edge yang sudah ada, tanpa jendela, dengan profil sementara. Kartu grafis tidak wajib. Tanpa kartu grafis satu gambar 960 x 540 sekitar 0,5 sampai 5 detik, paling lama di adegan yang memakai efek besar.
 - three.js dan three-vrm diambil peramban dari jsDelivr dengan versi yang dikunci. Tanpa internet: `--pustaka <folder node_modules>`.
 
-Lima adegan jadi untuk dibaca dan disalin: `mulai` (satu tebasan, paling pendek, mulai dari sini), `kombo` (terjang, tiga tebasan, tangkisan, balasan, skill, tanpa potongan kamera), `ultimate` (9 bidikan), `giliran` (pose ditahan, celah yang mendingin, gerhana), `studio` (boneka balok, dunia diganti kawanan sabit, jam raksasa dirakit, langit robek).
+Lima adegan jadi untuk dibaca dan disalin: `mulai` (satu tebasan, paling pendek, mulai dari sini), `kombo` (8 detik: terjang, tiga tebasan, tangkisan, balasan, hujan pedang cahaya, tanpa potongan kamera), `ultimate` (11,2 detik: gerbang di atas awan, tinta, ledakan, tiga tiang tumbang), `giliran` (9,6 detik: garis serangan, galaksi, sosok raksasa yang meremas planet, hujan meteor, kristal), `studio` (9,6 detik: boneka balok, kawanan sabit, jam raksasa dirakit lalu meledak). Keempat yang panjang memakai kisi 150 ketukan per menit, dan petanya dijelaskan di `adegan-megah.md`.
 
 ## 2. Badan: `Lakon`
 
@@ -62,6 +62,8 @@ Kalau ada potongan, daftarkan detiknya di `lompat` supaya kainnya disusun ulang 
 | `BilahCahaya` | hujan pedang cahaya yang menancap | `n`, `R`, `jeda`, `jatuh` |
 | `Lampu` | cahaya titik yang mengenai badan dan lantai | `pusat`, `kuat` 20 sampai 120 |
 
+Efek besar seperti ledakan bervolume, tiang tumbang, planet, dan sosok raksasa ada di bagian 6 `adegan-megah.md`.
+
 `Lampu` dipasangkan ke setiap kilat inti. Tanpa itu efeknya terasa ditempel.
 
 ## 5. Layar dan dunia
@@ -71,9 +73,9 @@ Di fungsi `tiap(t)`, `denyut(t, kena, lama)` memberi 1 lalu turun ke 0.
 - `pg.atur({...})`: `bias` pendar (0,2 sampai 0,3), `redup` gelapkan dunia tanpa menggelapkan tokoh, `pusar` buram pancar (0,05 biasa, 0,4 puncak), `pisah` belang warna di tepi, `kilat` layar terang, `palang` palang film, `tinta: 1` dengan `ambang`, `benih`, `laju` untuk gambar tinta, `balik: 1` untuk membalik.
 - `A.kilau(warna, tepi, isi)` menyalakan tepi badan. Di korban saat kena: `tepi` 4 sampai 5 selama 0,2 detik.
 - `D.pilih('senja' | 'badai' | 'hampa')` dan `D.cahaya(...CAHAYA.senja)` mengganti langit dan lampunya. `D.uF.retakP` retakan lantai yang menyala.
-- `ukiran(R0, R1, sudut, setengahLebar, warna)` di `adegan/studio.js` membuat logam gelap yang hanya tepi dan ukirannya menyala. Pasangannya `busur` dan `roda` untuk potongan cincin dan roda gigi. `D.uL.<atas|tengah|bawah|awanT|awanG|surya>` mengecat langit per babak.
+- `ukiran(R0, R1, sudut, setengahLebar, warna)` di `mesin/hiasan.js` membuat logam gelap yang hanya tepi dan ukirannya menyala. Pasangannya `busur` dan `roda` untuk potongan cincin dan roda gigi. `D.uL.<atas|tengah|bawah|awanT|awanG|surya>` mengecat langit per babak.
 
-**Yang sering merusak gambar.** Daun, serpih, atau batu yang lewat persis di depan lensa: kecilkan menurut jaraknya ke kamera, seperti daun di `mesin/dunia.js`. Jubah yang tembus badan di bidikan dekat: pelankan `angin` di detik itu.
+**Yang sering merusak gambar.** Daun, serpih, atau batu yang lewat persis di depan lensa: kecilkan menurut jaraknya ke kamera, seperti daun di `mesin/dunia.js`. Kain yang tembus badan atau kain lain: jarak dorongnya ada di `langkah` di `mesin/tokoh.js`, dan kain luar sudah digambar 3 sampai 8 cm lebih dekat ke kamera supaya tembusan kecil tidak terlihat. Lapisan dalam jubahnya justru digambar 12 cm lebih jauh, sebab lipatan yang cepat membuatnya muncul sebagai belang di sisi luar. Kalau masih tembus, pelankan `angin` di detik itu.
 
 **Kilat.** Ukur videonya dengan `bedah_klip.py`, paling banyak tiga per detik. Yang paling sering melanggar bukan `kilat`, tapi `tinta`: `benih` yang melompat mengganti seluruh garis latarnya, dan itu dihitung. Dalam satu babak tinta, geser `benih` 0,012 saja per gambar supaya garisnya mengalir, kunci `pusat`, dan lompatkan `benih` hanya saat `balik` berganti.
 

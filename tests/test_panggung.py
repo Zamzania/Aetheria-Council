@@ -88,7 +88,7 @@ class Panggung(unittest.TestCase):
         for nama in ("../index", "tidak_ada"):
             with self.assertRaises(SystemExit):
                 P.gambar(self.d, nama, [0], 320, self.d, None, None)
-        self.assertEqual(P.akhir(self.d, "ultimate"), 9.2)
+        self.assertEqual(P.akhir(self.d, "ultimate"), 11.2)
         self.assertEqual(P.angka("0.5, 1"), [0.5, 1.0])
         for salah in ("a", "", "-1"):
             with self.assertRaises(SystemExit):

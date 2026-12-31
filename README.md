@@ -2,12 +2,12 @@
 
 ![Peta delapan tim mengelilingi satu meja: studio game, efek, desain, musik, pasar, komunitas, riset, dan ekonomi](plugins/aetheria-council/assets/peta.png)
 
-86 skill dan delapan tim ahli untuk [Claude Code](https://claude.com/claude-code), dibuat supaya irit limit, ditambah mode belajar.
+87 skill dan delapan tim ahli untuk [Claude Code](https://claude.com/claude-code), dibuat supaya irit limit, ditambah mode belajar.
 
-- **Satu pekerjaan, satu skill.** 74 skill seperti `studio-bos`, `desain-poster`, atau `riset-sidang` mengerjakan satu hal sampai selesai, dengan langkah, contoh jadi yang angkanya dihitung, kesalahan yang sering, dan ukuran lulusnya. [Lihat semua skill](plugins/aetheria-council/README.md#semua-skill).
+- **Satu pekerjaan, satu skill.** 75 skill seperti `studio-bos`, `desain-poster`, atau `riset-sidang` mengerjakan satu hal sampai selesai, dengan langkah, contoh jadi yang angkanya dihitung, kesalahan yang sering, dan ukuran lulusnya. [Lihat semua skill](plugins/aetheria-council/README.md#semua-skill).
 - **Pekerjaan besar, satu tim.** 49 peran di delapan tim. Satu agent satu pekerjaan, lalu ada penilai yang meluluskan atau mengembalikan revisi. Sesi yang kamu ajak bicara jadi produsernya.
 
-*86 skills and eight agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, web, motion, engine-neutral 3D for games), music, events and community, academic research, economics, and market analysis, plus a tutor mode for all of them. Everything is written in Indonesian. The answers come in whatever language you use.*
+*87 skills and eight agent teams for Claude Code: game studio, cinematic VFX and SFX, design (graphic, web, motion, engine-neutral 3D for games), music, events and community, academic research, economics, and market analysis, plus a tutor mode for all of them. Everything is written in Indonesian. The answers come in whatever language you use.*
 
 | Tim | Perintah | Untuk apa | Peran |
 | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ Satu pekerjaan:
 /aetheria-council:studio-bos boss kapal hantu untuk 4 pemain
 /aetheria-council:efek-ultimate peniup kaca, 6 detik, untuk gim aksi
 /aetheria-council:efek-panggung-3d tangkisan pedang, kameranya kayak di klip.mp4
+/aetheria-council:efek-ketukan sinematikku sudah bagus tapi kurang megah
 /aetheria-council:desain-logo bengkel sepeda di kolong jembatan
 /aetheria-council:musik-lirik bait dua-ku cuma mengulang bait satu
 /aetheria-council:riset-sidang sidang Kamis, aku takut soal metode
@@ -163,7 +164,7 @@ Baris misi adalah **taksiran** dalam ribu token setara, dengan mode bawaan masin
 
 Yang membuatnya irit:
 
-- Dari 86 skill, hanya satu yang deskripsinya terbaca di setiap sesi. Sisanya dibaca waktu dipanggil, sekitar 1.300 sampai 2.800 token per skill.
+- Dari 87 skill, hanya satu yang deskripsinya terbaca di setiap sesi. Sisanya dibaca waktu dipanggil, sekitar 1.300 sampai 2.800 token per skill.
 - `claude plugin details aetheria-council` menulis sekitar 3.350 token, karena ia menjumlah semua deskripsi, termasuk yang tidak dimuat. Yang benar-benar masuk sesi kelihatan lewat `/context`.
 - Skill satu pekerjaan berjalan tanpa agent sama sekali.
 - Agent dipakai hanya kalau perlu mata kedua atau kerjanya panjang. Agent baru selalu mulai dari sekitar 10 ribu token.
@@ -233,9 +234,9 @@ Ditulis jujur supaya kamu tahu bagian mana yang masih perlu mata dan telinga:
 - Skripnya diuji di Linux, belum di Windows.
 - Belum ada tim atau skill satu pekerjaan yang dijalankan sampai selesai di Claude Code. Yang sudah dicek: plugin terpasang, semua agent dan skill terbaca, dan semua rujukan berkas ada. Karena itu angka hemat per misi di atas masih taksiran.
 - Di mode hemat, sebagian peran dirangkap sesi utama. Mutunya terhadap tim besar belum dibandingkan. Kalau hasilnya kurang, minta mode `biasa`.
-- Contoh jadi di 74 skill satu pekerjaan memakai cerita dan data karangan, kecuali disebut sumbernya. Angkanya dihitung ulang, tetapi belum dibandingkan dengan hasil proyek sungguhan.
+- Contoh jadi di 75 skill satu pekerjaan memakai cerita dan data karangan, kecuali disebut sumbernya. Angkanya dihitung ulang, tetapi belum dibandingkan dengan hasil proyek sungguhan.
 - Kartu Roblox, Godot, Unity, dan Unreal ditulis dari bacaan, dan tiga yang terakhir dicocokkan dengan dokumentasi resminya. `cek_glb.py` diuji dengan ekspor Blender 5.3 dan berkas rusak buatan sendiri, belum dengan impor di mesin game.
-- Kartu suara, `racik_sfx.py`, dan `ukur_audio.py` bersandar pada pengukuran. Tidak ada yang mendengar hasilnya.
+- Kartu suara, `racik_sfx.py`, `racik_adegan.py`, dan `ukur_audio.py` bersandar pada pengukuran. Tidak ada yang mendengar hasilnya.
 - Panggung 3D dijalankan di Chromium di Linux tanpa kartu grafis, dengan pustaka dari folder lokal. Belum dibuka di Windows, dan pengambilan pustaka dari jsDelivr belum dicoba dari sini. Belum ada jurus yang dibangun sampai jadi di mesin game lalu dibandingkan dengan panggungnya, dan belum ada yang memainkannya.
 - Audit naskah diuji dengan berkas Word dari Pandoc dan LibreOffice, belum dengan skripsi sungguhan dari Microsoft Word.
 - Pencarian ke Crossref dan OpenAlex diuji dengan jawaban tiruan.

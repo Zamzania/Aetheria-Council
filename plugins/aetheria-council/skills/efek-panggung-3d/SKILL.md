@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Panggung 3D
 
-Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `adegan-3d.md`, `panggung-3d.md`, dan `gaya-gim.md` di `{akar}/skills/efek/referensi/`. Untuk ultimate tambah `ultimate.md`, untuk serangan tambah `kena-dan-kombo.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `adegan-3d.md`, `panggung-3d.md`, dan `gaya-gim.md` di `{akar}/skills/efek/referensi/`. Untuk ultimate tambah `ultimate.md` dan `adegan-megah.md`, untuk serangan tambah `kena-dan-kombo.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Efek gim besar terasa besar karena badan, kain, kamera, dan cahayanya bekerja bersama. Di gambar datar keempatnya tidak ada, dan partikel sebagus apa pun tidak menggantikannya. Skill ini menyusun semuanya di satu adegan 3D yang bisa diputar, digeser per frame, dan disandingkan dengan klip contoh, sebelum satu pun dipasang ke mesin gim.
 
@@ -28,14 +28,14 @@ Efek gim besar terasa besar karena badan, kain, kamera, dan cahayanya bekerja be
 5. **Kamera.** Bertarung: satu bidikan yang mengitari pasangan. Ultimate: tiap bidikan punya tugas, dan pergantiannya ditutup sesuatu.
 6. **Tujuh lapisan, satu per satu**, urut dari yang paling penting: bentuk utama, cahaya titik, garis tajam, kilat inti, percikan, puing, asap, lalu bekas di lantai. Lihat lembarnya sesudah tiap dua lapisan.
 7. **Dunia ikut kena.** Tepi badan korban menyala, lantai berganti warna, latar turun ke gelap tepat sebelum terang, daun dan kain tersapu.
-8. **Puncaknya:** tinta dari adegan yang sama, warna dibalik kalau ultimate, lalu warna kembali saat latarnya masih gelap.
+8. **Puncaknya:** tinta dari adegan yang sama, warna dibalik kalau ultimate, lalu warna kembali saat latarnya masih gelap. Ledakannya `Gumpal`, bukan bola cahaya, dan sesudahnya ada susulan dan benda yang rusak.
 9. **Sandingkan.** `panggung_3d.py lembar --acuan`. Nilai tiap pasangan menurut bagian 8 `adegan-3d.md`, kerjakan ulang **satu** momen terendah, lalu sandingkan lagi. Paling sedikit dua putaran.
-10. **Suara dan video.** `racik_sfx.py` dari lembar ketukan yang sama, lalu `panggung_3d.py rekam --suara campur.wav`. Ukur hasilnya dengan `bedah_klip.py`: kilat paling banyak tiga per detik.
+10. **Suara dan video.** `racik_sfx.py` untuk satu jurus, atau `racik_adegan.py` untuk adegan yang punya musik, dari ketukan yang sama, lalu `panggung_3d.py rekam --suara campur.wav`. Ukur hasilnya dengan `bedah_klip.py`: kilat paling banyak tiga per detik.
 11. **Pindahkan** angkanya ke mesin menurut bagian 7 `panggung-3d.md`: baris pose, kunci kamera, waktu tiap lapisan.
 
 ## Contoh jadi
 
-Tangkisan pas untuk pendekar pedang, gaya aksi. Contohnya klip permainan yang tangkisannya diperlambat hampir satu detik. Ini potongan dari `adegan/kombo.js`, detik 2,04 sampai 3,16, dan bisa dijalankan.
+Tangkisan pas untuk pendekar pedang, gaya aksi. Contohnya klip permainan yang tangkisannya diperlambat hampir satu detik. Ini potongan dari `adegan/kombo.js`, waktu gerak 2,04 sampai 3,16, dan bisa dijalankan. Di videonya daftar `PETA` menggesernya sedikit supaya bilahnya bertemu tepat di detik 2,4.
 
 > **Sebab:** pedang lawan jatuh dari atas, dan pendekarnya menahan dengan bilah melintang tepat sebelum kena.
 > **Warna:** semua serangannya biru. Emas hanya keluar di sini, jadi pemain tahu ini tangkisan tanpa membaca tulisan.

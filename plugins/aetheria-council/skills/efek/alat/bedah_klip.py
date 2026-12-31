@@ -68,6 +68,7 @@ def ukur_gambar(rgb):
     petak = linear.reshape(len(rgb), H // 3, 3, W // 3, 3).mean((2, 4))
     return {"petak": petak, "terang": terang.mean((1, 2)), "kontras": terang.std((1, 2)), "jenuh": (sat * maks).mean((1, 2)),
             "beda": beda, "hitam": (terang < 0.06).mean((1, 2)), "putih": (terang > 0.9).mean((1, 2)),
+            "silau": (linear > 0.8).mean((1, 2)), "gelap": (terang < 0.157).mean((1, 2)),
             "warna": rgb.reshape(len(rgb), -1, 3).mean(1)}
 
 
@@ -208,6 +209,45 @@ def kilatan(petak, fps):
     return balik, terbanyak / 2
 
 
+def tempo(stereo):
+    """Denyut musiknya: bpm yang paling banyak menampung awal bunyi, kekuatannya (0 sampai 1), dan batas kebetulan."""
+    mono, lompat, jendela = stereo.mean(1), SR // 100, 1024
+    n = max(0, (len(mono) - jendela) // lompat)
+    if n < 300:
+        return None
+    hann, alir, keras, lalu = np.hanning(jendela), np.zeros(n), np.zeros(n), None
+    for i in range(n):
+        spek = np.abs(np.fft.rfft(mono[i * lompat:i * lompat + jendela] * hann))
+        if lalu is not None:
+            alir[i] = np.maximum(np.log1p(100 * spek) - np.log1p(100 * lalu), 0).mean()
+            keras[i] = np.maximum(spek - lalu, 0).sum()
+        lalu = spek
+    lokal = np.array([np.median(alir[max(0, i - 25):i + 26]) for i in range(n)])
+    letak = np.array(puncak_lokal(alir, 7, lokal * 1.5 + alir.std() * 0.5), int)
+    if len(letak) < 8:
+        return None
+    # yang keras lebih menentukan: tanpa bobot, gesek 1/16 yang rata saling menghapus dan denyutnya tidak terbaca
+    saat, bobot = letak / 100, np.array([keras[k:k + 7].sum() for k in letak])
+    bpm = np.arange(70, 180, 0.25)
+    kunci = lambda t: np.abs(np.exp(2j * np.pi * t[None, :] * bpm[:, None] / 60) @ bobot) / bobot.sum()  # noqa: E731
+    acak, k = np.random.default_rng(1), kunci(saat)
+    batas = np.percentile([kunci(acak.uniform(0, n / 100, len(saat))).max() for _ in range(40)], 95)
+    return float(bpm[k.argmax()]), float(k.max()), float(batas)
+
+
+def sesudah_puncak(g, fps, puncak=None, lama=1.5):
+    """Isi gambar sesudah hantaman terbesar: bagian silau, bagian gelap, dan kejadian susulan per detik."""
+    b = g["beda"]
+    i = int(round(puncak * fps)) if puncak is not None else int(np.argmax(np.convolve(b, np.ones(max(1, int(fps * 0.3))), "same")))
+    i = min(max(0, i), len(b) - 1)
+    j = min(len(b), i + max(3, int(lama * fps)))
+    lokal = np.array([np.median(b[max(0, k - 5):k + 6]) for k in range(len(b))])
+    susulan = [k for k in range(i + int(fps * 0.1), j - 1) if b[k] > 1.35 * lokal[k] + 0.003 and b[k - 1] <= b[k] > b[k + 1]]
+    return {"detik": i / fps, "silau": float(g["silau"][i:j].mean()), "gelap": float(g["gelap"][i:j].mean()),
+            "susulan": len(susulan) / max(1 / fps, (j - i) / fps),
+            "warna": [nama_warna(g["warna"][min(j - 1, k)]) for k in (i + 2, (i + j) // 2, j - 1)]}
+
+
 def kejadian_gambar(g, fps):
     b, k = g["beda"], []
     lokal = np.array([np.median(b[max(0, i - int(fps / 2)):i + int(fps / 2) + 1]) for i in range(len(b))])
@@ -266,7 +306,7 @@ def lembar_kontak(jalur, keluar, saat, fps):
              f"fps={fps},select='{pilih}',scale=300:-2,tile={kolom}x{baris}:padding=4", "-frames:v", "1", keluar)
 
 
-def laporan(jalur, inf, g, s, fps, saat):
+def laporan(jalur, inf, g, s, fps, saat, denyut=None, puncak=None):
     n = len(g["terang"])
     L = [f"# Bedah klip: {os.path.basename(jalur)}", "",
          f"{inf['durasi']:.2f} detik, {inf['lebar']}x{inf['tinggi']}, diukur {fps:g} frame per detik.", ""]
@@ -291,6 +331,17 @@ def laporan(jalur, inf, g, s, fps, saat):
           f"Paling banyak {per_detik:g} kilatan dalam satu detik. "
           + ("LEBIH dari 3: kurangi atau sediakan versi tenang (WCAG 2.3.1)." if per_detik > 3 else "Masih di batas 3 per detik (WCAG 2.3.1)."),
           "Yang dihitung hanya kilat yang mengenai seperempat layar atau lebih, dan kilat merah jenuh tidak diukur di sini.", ""]
+    p = sesudah_puncak(g, fps, puncak)
+    L += ["## Sesudah puncak", "",
+          f"Puncak gambarnya di {p['detik']:.2f} dtk" + (". Kalau meleset, ulangi dengan --puncak." if puncak is None else ".")
+          + f" Selama 1,5 detik sesudahnya: silau {p['silau'] * 100:.1f}% layar, gelap {p['gelap'] * 100:.0f}% layar, "
+          f"{p['susulan']:.1f} kejadian susulan per detik, warna {' ke '.join(p['warna'])}.",
+          "Pembanding dari enam ledakan gim yang diukur: silau 1,5 sampai 8%, gelap 16 sampai 36% di lima dari enam, susulan 0,3 sampai 4 per detik.", ""]
+    if s:
+        L += ["## Denyut musik", "", "Tidak cukup bunyi untuk diukur." if not denyut else
+              f"Paling cocok {denyut[0]:.0f} ketukan per menit, satu ketukan {60 / denyut[0]:.2f} dtk atau {60 / denyut[0] * fps:.1f} frame. "
+              f"Kekuatannya {denyut[1]:.2f}, batas kebetulan {denyut[2]:.2f}. "
+              + ("Denyutnya jelas." if denyut[1] > denyut[2] * 1.15 else "Belum jelas, jangan dipakai sebagai patokan."), ""]
     L += ["## Garis waktu per 0,5 detik", "",
           "| Detik | Terang | Gerak | Warna |" + (" Volume | Berat di | Hantaman |" if s else ""),
           "|---|---|---|---|" + ("---|---|---|" if s else "")]
@@ -325,6 +376,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="folder hasil, dibuat kalau belum ada")
     ap.add_argument("--fps", type=float, help="frame per detik yang diukur (bawaan: mengikuti klip, paling tinggi 60)")
     ap.add_argument("--potong", help="bagian layar yang diukur, format ffmpeg lebar:tinggi:x:y, misalnya kalau ada bingkai blur")
+    ap.add_argument("--puncak", type=float, help="detik hantaman terbesar, kalau tebakan alatnya meleset")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if not os.path.isfile(a.klip):
@@ -337,7 +389,8 @@ def main(argv=None):
     fps = a.fps or min(60.0, inf["fps"])
     g = ukur_gambar(baca_gambar(a.klip, fps, a.potong))
     n = len(g["terang"])
-    s = ukur_suara(baca_suara(a.klip), fps, n) if inf["suara"] else None
+    bunyi = baca_suara(a.klip) if inf["suara"] else None
+    s = ukur_suara(bunyi, fps, n) if inf["suara"] else None
     penting = {i for i, _, b in sorted(kejadian_gambar(g, fps), key=lambda k: -k[2])[:12]}
     if s:
         penting |= {i for i, _ in sorted(hantaman(s, fps), key=lambda k: -k[1])[:6]}
@@ -345,7 +398,7 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     tulis_csv(os.path.join(a.out, "data.csv"), g, s, fps)
     lembar_kontak(a.klip, os.path.join(a.out, "lembar.png"), saat, fps)
-    md = laporan(a.klip, inf, g, s, fps, saat)
+    md = laporan(a.klip, inf, g, s, fps, saat, tempo(bunyi) if s else None, a.puncak)
     with open(os.path.join(a.out, "laporan.md"), "w", encoding="utf-8") as f:
         f.write(md)
     print(md)
