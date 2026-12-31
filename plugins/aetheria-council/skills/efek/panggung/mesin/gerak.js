@@ -73,8 +73,9 @@ export class Lakon {
       delete k.e;
       return { ...k, e: x.e || 'io', t: x.t };
     });
+    this.potong = this.k.filter((x) => x.e === 'd').map((x) => x.t);
   }
-  di(t) {
+  mentah(t) {
     const K = this.k;
     if (t <= K[0].t) return K[0];
     if (t >= K[K.length - 1].t) return K[K.length - 1];
@@ -93,6 +94,86 @@ export class Lakon {
       else if (Array.isArray(x)) o[n] = x.map((v, j) => v + (y[j] - v) * u);
       else o[n] = x + (y - x) * u;
     }
+    return o;
+  }
+  // Pose jadi: tiap bagian dibaca pada waktunya sendiri, ditambah lajakan dan napas. Tangan kanan, bilah, akar, dan hadap tetap di t, jadi kena jatuh di frame yang sama.
+  // Tetap fungsi murni dari t (bilahDi dan kamera memanggilnya di waktu mana saja) dan tidak pernah membaca melewati potongan 'd'.
+  di(t) {
+    let lo = -1e9,
+      hi = 1e9;
+    for (const x of this.potong) {
+      if (x <= t) lo = x;
+      else {
+        hi = x - 1e-5;
+        break;
+      }
+    }
+    const S = (d) => this.mentah(jepit(t + d, lo, hi)),
+      n = 8,
+      D = 0.022,
+      R = [];
+    for (let i = 0; i <= n; i++) R.push(S(-i * D));
+    const P = R[0],
+      o = { ...P },
+      da = S(0.02),
+      ke = S(0.036),
+      be = S(-0.036),
+      ki = S(-0.03);
+    o.k = ke.k;
+    o.s = da.s;
+    o.sB = be.s;
+    o.p = ki.p;
+    for (const c of ['tL', 'eL', 'jL', 'mL', 'cL']) o[c] = be[c];
+    for (const c of ['fR', 'fL', 'yR', 'yL', 'nR', 'nL', 'lR', 'lL']) o[c] = ki[c];
+    // lajakan: jawaban pegas atas kecepatan 0,18 detik terakhir; lewat 2-3 frame sesudah berhenti (tangan pedang mulai satu frame belakangan supaya kena tidak bergeser), berbalik sedikit, lalu diam
+    for (const [c, g] of [
+      ['s', 0.42],
+      ['k', 0.3],
+      ['p', 0.2],
+      ['h', 0.35],
+      ['tR', 0.24],
+      ['tL', 0.6],
+      ['b', 0.16],
+    ]) {
+      const x = [0, 0, 0];
+      for (let i = 0; i < n; i++) {
+        const u = (i + 0.5) * D - (c === 'tR' || c === 'b' ? 0.024 : 0),
+          w = u < 0 ? 0 : g * Math.exp(-u / 0.09) * Math.sin((Math.PI * u) / 0.075);
+        for (let j = 0; j < 3; j++) x[j] += (R[i][c][j] - R[i + 1][c][j]) * w;
+      }
+      const m = c.length === 1 && c !== 'h' && c !== 'b' ? 16 : c === 'h' ? 0.07 : 0.14,
+        l = Math.hypot(...x),
+        f = l > m ? m / l : 1;
+      o[c] = o[c].map((v, j) => v + x[j] * f);
+    }
+    // badan melengkung melawan percepatan akar: meringkuk saat direm atau mendarat, membusur saat naik
+    const v = (a, b) => R[a].akar.map((q, j) => (q - R[b].akar[j]) / ((b - a) * D)),
+      va = v(0, 3),
+      vb = v(3, 6),
+      h = (P.hadap * Math.PI) / 180,
+      ax = (va[0] - vb[0]) / 0.066,
+      ay = (va[1] - vb[1]) / 0.066,
+      az = (va[2] - vb[2]) / 0.066,
+      maju = ax * Math.sin(h) + az * Math.cos(h),
+      kiri = ax * Math.cos(h) - az * Math.sin(h);
+    o.lengkung = [jepit(-maju * 0.16 + ay * 0.16, -13, 15), jepit(kiri * 0.14, -9, 9)];
+    // pose tahan: napas dan pindah tumpuan, makin tenang badannya makin terbaca
+    let g = 0;
+    for (let i = 0; i < 6; i++)
+      for (const c of ['tR', 'akar']) g += Math.hypot(...R[i][c].map((q, j) => q - R[i + 1][c][j]));
+    g += Math.hypot(...ke.tR.map((q, j) => q - P.tR[j]));
+    const T = Math.exp(-g * 5),
+      na = Math.sin(t * 3.3),
+      ay2 = Math.sin(t * 1.75 + 0.8),
+      udara = jepit((P.akar[1] - 0.2) * 2, 0, 1) * T;
+    o.napas = na * T;
+    o.s = [o.s[0] - 1.9 * na * T, o.s[1] + 1.4 * ay2 * T, o.s[2] - 1.6 * ay2 * T];
+    o.k = [o.k[0] + 1.3 * Math.sin(t * 3.3 - 0.7) * T, o.k[1] - 2 * Math.sin(t * 1.75) * T, o.k[2] + 1.2 * ay2 * T];
+    o.p = [o.p[0], o.p[1], o.p[2] + 2.2 * ay2 * T];
+    o.h = [o.h[0] + 0.016 * ay2 * T, o.h[1] + 0.006 * na * T + 0.04 * Math.sin(t * 2.6) * udara, o.h[2]];
+    o.tL = [o.tL[0] + 0.012 * ay2 * T, o.tL[1] + 0.012 * na * T, o.tL[2] + 0.01 * Math.sin(t * 2.3) * T];
+    o.fL = o.fL.map((q, j) => q + [0, 0.035, 0.05][j] * Math.sin(t * 2.2 + 1) * udara);
+    o.fR = o.fR.map((q, j) => q + [0, 0.03, -0.05][j] * Math.sin(t * 2.2 - 0.4) * udara);
     return o;
   }
 }
@@ -168,15 +249,18 @@ export class Rangka {
       }
     p.hips = hp;
     const qs = Qe(P.s),
-      sebagian = (w) => new THREE.Quaternion().slerp(qs, w);
+      qw = Qe(P.sB || P.s),
+      [bx, bz] = P.lengkung || [0, 0],
+      tekuk = (w) => Qe([bx * w, 0, bz * w]); // pinggang tertinggal, dada mendahului: badan jadi huruf S saat memutar, huruf C saat direm
+
     pasang('spine', 'hips');
-    q.spine = qh.clone().multiply(sebagian(0.3));
+    q.spine = qh.clone().multiply(new THREE.Quaternion().slerp(qw, 0.34)).multiply(tekuk(0.45));
     pasang('chest', 'spine');
-    q.chest = qh.clone().multiply(sebagian(0.65));
+    q.chest = qh.clone().multiply(qw.clone().slerp(qs, 0.5).slerp(new THREE.Quaternion(), 0.32)).multiply(tekuk(0.8));
     pasang('upperChest', 'chest');
-    q.upperChest = qh.clone().multiply(qs);
+    q.upperChest = qh.clone().multiply(qs).multiply(tekuk(1));
     pasang('neck', 'upperChest');
-    const qk = Qe(P.k);
+    const qk = Qe(P.k).multiply(tekuk(-0.55));
     q.neck = q.upperChest.clone().multiply(new THREE.Quaternion().slerp(qk, 0.4));
     pasang('head', 'neck');
     q.head = q.upperChest.clone().multiply(qk);
@@ -195,7 +279,12 @@ export class Rangka {
       const netral = V(s * 0.55, -0.8, 0)
         .applyQuaternion(q.upperChest)
         .normalize();
-      const qb = new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(netral, ar), 0.16);
+      const qb = new THREE.Quaternion()
+        .slerp(
+          new THREE.Quaternion().setFromUnitVectors(netral, ar),
+          0.15 + 0.17 * jepit(ar.y * 0.7 + 0.5, 0, 1) * jepit(tangan[S].distanceTo(b0) / 0.5, 0, 1),
+        )
+        .multiply(new THREE.Quaternion().setFromAxisAngle(Z, s * (P.napas || 0) * 0.035));
       q[nm + 'Shoulder'] = qb.multiply(q.upperChest);
       pasang(nm + 'UpperArm', nm + 'Shoulder');
       const kut = V(...P['e' + S]);
@@ -265,15 +354,21 @@ export class Rangka {
       q[nm + 'Foot'] = new THREE.Quaternion()
         .setFromAxisAngle(Y, yaw)
         .multiply(new THREE.Quaternion().setFromAxisAngle(X, (P['n' + S] * Math.PI) / 180));
-      if (P['l' + S]) {
+      const lepas = Math.max(P['l' + S], jepit((P['f' + S][1] - 0.06) * 3, 0, 0.7));
+      if (lepas) {
         q[nm + 'Foot'].slerp(
-          q[nm + 'LowerLeg'].clone().multiply(new THREE.Quaternion().setFromAxisAngle(X, 0.75)),
-          P['l' + S],
+          q[nm + 'LowerLeg'].clone().multiply(new THREE.Quaternion().setFromAxisAngle(X, 1.0)),
+          lepas,
         );
       }
       q[nm + 'Toes'] = q[nm + 'Foot']
         .clone()
-        .multiply(new THREE.Quaternion().setFromAxisAngle(X, (-Math.max(0, P['n' + S]) * 0.8 * Math.PI) / 180));
+        .multiply(
+          new THREE.Quaternion().setFromAxisAngle(
+            X,
+            ((-Math.max(0, P['n' + S]) * 0.8 * Math.PI) / 180) * (1 - lepas) + 0.35 * lepas,
+          ),
+        );
     }
     // pusat genggaman
     p.genggam = p.rightHand.clone().add(V(-0.075, -0.03, 0).applyQuaternion(q.rightHand));
@@ -307,22 +402,27 @@ export function terapkan(vrm, hasil, P, rehat) {
     const o = H.getNormalizedBoneNode(n);
     if (o) o.quaternion.copy(kon(hasil.q[INDUK[n]].clone().invert().multiply(hasil.q[n])));
   }
+  // jari: kepalan rapat saat menggenggam; tangan bebas terbuka bergiliran (telunjuk paling lurus) dan merenggang
+  const kiri = Math.max(P.cL, P.dua > 0.5 ? 1 : 0);
   for (const [s, c, t] of [
-    ['left', P.cL, 1],
+    ['left', kiri, 1],
     ['right', P.cR, -1],
-  ])
-    for (const j of JARI)
+  ]) {
+    const buka = 1 - jepit(c, 0, 1);
+    JARI.forEach((j, nj) =>
       ['Proximal', 'Intermediate', 'Distal'].forEach((r, i) => {
-        let o = H.getNormalizedBoneNode(s + j + (j === 'Thumb' ? ['Metacarpal', 'Proximal', 'Distal'][i] : r));
+        const jempol = j === 'Thumb',
+          o = H.getNormalizedBoneNode(s + j + (jempol ? ['Metacarpal', 'Proximal', 'Distal'][i] : r));
         if (!o) return;
-        const g =
-          j === 'Thumb'
-            ? [0, 0.5, 0.45][i] * c
-            : [1.25, 1.55, 0.9][i] * c * (j === 'Little' ? 1.05 : 1) + (i === 0 ? (1 - c) * 0.05 : 0);
-        const q =
-          j === 'Thumb'
-            ? new THREE.Quaternion().setFromAxisAngle(Y, -t * g)
-            : new THREE.Quaternion().setFromAxisAngle(Z, -t * g);
+        const g = jempol
+          ? [0.12 * c - 0.32 * buka, 0.62 * c + 0.08, 0.6 * c + 0.05][i]
+          : [1.3, 1.6, 0.95][i] * c * (1 + (nj - 2) * 0.03) +
+            buka * [(nj - 1) * 0.09 - 0.03, 0.05 + (nj - 1) * 0.05, 0.04][i];
+        const q = new THREE.Quaternion().setFromAxisAngle(jempol ? Y : Z, -t * g);
+        if (i === 0 && !jempol) q.premultiply(new THREE.Quaternion().setFromAxisAngle(Y, t * (nj - 2.4) * 0.13 * buka));
+        if (jempol && i === 0) q.premultiply(new THREE.Quaternion().setFromAxisAngle(X, 0.35 * c));
         o.quaternion.copy(kon(q));
-      });
+      }),
+    );
+  }
 }

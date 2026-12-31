@@ -214,27 +214,78 @@ export class KristalBesar {
     Object.assign(this, o);
     const n = o.n ?? 26,
       r = acak(o.seed ?? 41);
-    const g = new THREE.CylinderGeometry(0.36, 0.5, 1, 6, 1).toNonIndexed();
-    {
-      const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + 0.5);
-    }
-    const uj = new THREE.ConeGeometry(0.36, 0.42, 6, 1).toNonIndexed();
-    uj.translate(0, 1.21, 0);
+    // prisma dengan sisi lebar dan sempit berselang; sisi.x jarak dari tengah sisi, sisi.y setengah lebar, sisi.z nomor sisi: dari situ bingkai tepinya dihitung
     const G = new THREE.BufferGeometry();
-    G.setAttribute(
-      'position',
-      new THREE.BufferAttribute(new Float32Array([...g.attributes.position.array, ...uj.attributes.position.array]), 3),
-    );
-    G.computeVertexNormals();
+    {
+      const sd = [0, 78, 118, 180, 262, 300, 360].map((x) => (x * Math.PI) / 180),
+        P = [],
+        S = [],
+        puncak = [0.17, 1.46, -0.1],
+        tt = (a, R, y) => [Math.sin(a) * R, y, Math.cos(a) * R];
+      for (let i = 0; i < 6; i++) {
+        const a = sd[i],
+          b = sd[i + 1],
+          h = Math.sin((b - a) / 2),
+          b0 = h * 0.5,
+          b1 = h * 0.4,
+          ba = 0.9 + 0.17 * Math.sin(i * 2.3),
+          bb = 0.9 + 0.17 * Math.sin(((i + 1) % 6) * 2.3);
+        P.push(
+          ...tt(a, 0.5, 0),
+          ...tt(b, 0.5, 0),
+          ...tt(b, 0.4, bb),
+          ...tt(a, 0.5, 0),
+          ...tt(b, 0.4, bb),
+          ...tt(a, 0.4, ba),
+          ...tt(a, 0.4, ba),
+          ...tt(b, 0.4, bb),
+          ...puncak,
+        );
+        S.push(
+          -b0,
+          b0,
+          i,
+          b0,
+          b0,
+          i,
+          b1,
+          b1,
+          i,
+          -b0,
+          b0,
+          i,
+          b1,
+          b1,
+          i,
+          -b1,
+          b1,
+          i,
+          -b1,
+          b1,
+          i + 6,
+          b1,
+          b1,
+          i + 6,
+          0,
+          0,
+          i + 6,
+        );
+      }
+      G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      G.setAttribute('sisi', new THREE.Float32BufferAttribute(S, 3));
+      G.computeVertexNormals();
+    }
+    const sapu = [...(o.sapu ?? [0.5, 0.9, 1.3])];
+    while (sapu.length < 4) sapu.push(99);
     this.u = sr({
-      N: derau3(),
       t: 0,
       k: 1,
       pijar: 0,
-      w1: W(o.w1 ?? 0x3a0a4a),
+      w1: W(o.w1 ?? 0x14052e),
       w2: W(o.w2 ?? 0xff4fb0),
       w3: W(o.w3 ?? 0xffe6f6),
+      w4: W(o.w4 ?? 0x7a4dff),
+      jd: new THREE.Vector4(...sapu),
       L: V(...(o.cahaya ?? [-0.4, 0.8, -0.5])).normalize(),
     });
     this.o = new THREE.InstancedMesh(
@@ -242,8 +293,16 @@ export class KristalBesar {
       new THREE.ShaderMaterial({
         uniforms: this.u,
         vertexShader:
-          'varying vec3 n,wp,q;void main(){q=position;mat4 m=modelMatrix*instanceMatrix;n=normalize(mat3(m)*(normal/vec3(dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz),dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz),dot(instanceMatrix[2].xyz,instanceMatrix[2].xyz))));vec4 w=m*vec4(position,1.);wp=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-        fragmentShader: `varying vec3 n,wp,q;uniform highp sampler3D N;uniform float t,k,pijar;uniform vec3 w1,w2,w3,L;void main(){vec3 nn=normalize(n),v=normalize(cameraPosition-wp);float f=1.-abs(dot(nn,v));float y=clamp(q.y/1.4,0.,1.);vec3 r=refract(-v,nn,.72);vec4 a=texture(N,wp*.045+r*.42);float fs=smoothstep(.50,.56,a.r)*.55+smoothstep(.60,.63,a.g)*.45;float nl=max(0.,dot(nn,L));vec3 c=mix(w1,w2,smoothstep(.05,.75,y+fs*.35-.1));c=mix(c,w3,smoothstep(.72,1.1,y+fs*.30));c*=.32+nl*.95+fs*.5;c+=w2*pow(f,2.2)*1.1+vec3(1.)*pow(max(0.,dot(reflect(-v,nn),L)),40.)*1.8;c+=mix(w2,w3,.6)*pijar*(.4+y+fs);gl_FragColor=vec4(c*k,1.);}`,
+          'attribute vec3 sisi;varying vec3 n,wp,q,s;varying float ac;void main(){q=position;s=sisi;ac=fract(sin(dot(instanceMatrix[1].xyz,vec3(12.7,31.1,7.3)))*437.5);mat4 m=modelMatrix*instanceMatrix;n=normalize(mat3(m)*(normal/vec3(dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz),dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz),dot(instanceMatrix[2].xyz,instanceMatrix[2].xyz))));vec4 w=m*vec4(position,1.);wp=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+        fragmentShader: `varying vec3 n,wp,q,s;varying float ac;uniform float t,k,pijar;uniform vec4 jd;uniform vec3 w1,w2,w3,w4,L;${RISAU}void main(){vec3 nn=normalize(n),v=normalize(cameraPosition-wp);float y=q.y/1.42,id=floor(s.z+.5),hb=h11(id*3.1+ac*17.);float d=s.y-abs(s.x);
+ // bingkai: rantai bidang kecil, tiap bidang satu warna rata
+  float ty=y*7.+sign(s.x)*1.7+id*2.3+ac*5.;float sg=floor(ty+d*6.*(h11(floor(ty)+id)-.5));float hs=h11(sg*1.7+id*5.+ac*9.);float tb=.040+.034*h11(sg+id);float bk=step(d,tb);
+  float nl=max(0.,dot(nn,L));vec3 rim=hs<.46?w2:hs<.70?mix(w2,w4,.75):hs<.92?mix(w2,w3,.6):w3;rim*=.45+.75*nl+.5*hs;
+ // tengah: bening gelap, segi dalam samar, bergeser menurut arah pandang
+  vec3 rf=refract(-v,nn,.7);vec2 c0=vec2(s.x*4.6+id*3.,y*5.)+rf.xy*.5;vec2 e=h22(floor(vec2(c0.x+c0.y*.6,c0.y-c0.x*.5)));float sel=e.x;vec3 dal=w1*(.55+1.5*nl+.5*hb)+w4*.10*smoothstep(.9,.1,y);dal+=mix(w4,w2,.35)*(.02+.07*step(.70,sel));
+  float pita=0.,sisa=0.;float yb=y+s.x*.55;for(int i=0;i<4;i++){float x=(t-jd[i]-ac*.10)/.30;if(x<0.||x>2.)continue;float Y=1.12-x*1.35;pita=max(pita,step(abs(yb-Y),.075));sisa=max(sisa,step(Y,yb)*exp(-(yb-Y)*6.));}
+  dal+=mix(w4,w2,e.y)*(.15+sel*sel)*sisa*1.1;dal+=pijar*mix(w2,w3,sel*sel)*(.10+.95*sel*sel);
+  vec3 c=mix(dal,rim,bk);c=mix(c,w3*1.7,step(d,.011));c=mix(c,w3*1.9,pita*(1.-bk*.4));if(id>5.5)c=mix(c,rim,.18+.22*hb);c+=rim*pijar*.8;c+=w2*exp(-q.y*5.)*.35;gl_FragColor=vec4(c*k,1.);}`,
       }),
       n,
     );
@@ -267,7 +326,7 @@ export class KristalBesar {
           .multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), r() * 6)),
         p: V(Math.cos(a) * c * (o.R ?? 2), -0.3, Math.min(o.depan ?? 99, Math.sin(a) * c) * (o.R ?? 2)),
         l: pj,
-        w: pj * (0.13 + r() * 0.12),
+        w: pj * (o.gemuk ?? 1) * (0.15 + r() * 0.13),
         t: (i / n) * (o.jeda ?? 0.5),
       });
     }
@@ -364,6 +423,11 @@ const F_KOSMIK = `varying vec3 nV,vV,wq,oq;uniform highp sampler3D N;uniform flo
  float tp=pow(f,3.6);c+=wT*tp*(.22+1.25*smoothstep(-.1,.8,dot(n,normalize(LV+vec3(0.,.5,-.6)))));c+=wT*smoothstep(.80,.85,f)*.22;
  if(garis>0.){float yy=oq.y*garis;float g=abs(fract(yy+.10*sin(oq.x*6.))-.5);float u=smoothstep(.022,.008,g)*.9+smoothstep(.014,.005,abs(g-.055))*.5;float jr=fract(atan(oq.x,oq.z)*5.);u+=smoothstep(.10,.05,abs(g-.16))*step(abs(jr-.5),.16)*step(.05,abs(jr-.5))*.55;c+=wG*u*(.5+.6*b.r)*(1.-f*.6);}
  c+=wT*panas*(.3+f);gl_FragColor=vec4(c*k,1.);}`;
+const lempeng = (a, b, l) => {
+  const g = new THREE.CylinderGeometry(a, b, l, 5, 1).toNonIndexed();
+  g.computeVertexNormals();
+  return g;
+};
 export class Raksasa {
   constructor(E, o) {
     Object.assign(this, o);
@@ -395,7 +459,10 @@ export class Raksasa {
       });
     const polos = mk(0),
       jubah = mk(0.9),
-      zirah = mk(2.2);
+      zirah = mk(2.2),
+      cakar = mk(0);
+    cakar.uniforms.w1 = { value: W(0x2c1656) };
+    cakar.uniforms.w2 = { value: W(0x8a5fd8) };
     const nyala = (this.nyala = new THREE.MeshBasicMaterial({
       color: new THREE.Color(o.mata ?? 0xffd9a0).multiplyScalar(4),
       side: THREE.DoubleSide,
@@ -537,6 +604,8 @@ export class Raksasa {
       };
       G.add(A.tgn);
       tb(A.tgn, new THREE.SphereGeometry(0.5, 20, 14), zirah, [0, 0.42, 0], [0, 0, 0], [0.86, 1.0, 0.36]);
+      for (let q = 0; q < 4; q++)
+        tb(A.tgn, lempeng(0.1, 0.17, 0.62), cakar, [(q - 1.5) * 0.21, 0.52, -0.13], [0, q, 0], [1, 1, 0.7]);
       for (let j = 0; j < 5; j++) {
         const jp = j === 4;
         let ke = A.tgn;
@@ -554,10 +623,18 @@ export class Raksasa {
             j3.position.y = (jp ? [0.42, 0.36] : [0.5, 0.4])[r - 1] * (j === 0 || j === 3 ? 0.92 : j === 1 ? 1.06 : 1);
           ke.add(j3);
           if (r < 2) {
-            tb(j3, new THREE.CylinderGeometry(0.085 - r * 0.012, 0.105 - r * 0.014, l, 8), zirah, [0, l / 2, 0]);
+            for (let q = 0; q < 3; q++)
+              tb(
+                j3,
+                lempeng(0.08 - r * 0.012, 0.128 - r * 0.014, l * 0.46),
+                cakar,
+                [0, l * (0.2 + q * 0.3), 0],
+                [0, j, 0],
+              );
             tb(j3, new THREE.SphereGeometry(0.112 - r * 0.014, 10, 8), polos);
           } else {
-            tb(j3, new THREE.ConeGeometry(0.088, l * 1.25, 7), polos, [0, l * 0.62, 0]);
+            tb(j3, lempeng(0.004, 0.1, l * 1.35), cakar, [0, l * 0.66, 0]);
+            tb(j3, lempeng(0.05, 0.115, l * 0.4), polos, [0, l * 0.18, 0]);
             tb(j3, new THREE.SphereGeometry(0.088, 8, 6), polos);
           }
           ruas.push(j3);
@@ -609,6 +686,7 @@ export class Raksasa {
     tdg.material = mk(0.9);
     tdg.material.side = THREE.BackSide;
     tdg.material.uniforms.garis.value = 0;
+    tdg.material.uniforms.wT = { value: W(0x3a1450) };
     const tnd = (kt, R, m = polos) => {
       const c = new THREE.CatmullRomCurve3(kt.map((p) => V(...p))),
         g = new THREE.TubeGeometry(c, 26, R, 9),

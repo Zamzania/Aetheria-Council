@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Panggung 3D
 
-Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `adegan-3d.md`, `panggung-3d.md`, dan `gaya-gim.md` di `{akar}/skills/efek/referensi/`. Untuk ultimate tambah `ultimate.md` dan `adegan-megah.md`, untuk serangan tambah `kena-dan-kombo.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `adegan-3d.md`, `panggung-3d.md`, `frame-demi-frame.md`, dan `gaya-gim.md` di `{akar}/skills/efek/referensi/`. Untuk ultimate tambah `ultimate.md` dan `adegan-megah.md`, untuk serangan tambah `kena-dan-kombo.md`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Efek gim besar terasa besar karena badan, kain, kamera, dan cahayanya bekerja bersama. Di gambar datar keempatnya tidak ada, dan partikel sebagus apa pun tidak menggantikannya. Skill ini menyusun semuanya di satu adegan 3D yang bisa diputar, digeser per frame, dan disandingkan dengan klip contoh, sebelum satu pun dipasang ke mesin gim.
 
@@ -21,7 +21,7 @@ Efek gim besar terasa besar karena badan, kain, kamera, dan cahayanya bekerja be
 
 ## Langkah
 
-1. **Bedah klipnya sampai ke kamera.** `bedah_klip.py` untuk waktu dan kilat. Lalu buat lembar rapat (12 frame per detik) di sekitar tiap momen dan tulis enam hal: jarak kamera, garis badan, kain, cahaya di lantai dan muka, bentuk utama, yang tersisa. Ini bahan bandingan di langkah 9.
+1. **Bedah klipnya sampai ke kamera.** `bedah_klip.py` untuk waktu dan kilat. Tambah `--semua`, lalu lihat tiap frame di sekitar momen yang mau dikejar dan tulis enam hal: jarak kamera, garis badan, kain, cahaya di lantai dan muka, bentuk utama, yang tersisa. Ini bahan bandingan di langkah 9.
 2. **Lembar ketukan** menurut `lembar-ketukan.md`. Untuk ultimate, tulis juga daftar jarak kameranya, 5 sampai 9.
 3. **Siapkan panggung.** `panggung_3d.py siapkan`, lalu salin `adegan/mulai.js` ke nama jurusnya. Buka `kombo.js` atau `ultimate.js` kalau butuh contoh yang lebih penuh.
 4. **Badan dulu, tanpa efek.** Tulis `Lakon` penyerang dan korbannya. Gambar satu lembar. Kalau siluetnya belum bercerita, efek belum boleh dimulai.
@@ -30,7 +30,7 @@ Efek gim besar terasa besar karena badan, kain, kamera, dan cahayanya bekerja be
 7. **Dunia ikut kena.** Tepi badan korban menyala, lantai berganti warna, latar turun ke gelap tepat sebelum terang, daun dan kain tersapu.
 8. **Puncaknya:** tinta dari adegan yang sama, warna dibalik kalau ultimate, lalu warna kembali saat latarnya masih gelap. Ledakannya `Gumpal`, bukan bola cahaya, dan sesudahnya ada susulan dan benda yang rusak.
 9. **Sandingkan.** `panggung_3d.py lembar --acuan`. Nilai tiap pasangan menurut bagian 8 `adegan-3d.md`, kerjakan ulang **satu** momen terendah, lalu sandingkan lagi. Paling sedikit dua putaran.
-10. **Suara dan video.** `racik_sfx.py` untuk satu jurus, atau `racik_adegan.py` untuk adegan yang punya musik, dari ketukan yang sama, lalu `panggung_3d.py rekam --suara campur.wav`. Ukur hasilnya dengan `bedah_klip.py`: kilat paling banyak tiga per detik.
+10. **Suara dan video.** `racik_sfx.py` untuk satu jurus, atau `racik_adegan.py` untuk adegan yang punya musik, dari ketukan yang sama, lalu `panggung_3d.py rekam --suara campur.wav`. Ukur hasilnya dengan `bedah_klip.py`: kilat paling banyak tiga per detik. Lewat sedikit, redam dengan `redam_kilat.py`.
 11. **Pindahkan** angkanya ke mesin menurut bagian 7 `panggung-3d.md`: baris pose, kunci kamera, waktu tiap lapisan.
 
 ## Contoh jadi

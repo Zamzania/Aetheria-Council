@@ -4,13 +4,14 @@ Semua alat adalah skrip Python 3.10 ke atas di `{akar}/skills/*/alat/`. Beri tan
 
 | Alat | Butuh | Perintah sesudah awalan |
 | --- | --- | --- |
-| `efek/alat/bedah_klip.py` | numpy, ffmpeg | `<klip.mp4> --out <folder> [--puncak <detik>]` |
+| `efek/alat/bedah_klip.py` | numpy, ffmpeg | `<klip.mp4> --out <folder> [--puncak <detik>] [--semua] [--periksa <catatan>]` |
 | `efek/alat/rakit_sfx.py` | numpy, pillow kalau mau gambar gelombang | `<ketukan.json> --out <folder>` |
 | `efek/alat/lukis_vfx.py` | numpy, pillow | `<jenis atau "semua"> --out <folder> [--warna --aksen --benih --siluet]` |
 | `efek/alat/pratinjau_vfx.py` | numpy, pillow, ffmpeg untuk mp4 (tanpa itu gif) | `<ketukan.json> --out <folder> [--suara campur.wav]` |
 | `efek/alat/panggung_3d.py` | Chrome atau Edge, internet untuk pustaka three.js, pillow untuk `lembar`, ffmpeg untuk `rekam` dan `--acuan` | `siapkan <folder>`, lalu `buka`, `lembar`, atau `rekam` |
 | `efek/alat/racik_sfx.py` | numpy, pillow kalau mau spektrogram | `<ketukan.json> --out <folder> --unsur <nama> [--nada "D4 A4" --ragam 4]` |
 | `efek/alat/racik_adegan.py` | numpy | `<naskah.json> --out <folder>` |
+| `efek/alat/redam_kilat.py` | numpy, ffmpeg | `<masuk.mp4> <keluar.mp4> [--batas 3]` |
 | `musik/alat/ukur_audio.py` | numpy, ffmpeg | `mix <berkas> [--acuan <berkas>]` atau `vokal <berkas>` |
 | `riset/alat/check_claims.py` dengan sumber PDF | pypdf atau `pdftotext` | lihat `--help` |
 | sisanya | Python saja | lihat `--help` |

@@ -334,6 +334,12 @@ def main(argv=None) -> int:
             suara = ["-ss", a.dari, "-i", a.suara, "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest"] if a.suara else []
             ffmpeg("-framerate", a.fps, "-i", tmp / "%05d.jpg", *suara, "-c:v", "libx264", "-crf", 18,
                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import redam_kilat
+
+            aman = tmp / "aman.mp4"  # kilat di atas 3 per detik diredam langsung, tanpa perlu diingat
+            if redam_kilat.perlu(a.out) and redam_kilat.main([str(a.out), str(aman)]) == 0:
+                shutil.move(aman, a.out)
     print(f"Jadi: {a.out}")
     return 0
 

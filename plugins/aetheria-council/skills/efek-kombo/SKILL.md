@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Kombo yang mulus
 
-Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, lalu `kena-dan-kombo.md`, `gaya-gim.md`, dan `adegan-3d.md` di `{akar}/skills/efek/referensi/`, ditambah satu kartu mesin di folder itu. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md`, `{akar}/bersama/alat.md`, lalu `kena-dan-kombo.md`, `frame-demi-frame.md`, `gaya-gim.md`, dan `adegan-3d.md` di `{akar}/skills/efek/referensi/`, ditambah satu kartu mesin di folder itu. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Mulus datang dari serangan yang saling menyerahkan gerak. Efeknya mengikuti, jadi mulailah dari lintasan senjata, bukan dari partikel.
 

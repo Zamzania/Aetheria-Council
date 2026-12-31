@@ -63,7 +63,7 @@ Tulis `/aetheria-council:` di depan nama skillnya.
 
 ### Efek VFX dan SFX
 
-![Dua belas frame dari panggung 3D: tebasan memutar, tangkisan, hujan bilah cahaya dan ledakannya, ultimate gerhana dari cahaya di tangan sampai ledakan susulan, penjaga langit raksasa yang memegang planet, hujan meteor, kristal yang menembus lantai, dan langit robek bergaya klip Roblox Studio](assets/contoh-efek.jpg)
+![Lima belas frame dari panggung 3D: tebasan, tangkisan, hujan bilah cahaya dan ledakannya, ultimate gerhana dari cahaya di tangan, berkas merah, gambar tinta, sampai ledakannya, penjaga langit raksasa yang memegang planet, kristal, gelembung kaca di reruntuhan malam, jam raksasa berkelopak, dan pilar setengah cahaya setengah api](assets/contoh-efek.jpg)
 
 Semua frame di atas keluar dari panggung 3D di plugin ini, dan kelima adegannya ikut terpasang untuk dibuka, digeser per frame, dan diubah. Tokoh dasarnya contoh VRoid berlisensi CC0, pakaian dan semua efeknya dibuat di sini. Panggung ini untuk mencoba kamera, pose, cahaya, dan waktu sebelum jurusnya dibangun di mesin game, bukan pengganti mesinnya.
 
@@ -179,8 +179,8 @@ Semua frame di atas keluar dari panggung 3D di plugin ini, dan kelima adegannya 
 | --- | --- |
 | 87 skill | 75 untuk satu pekerjaan, 9 pintu tim dan belajar, 3 pembantu |
 | 49 peran, 7 kelas agent | dipakai tim, dengan alat yang dibatasi menurut tugasnya. Yang menilai tidak bisa menyunting |
-| 87 kartu pengetahuan | ukuran, rumus, batas mesin, dan jebakan, dibuka hanya waktu dipakai |
-| 22 alat Python | menyusun jurus di panggung 3D dan menyandingkannya dengan klip contoh, melukis bahan efek, membuat video pratinjau, meracik suara jurus dan musik satu adegan, mengukur klip dan audio, memeriksa GLB dan kontras, mencocokkan sitasi, menghitung valuasi, menguji strategi |
+| 88 kartu pengetahuan | ukuran, rumus, batas mesin, dan jebakan, dibuka hanya waktu dipakai |
+| 23 alat Python | menyusun jurus di panggung 3D dan menyandingkannya dengan klip contoh, melukis bahan efek, membuat video pratinjau, meracik suara jurus dan musik satu adegan, mengukur klip dan audio, memeriksa GLB dan kontras, mencocokkan sitasi, menghitung valuasi, menguji strategi |
 | aturan anti kesan AI | hasil yang bisa dibuat untuk siapa saja dikembalikan |
 
 Tidak ada hook, server MCP, atau program latar. Yang memakai internet hanya dua alat sitasi (Crossref dan OpenAlex) dan panggung 3D (mengunduh dua tokoh contoh dari GitHub, dan pustaka three.js dari jsDelivr).
@@ -204,7 +204,7 @@ claude plugin marketplace update aetheria
 claude plugin update aetheria-council@aetheria
 ```
 
-Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:efek` dan ada `efek-ketukan` di daftarnya. Halaman pluginnya memuat 87 skill, dan daftar perubahannya ada di [CHANGELOG](https://github.com/Zamzania/Aetheria-Council/blob/main/CHANGELOG.md).
+Lalu buka sesi baru. Tanda versi ini sudah masuk: ketik `/aetheria-council:efek` lalu tanya "apa isi kartu frame demi frame?". Kalau dijawab dengan hitungan siapan dan tahanannya, versinya sudah baru. Halaman pluginnya memuat 87 skill, dan daftar perubahannya ada di [CHANGELOG](https://github.com/Zamzania/Aetheria-Council/blob/main/CHANGELOG.md).
 
 ## Batasnya
 

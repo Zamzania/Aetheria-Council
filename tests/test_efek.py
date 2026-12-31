@@ -17,6 +17,7 @@ import numpy as np
 ALAT = Path(__file__).resolve().parents[1] / "plugins/aetheria-council/skills/efek/alat"
 sys.path.insert(0, str(ALAT))
 import bedah_klip  # noqa: E402
+import redam_kilat  # noqa: E402
 import lukis_vfx  # noqa: E402
 import pratinjau_vfx  # noqa: E402
 import racik_adegan  # noqa: E402
@@ -102,12 +103,31 @@ class Pandu(unittest.TestCase):
         self.assertEqual((self.d / "o/pandu.wav").read_bytes(), (self.d / "p/pandu.wav").read_bytes())
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg tidak ada")
+    def test_redam_kilat_hanya_yang_lewat_batas(self):
+        fps, p = 30, np.full((90, 18, 32), 0.2, np.float32)
+        p[30:60:6] = p[31:60:6] = p[32:60:6] = 0.7  # lima kilat dalam satu detik
+        p[80:] = 0.6  # terang biasa sesudahnya
+        self.assertGreater(bedah_klip.kilatan(p, fps)[1], 3)
+        g = redam_kilat.cari_redam(p, fps)
+        self.assertLessEqual(bedah_klip.kilatan(p * g, fps)[1], 3)
+        self.assertTrue((g[:20] == 1).all() and (g[75:] == 1).all())
+        self.assertEqual(redam_kilat.besarkan(g[40], 64, 36).shape, (36, 64))
+        self.assertTrue((redam_kilat.cari_redam(p[:30], fps) == 1).all())
+
     def test_bedah_menemukan_yang_dirancang(self):
         klip = self.d / "uji.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x202428:s=320x180:r=30:d=5",
                         "-i", str(self.d / "o/pandu.wav"), "-vf",
                         "drawbox=c=white:t=fill:enable='between(t,2.1,2.16)'", "-shortest", str(klip)], check=True)
-        self.assertEqual(bedah_klip.main([str(klip), "--out", str(self.d / "b")]), 0)
+        self.assertEqual(bedah_klip.main([str(klip), "--out", str(self.d / "b"), "--semua"]), 0)
+        daftar = (self.d / "b" / "semua" / "daftar.txt").read_text(encoding="utf-8")
+        n = int(daftar.split("jumlah: ")[1].split()[0])
+        self.assertTrue(daftar.startswith("semua-001.jpg: frame 0 sampai"))
+        self.assertGreater((self.d / "b" / "semua" / "semua-001.jpg").stat().st_size, 1000)
+        catatan = self.d / "catatan.txt"
+        for isi, kode in ((f"0-4 | tenang\n5 | kilat\n6-{n - 1} | ekor", 0), (f"0-4 | a\n6-{n - 1} | b", 1), (f"0-5 | a\n5-{n - 1} | b", 1), (f"0-{n} | a", 1)):
+            catatan.write_text(isi, encoding="utf-8")
+            self.assertEqual(bedah_klip.main([str(klip), "--out", str(self.d), "--periksa", str(catatan)]), kode, isi)
         lap = (self.d / "b/laporan.md").read_text(encoding="utf-8")
         self.assertRegex(lap, r"- 2\.(07|10) dtk \(naik \d+ dB\): volume")
         self.assertIn("putih penuh", lap)

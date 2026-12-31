@@ -1,5 +1,16 @@
 # Perubahan
 
+## 31 Desember 2026, semua frame
+
+- Ketiga belas klip acuan dilihat utuh: 12.621 frame berurutan, tidak ada yang dilompati, dan tiap frame masuk ke catatan. Bedah sebelumnya mengukur tiap frame dengan alat, tetapi gambarnya hanya dilihat di sekitar momen penting. Dari pembacaan penuh ini 170 catatan lama ditambah atau dibetulkan.
+- Kartu baru `frame-demi-frame.md`: berapa frame siapan, pukulan, tahanan, susulan, dan padam di tiga gaya. Isinya juga cara menyambung serangan, jeda kena yang direm, lapis tebasan, 30 frame tinta, ledakan dua napas, dan cara merakit benda raksasa.
+- `bedah_klip.py --semua` membuat lembar berisi setiap frame klip, bernomor. `--periksa` mengecek catatanmu sampai tidak ada frame yang bolong. `efek-bedah-klip` sekarang memakai keduanya kalau klipnya jadi acuan utama.
+- Panggung 3D versi ketiga. Jubah enam lembar dengan kerah, sabuk, sulaman, dan logam; gerak ikutan untuk badan dan kain; lantai batu berpelat tak beraturan dengan celah, retak, dan kilau basah; bangunan yang lebih berukir.
+- Kombo mengalir tanpa kembali ke pose siap. Tinta ultimate berganti gambar hampir tiap frame, dan ledakannya tujuh lapis dengan dua napas. Kristalnya bertengah gelap dan bertepi terang, dan paruh pertama adegan `studio` dibuat ulang.
+- Alat baru `redam_kilat.py` meredam kilat yang lewat batas aman di video yang sudah jadi, hanya di petak dan frame yang bermasalah. Kombo dan ledakan di panggung sekarang lebih padat, jadi `panggung_3d.py rekam` memakainya sendiri kalau perlu.
+- `racik_adegan.py`: orkes lebih tebal dan lebih terang, nada dasarnya dipegang kontrabas dan trombon bas.
+
+
 ## 31 Desember 2026, ketukan dan kemegahan
 
 - Skill baru `efek-ketukan`, jadi 87 skill. Gambar, musik, dan bunyi ditaruh di satu kisi ketukan, puncaknya dihitung mundur, dan bagian sesudah puncaknya diisi akibat, bukan dibiarkan kosong.

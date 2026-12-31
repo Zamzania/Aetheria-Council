@@ -47,14 +47,14 @@ Langkah, contoh jadi, kesalahan umum, dan ukuran terima tiap pekerjaan ada di `{
 - `gaya-gim.md` dua bahasa ultimate gim anime dan cara memilihnya. `bahasa-klip.md` pola waktu dari klip komunitas. `lembar-ketukan.md` format `ketukan.json`.
 - `ultimate.md` pembagian waktu, puncak per frame, dua susunan siap jalan. `kena-dan-kombo.md` kelas hit, kombo, dan urutan tiap jenis skill.
 - `adegan-3d.md` cara klip gim besar menyusun kamera, pose, kain, cahaya, dan lapisan di ruang 3D, dan cara menyandingkannya. `panggung-3d.md` cara memakai panggungnya dan memindahkannya ke mesin. `adegan-megah.md` kisi ketukan, ledakan berisi, susulan, dunia yang hancur atau berganti.
-- `vfx.md` lapisan, warna, kilat aman. `tinta.md` kosakata impact frame. `tekstur.md` bahan, flipbook, material. `unsur.md` delapan unsur, gerak dan bunyinya.
+- `frame-demi-frame.md` hitungan frame badan, kain, tebasan, tinta, ledakan, dan benda raksasa. `vfx.md` lapisan, warna, kilat aman. `tinta.md` kosakata impact frame. `tekstur.md` bahan, flipbook, material. `unsur.md` delapan unsur, gerak dan bunyinya.
 - `sfx.md` tugas suara, resep, tingkat keras. `sfx-jurus.md` lapisan jurus, motif, dan peracik suaranya. `suara-adegan.md` musik latar, efek, dan campuran satu adegan utuh.
 - `tanpa-rekam.md` menilai tanpa merekam layar. `rubrik.md` sembilan ukuran penilai.
 - `target-roblox.md` atau `target-lain.md` (Godot, Unity, Unreal, web, video): satu saja.
 
 Alat di `alat/`:
 
-- `bedah_klip.py` mengukur klip per frame, termasuk denyut musiknya dan isi layar sesudah puncak.
+- `bedah_klip.py` mengukur klip per frame, termasuk denyut musiknya dan isi layar sesudah puncak. `--semua` membuat lembar setiap frame, `--periksa` mengecek catatannya. `redam_kilat.py` meredam kilat yang lewat batas aman.
 - `lukis_vfx.py` melukis bahan efek: tinta, sabit, kilau, cincin, segel, retak, petir, asap, serpih, derau.
 - `pratinjau_vfx.py` mengubah `ketukan.json` jadi video kasar dan lembar frame, dan mengukur kilatnya.
 - `panggung_3d.py` menyiapkan, membuka, merekam, dan menyandingkan panggung 3D di `panggung/`.

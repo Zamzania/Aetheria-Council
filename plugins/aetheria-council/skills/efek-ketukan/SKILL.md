@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Ketukan adegan
 
-Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `adegan-megah.md`, `suara-adegan.md`, dan `lembar-ketukan.md` di `{akar}/skills/efek/referensi/`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `adegan-megah.md`, `frame-demi-frame.md`, `suara-adegan.md`, dan `lembar-ketukan.md` di `{akar}/skills/efek/referensi/`. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Adegan dengan efek bagus tetap terasa kecil kalau kejadiannya jatuh sembarangan, terangnya tidak punya gelap di sebelahnya, dan tidak ada apa-apa sesudahnya. Skill ini mengerjakan tiga hal itu: kapan, seberapa, dan apa akibatnya.
 

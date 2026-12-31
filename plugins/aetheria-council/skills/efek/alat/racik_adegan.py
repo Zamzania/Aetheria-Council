@@ -72,19 +72,21 @@ def nada_akor(akor, bawah, atas):
 _TABEL = {}
 
 
-def tabel(f, warna):
-    """Satu putaran gelombang yang harmoniknya dibentuk menurut alatnya, dibatasi di bawah 15 kHz."""
-    kunci = (round(math.log2(f) * 4), warna)
+def tabel(f, warna, badan=0):
+    """Satu putaran gelombang yang harmoniknya dibentuk menurut alatnya, dibatasi di bawah 15 kHz.
+    `badan` memilih alat yang mana: tiap badan kayu atau logam menonjolkan harmonik yang berbeda, dan itu yang membuat satu seksi terdengar ramai."""
+    kunci = (round(math.log2(f) * 4), warna, badan)
     if kunci not in _TABEL:
         k = np.arange(1, max(2, int(min(64, 15000 / f))) + 1)
         h = k * f
-        a = {"gesek": 1 / k * (1 + 0.9 * np.exp(-((h - 2600) / 900.0) ** 2)) / (1 + (h / 6200) ** 4),
+        a = {"gesek": 1 / k * (1 + 0.9 * np.exp(-((h - 2600) / 900.0) ** 2)) / (1 + (h / 9000) ** 4),
              "redup": 1 / k / (1 + (h / 1500) ** 3),
              "tembaga": 1 / k**0.75 / (1 + (h / 3400) ** 5) * (1 + 0.8 * np.exp(-((h - 1250) / 500.0) ** 2)),
              "tembaga gelap": 1 / k / (1 + (h / 750) ** 3),
              "suara a": 1 / k * (0.05 + 1.0 * np.exp(-((h - 760) / 170.0) ** 2) + 0.75 * np.exp(-((h - 1180) / 200.0) ** 2) + 0.32 * np.exp(-((h - 2700) / 380.0) ** 2) + 0.7 * np.exp(-((h - 280) / 170.0) ** 2)),
              "suara o": 1 / k * (0.04 + 1.0 * np.exp(-((h - 430) / 130.0) ** 2) + 0.55 * np.exp(-((h - 790) / 150.0) ** 2) + 0.12 * np.exp(-((h - 2600) / 340.0) ** 2) + 0.8 * np.exp(-((h - 220) / 130.0) ** 2))}[warna]
-        fase = np.random.default_rng(len(k)).random(len(k)) * TAU
+        a = a * db(np.random.default_rng([badan, 5]).normal(0, 3.5, 64)[: len(k)] * np.minimum(1, k / 3))
+        fase = np.random.default_rng([len(k), badan]).random(len(k)) * TAU
         t = np.arange(2048) / 2048
         _TABEL[kunci] = _puncak1((a[:, None] * np.sin(TAU * k[:, None] * t + fase[:, None])).sum(0))
     return _TABEL[kunci]
@@ -93,11 +95,12 @@ def tabel(f, warna):
 def bunyi(f, n, warna, r, orang=4, lebar=9.0, getar=0.0):
     """Beberapa pemain sekaligus: tiap pemain sedikit sumbang dan bergetar sendiri. Hasilnya stereo."""
     x = np.zeros((n, 2))
-    tb, t = np.append(tabel(f, warna), tabel(f, warna)[0]), np.arange(n) / SR
+    t = np.arange(n) / SR
     for i in range(orang):
         sen = r.normal(0, lebar) + getar * np.sin(TAU * r.uniform(4.8, 6.1) * t + r.random() * TAU) * np.clip((t - 0.12) / 0.3, 0, 1)
         fase = np.cumsum(np.broadcast_to(f * 2 ** (sen / 1200), n)) / SR + r.random()
-        s = np.interp(fase % 1 * 2048, np.arange(2049), tb)
+        tb = tabel(f, warna, i % 4)
+        s = np.interp(fase % 1 * 2048, np.arange(2049), np.append(tb, tb[0]))
         p = (i + 0.5) / orang
         x[:, 0] += s * math.cos(p * math.pi / 2)
         x[:, 1] += s * math.sin(p * math.pi / 2)
@@ -122,7 +125,9 @@ def gesek_pendek(f, kuat, r, lama=0.13):
 
 def gesek_panjang(f, detik, kuat, r, tremolo=False, masuk=0.10):
     n = _n(detik + 0.25)
-    x = bunyi(f, n, "gesek" if kuat > 0.5 else "redup", r, 6, 9, 11) * bentuk(n, masuk, 0.30)[:, None]
+    terang = min(1.0, max(0.0, 1.8 * kuat - 0.25)) * bentuk(n, masuk * 2.5 + 0.05, 0.5, 0.8)  # makin ditekan makin terang, lalu melunak
+    x = bunyi(f, n, "redup", r, 5, 9, 11) * (1 - 0.75 * terang)[:, None] + bunyi(f, n, "gesek", r, 6, 10, 12) * terang[:, None]
+    x = (x + (_saring(r.standard_normal(n), 1500, 7000) * 0.03 * kuat)[:, None]) * bentuk(n, masuk, 0.30)[:, None]
     if tremolo:
         x *= (0.45 + 0.55 * np.abs(np.sin(math.pi * 13.3 * np.arange(n) / SR)) ** 0.7)[:, None]
     return x * kuat
@@ -134,6 +139,13 @@ def tembaga(f, detik, kuat, r):
     buka = (0.25 + 0.75 * u) * kuat
     x = bunyi(f, n, "tembaga gelap", r, 4, 6, 4) * (1 - buka)[:, None] + bunyi(f, n, "tembaga", r, 4, 6, 4) * buka[:, None]
     return x * bentuk(n, 0.035, 0.20, 0.82)[:, None] * kuat
+
+
+def bas_panjang(f, detik, kuat, r):
+    """Kontrabas dan trombon bas yang memegang nada dasar. Harmoniknya yang membuat bas tetap terdengar di pengeras suara kecil."""
+    n = _n(detik + 0.22)
+    x = bunyi(f, n, "redup", r, 5, 7, 6) + 0.7 * bunyi(f, n, "tembaga gelap", r, 3, 5, 3)
+    return np.stack([_saring(x[:, k], 38, 900) for k in (0, 1)], 1) * (bentuk(n, 0.05, 0.22, 0.88) * kuat)[:, None]
 
 
 def paduan(f, detik, kuat, r, huruf="a"):
@@ -229,7 +241,8 @@ class Adegan:
             t = np.arange(n) / SR
             s = np.sin(TAU * fb * t) + 0.35 * np.sin(TAU * 2 * fb * t + 1) + 0.12 * np.sin(TAU * 3 * fb * t)
             s = np.tanh(1.3 * s) * bentuk(n, 0.06, 0.25) * (0.85 + 0.15 * lunak_acak(n, 3, r))
-            self.taruh("bawah", t0, s, -21 + 7 * e0, 0.0)
+            self.taruh("bawah", t0, s, -18 + 7 * e0, 0.0)
+            self.taruh("musik", t0, bas_panjang(2 * fb if fb < 50 else fb, T, 0.4 + 0.6 * e0, r), -14 + 4 * e0, 0.12)
         if g in ("lari", "megah", "mesin", "tegang"):  # pola gesek 1/16, aksennya 3 3 2
             pola = [0, 2, 1, 2, 0, 2, 1, 2] if g != "mesin" else [0, 0, 2, 0, 1, 0, 2, 0]
             nd = (rendah[-5:] if g != "megah" else tengah[-5:]) or rendah
@@ -253,19 +266,22 @@ class Adegan:
                 if main:
                     self.taruh("musik", b * K, gebuk(k, r, 0.75 if s % 8 == 0 else 0.35), -10 if g != "tinta" else -9, 0.22, r.uniform(-0.35, 0.35))
         if g in ("megah", "tahan", "gaib", "lega", "tegang"):  # bantalan
-            for j, nd in enumerate(tengah[:4]):
-                p = (j / 1.5 - 1) * 0.6
+            suara = rendah[-3:-1] + tengah[:4] + (tinggi[:1] if g in ("megah", "gaib") else [])  # selo, biola alto, biola: susunan lebar, bukan satu gerombol
+            for j, nd in enumerate(suara):
+                p = 0.6 - 1.2 * j / max(1, len(suara) - 1)  # rendah di kanan, tinggi di kiri, seperti duduknya orkes
                 if g == "tegang":
-                    self.taruh("musik", t0, gesek_panjang(hz(nd), T, 0.3 + 0.6 * e0, r, True) * np.linspace(0.45 + 0.3 * e0, 1, _n(T + 0.25))[:, None], -20, 0.4, p)
+                    self.taruh("musik", t0, gesek_panjang(hz(nd), T, 0.3 + 0.6 * e0, r, True) * np.linspace(0.45 + 0.3 * e0, 1, _n(T + 0.25))[:, None], -18, 0.4, p)
                 else:
-                    self.taruh("musik", t0, gesek_panjang(hz(nd), T, 0.35 + 0.5 * e0, r, masuk=0.04 if g == "megah" else 0.25), -20, 0.5, p)
+                    self.taruh("musik", t0, gesek_panjang(hz(nd), T, 0.35 + 0.5 * e0, r, masuk=0.04 if g == "megah" else 0.25), -17.5, 0.5, p)
         if g in ("megah", "gaib", "tahan"):  # paduan suara
             for j, nd in enumerate(tengah[:3] + ([tinggi[0]] if g == "megah" and tinggi else [])):
                 self.taruh("musik", t0, paduan(hz(nd), T, 0.45 + 0.55 * e0, r, "a" if g == "megah" else "o"), -15 if g == "megah" else -13, 0.65, (j - 1) * 0.4)
         if g == "megah":
             for nd in rendah[1:4]:
                 self.taruh("musik", t0, tembaga(hz(nd), min(T, 2.2 * K), e0, r), -15, 0.35, r.uniform(-0.4, 0.4))
-            self.taruh("musik", t0, simbal(2.6, 0.6 * e0, r), -17, 0.4)
+            self.taruh("musik", t0, simbal(2.6, 0.6 * e0, r), -14, 0.4)
+            for j, nd in enumerate(tinggi[1:3]):  # biola tinggi bergetar cepat: udara di atas tiupan logam
+                self.taruh("musik", t0, gesek_panjang(hz(nd), T, 0.5 + 0.5 * e0, r, True, 0.03), -18, 0.45, -0.5 + 0.2 * j)
         if g in ("gaib", "lega"):  # petikan naik turun di atas bantalan
             nd = (tengah + tinggi)[1:9]
             for i in range(int(round((b1 - b0) * 4))):
@@ -329,7 +345,7 @@ class Adegan:
         n = _n(1.0 + 1.1 * k)
         self.taruh("efek", T + 0.01, lebarkan(_pudar(self._bahan(n, c["unsur"]) * _turun(n, 0.25 + 0.25 * k), 0.004, 0.1), r, 1.0), g - 4, 0.8, c["pan"])
         jeda = c.get("jeda_bawah", 0.10 if susulan else 0.03)
-        self._sub(T + jeda, 1.0 + 1.3 * k, g - 5, 0.012)
+        self._sub(T + jeda, 1.0 + 1.3 * k, g - 3, 0.012)
         if not susulan:
             self._sub(T + jeda + 0.33, 2.8, g - 6, 0.10)
             n = _n(3.4)
@@ -489,6 +505,7 @@ class Adegan:
         gm = aula(self.kirim["musik"] * lubang[:, None], 2.9, r) * lunak[:, None]
         ge = aula(self.kirim["efek"] * lubang[:, None], 2.4, r) * lunak[:, None]
         M = M + gm * db(-4)
+        M = (M + 0.9 * np.stack([_saring(M[:, k], 3000, 14000) for k in (0, 1)], 1)) * db(3)  # orkes buatan rumus kurang udara; di klip acuan pita atasnya 9 dB lebih kuat
         F = F + ge * db(-5)
         return M, B, F
 

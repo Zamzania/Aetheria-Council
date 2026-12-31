@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Ultimate
 
-Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `ultimate.md`, `adegan-3d.md`, `gaya-gim.md`, `tinta.md`, `unsur.md`, dan `lembar-ketukan.md` di `{akar}/skills/efek/referensi/`. Saat memasang ke mesin, baru buka `tekstur.md` dan satu kartu mesin. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
+Baca `{akar}/bersama/spesialis.md` dan `{akar}/bersama/alat.md`, lalu `ultimate.md`, `frame-demi-frame.md`, `adegan-3d.md`, `gaya-gim.md`, `tinta.md`, `unsur.md`, dan `lembar-ketukan.md` di `{akar}/skills/efek/referensi/`. Saat memasang ke mesin, baru buka `tekstur.md` dan satu kartu mesin. `{akar}` berarti `${CLAUDE_PLUGIN_ROOT}`.
 
 Ultimate yang diingat orang punya satu alasan, satu bentuk, satu lubang, dan satu ledakan. Semua yang lain ada untuk membuat ledakan itu terasa jauh.
 

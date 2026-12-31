@@ -62,6 +62,8 @@ export function putar({ pg, D, A, B, E, kam, lakonA, lakonB, angin, anginB, lomp
         pg.kam.matrixWorldInverse.copy(pg.kam.matrixWorld).invert(),
       );
       const s = kam.terapkan(t);
+      pg.kam.updateMatrixWorld();
+      pg.kam.matrixWorldInverse.copy(pg.kam.matrixWorld).invert();
       pg.lalu = s0 === s.i ? vp : null;
       tiap(t, s);
       D.langkah(t, A.akar);

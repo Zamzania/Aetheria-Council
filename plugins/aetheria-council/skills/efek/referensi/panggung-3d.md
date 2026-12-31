@@ -77,13 +77,14 @@ Di fungsi `tiap(t)`, `denyut(t, kena, lama)` memberi 1 lalu turun ke 0.
 
 **Yang sering merusak gambar.** Daun, serpih, atau batu yang lewat persis di depan lensa: kecilkan menurut jaraknya ke kamera, seperti daun di `mesin/dunia.js`. Kain yang tembus badan atau kain lain: jarak dorongnya ada di `langkah` di `mesin/tokoh.js`, dan kain luar sudah digambar 3 sampai 8 cm lebih dekat ke kamera supaya tembusan kecil tidak terlihat. Lapisan dalam jubahnya justru digambar 12 cm lebih jauh, sebab lipatan yang cepat membuatnya muncul sebagai belang di sisi luar. Kalau masih tembus, pelankan `angin` di detik itu.
 
-**Kilat.** Ukur videonya dengan `bedah_klip.py`, paling banyak tiga per detik. Yang paling sering melanggar bukan `kilat`, tapi `tinta`: `benih` yang melompat mengganti seluruh garis latarnya, dan itu dihitung. Dalam satu babak tinta, geser `benih` 0,012 saja per gambar supaya garisnya mengalir, kunci `pusat`, dan lompatkan `benih` hanya saat `balik` berganti.
+**Kilat.** Ukur videonya dengan `bedah_klip.py`, paling banyak tiga per detik. Kalau lewat sedikit, `redam_kilat.py masuk.mp4 keluar.mp4` menggelapkan puncaknya setempat tanpa menyentuh bagian lain. Kalau jauh lewat, ubah adegannya. Yang paling sering melanggar bukan `kilat`, tapi `tinta`: `benih` yang melompat mengganti seluruh garis latarnya, dan itu dihitung. Dalam satu babak tinta, geser `benih` 0,012 saja per gambar supaya garisnya mengalir, kunci `pusat`, dan lompatkan `benih` hanya saat `balik` berganti.
 
 ## 6. Tokoh dan tempat sendiri
 
 - Tokohnya berkas VRM, misalnya dari VRoid Studio. Taruh di `model/`, lalu ganti namanya di `adegan/dasar.js`. Periksa izin di dalam berkasnya sebelum dipakai atau dibagikan. Tokoh milik gim orang tidak dipakai.
-- Pakaian, warna, jubah, selendang, dan pedangnya dibuat di `mesin/tokoh.js`, jadi satu model dasar bisa jadi beberapa tokoh.
-- Halaman batu, tiang, lentera, daun, dan langitnya di `mesin/dunia.js`, seluruhnya dari rumus tanpa berkas gambar.
+- Pakaian, warna, jubah, selendang, dan pedangnya dibuat di `mesin/tokoh.js`, jadi satu model dasar bisa jadi beberapa tokoh. Jubahnya enam lembar runcing dengan berat dan jeda sendiri di atas lapisan satin, bukan satu kain. Jahitan, sulaman, lipatan gelap, dan kilau logamnya digambar shader, jadi tetap tajam dari dekat.
+- Pose yang kamu tulis otomatis diberi gerak ikutan di `mesin/gerak.js`: dada dan kepala mendahului, pinggul dan tangan bebas menyusul, badan lewat sedikit lalu kembali, dan tetap bernapas saat ditahan.
+- Halaman batu, tiang, lentera, daun, dan langitnya di `mesin/dunia.js`, seluruhnya dari rumus tanpa berkas gambar. `D.hembus(t0, pos, kuat)` mengangkat daun dan debu di sekitar hantaman. `D.mPuing` memberi puing `Kawah` bahan yang sama dengan lantainya. `D.lensa.visible = false` mematikan daun buram yang sesekali lewat di depan lensa.
 
 ## 7. Memindahkan ke mesin gim
 

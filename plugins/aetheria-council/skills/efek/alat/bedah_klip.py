@@ -21,6 +21,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -306,6 +307,62 @@ def lembar_kontak(jalur, keluar, saat, fps):
              f"fps={fps},select='{pilih}',scale=300:-2,tile={kolom}x{baris}:padding=4", "-frames:v", "1", keluar)
 
 
+def cap(gambar, teks):
+    """Nomor frame di pojok kiri atas, digambar sendiri supaya tidak bergantung pada font di komputer."""
+    bit = {"0": "75557", "1": "26227", "2": "71747", "3": "71717", "4": "55711", "5": "74717", "6": "74757", "7": "71122", "8": "75757", "9": "75717"}
+    skala = max(2, gambar.shape[1] // 110)
+    gambar[: 7 * skala, : (4 * len(teks) + 1) * skala] = 0
+    for i, h in enumerate(teks):
+        for y, b in enumerate(bit[h]):
+            for x in range(3):
+                if int(b) >> (2 - x) & 1:
+                    gambar[(1 + y) * skala : (2 + y) * skala, (1 + 4 * i + x) * skala : (2 + 4 * i + x) * skala] = (255, 230, 0)
+
+
+def semua_frame(jalur, keluar, potong, lebar=240, kolom=8):
+    """Tiap frame klip, tanpa kecuali, berurutan di lembar bernomor. Mengembalikan jumlah framenya."""
+    vf = (f"crop={potong}," if potong else "") + f"scale={lebar}:-2"
+    satu = jalankan("ffmpeg", "-v", "error", "-i", jalur, "-an", "-vf", vf, "-frames:v", "1", "-f", "image2pipe", "-c:v", "ppm", "-")
+    tinggi = int(satu.split(None, 3)[2])
+    baris, ukuran = max(1, 1960 // tinggi), lebar * tinggi * 3
+    os.makedirs(keluar, exist_ok=True)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", jalur, "-an", "-vf", vf, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    n, daftar = 0, []
+    while True:
+        isi = []
+        while len(isi) < kolom * baris and len(b := p.stdout.read(ukuran)) == ukuran:
+            f = np.frombuffer(b, np.uint8).reshape(tinggi, lebar, 3).copy()
+            f[-2:], f[:, -2:] = 0, 0
+            cap(f, str(n + len(isi)))
+            isi.append(f)
+        if not isi:
+            break
+        nama = f"semua-{len(daftar) + 1:03d}.jpg"
+        daftar.append(f"{nama}: frame {n} sampai {n + len(isi) - 1}")
+        n += len(isi)
+        isi += [np.zeros_like(isi[0])] * (-len(isi) % kolom)
+        utuh = np.vstack([np.hstack(isi[k : k + kolom]) for k in range(0, len(isi), kolom)])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{utuh.shape[1]}x{utuh.shape[0]}", "-i", "-",
+                        "-q:v", "3", os.path.join(keluar, nama)], input=utuh.tobytes(), check=True)
+    p.wait()
+    with open(os.path.join(keluar, "daftar.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(daftar) + f"\njumlah: {n} frame\n")
+    return n
+
+
+def periksa_catatan(teks, n):
+    """Catatan berbentuk `12-15 | yang terlihat`. Tiap frame dari 0 sampai n-1 harus kena tepat satu baris. Mengembalikan (jumlah baris, daftar masalah)."""
+    baris = sorted((int(m[1]), int(m[2] or m[1])) for m in re.finditer(r"(?m)^\s*(\d+)(?:\s*-\s*(\d+))?\s*\|", teks))
+    masalah, harap = [], 0
+    for a, b in baris + [(n, n)]:
+        if a > harap:
+            masalah.append(f"belum dicatat: {harap} sampai {min(a, n) - 1}")
+        elif a < harap:
+            masalah.append(f"dicatat dua kali atau lewat akhir klip: {a}")
+        harap = max(harap, b + 1)
+    return len(baris), masalah
+
+
 def laporan(jalur, inf, g, s, fps, saat, denyut=None, puncak=None):
     n = len(g["terang"])
     L = [f"# Bedah klip: {os.path.basename(jalur)}", "",
@@ -377,6 +434,8 @@ def main(argv=None):
     ap.add_argument("--fps", type=float, help="frame per detik yang diukur (bawaan: mengikuti klip, paling tinggi 60)")
     ap.add_argument("--potong", help="bagian layar yang diukur, format ffmpeg lebar:tinggi:x:y, misalnya kalau ada bingkai blur")
     ap.add_argument("--puncak", type=float, help="detik hantaman terbesar, kalau tebakan alatnya meleset")
+    ap.add_argument("--semua", action="store_true", help="tambah lembar berisi setiap frame klip, bernomor, di folder semua/")
+    ap.add_argument("--periksa", metavar="CATATAN", help="cek catatan per frame (baris `dari-sampai | isi`): ada yang bolong atau dobel atau tidak")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if not os.path.isfile(a.klip):
@@ -386,6 +445,12 @@ def main(argv=None):
         print("ffmpeg dan ffprobe tidak ada di PATH", file=sys.stderr)
         return 2
     inf = info(a.klip)
+    if a.periksa:
+        n = int(jalankan("ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", a.klip).split(b",")[0])
+        with open(a.periksa, encoding="utf-8") as f:
+            jumlah, masalah = periksa_catatan(f.read(), n)
+        print(f"{jumlah} baris untuk {n} frame: " + ("; ".join(masalah) or "lengkap, tidak ada yang bolong"))
+        return 1 if masalah else 0
     fps = a.fps or min(60.0, inf["fps"])
     g = ukur_gambar(baca_gambar(a.klip, fps, a.potong))
     n = len(g["terang"])
@@ -402,6 +467,8 @@ def main(argv=None):
     with open(os.path.join(a.out, "laporan.md"), "w", encoding="utf-8") as f:
         f.write(md)
     print(md)
+    if a.semua:
+        print(f"semua/: {semua_frame(a.klip, os.path.join(a.out, 'semua'), a.potong)} frame, urutannya di daftar.txt")
     return 0
 
 

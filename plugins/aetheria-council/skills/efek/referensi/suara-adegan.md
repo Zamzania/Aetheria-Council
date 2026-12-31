@@ -76,6 +76,7 @@ racik_adegan.py naskah.json --out folder
 - Keras rata-rata -14 LUFS dan puncak paling tinggi -1 dBFS, sama dengan sasaran di `sfx.md`.
 - **Cincin, tarikan, dan raungan tidak boleh lebih keras dari ledakannya.** Bunyi panjang mudah menang karena energinya terkumpul. Turunkan 6 dB lebih dulu, baru dengarkan.
 - Paling banyak satu bunyi yang memegang bas dalam satu saat.
+- Orkes buatan rumus cenderung gelap dan terdengar seperti satu pemain. Alatnya mengatasinya dengan empat badan alat yang harmoniknya berbeda di tiap seksi, terang yang ikut kuatnya gesekan, susunan nada lebar dari selo sampai biola, serta kontrabas dan trombon bas yang memegang nada dasar. Untuk musik yang benar-benar terdengar direkam, ganti batangnya dengan rekaman yang izinnya jelas.
 - Paling banyak dua `runtuh` bertumpuk. Bunyi batu yang banyak berubah jadi derau.
 
 ## 5. Yang diperiksa alatnya
